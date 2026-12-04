@@ -250,6 +250,179 @@
       .no-print { display: none !important; }
       .reveal-left, .reveal-right, .reveal-up { opacity: 1 !important; transform: none !important; }
     }
+    /* ==================== MEMORIES 3D PHOTO ALBUM ==================== */
+    .album-book-shell {
+      position: relative;
+      background: linear-gradient(145deg, #561f31 0%, #68283C 45%, #4a1929 100%);
+      border: 2px solid rgba(182, 154, 102, 0.72);
+      border-radius: 1.5rem;
+      padding: 14px;
+      box-shadow: 0 28px 65px -20px rgba(48, 18, 28, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.25);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (min-width: 640px) {
+      .album-book-shell { padding: 20px; }
+    }
+    .album-perspective {
+      position: relative;
+      perspective: 2200px;
+      -webkit-perspective: 2200px;
+      width: 100%;
+    }
+    .album-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #FBF7F0;
+      border-radius: 0.95rem;
+      box-shadow: inset 0 0 28px rgba(104, 40, 60, 0.08), 0 8px 24px rgba(24, 8, 14, 0.22);
+      overflow: hidden;
+      min-height: 290px;
+    }
+    @media (min-width: 640px) {
+      .album-spread { min-height: 410px; }
+    }
+    @media (min-width: 1024px) {
+      .album-spread { min-height: 470px; }
+    }
+    .album-page {
+      position: relative;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F7F1E6 100%);
+    }
+    @media (min-width: 640px) {
+      .album-page { padding: 20px 22px; }
+    }
+    .album-page-left {
+      border-right: 1px solid rgba(182, 154, 102, 0.35);
+      box-shadow: inset -18px 0 28px -18px rgba(48, 18, 28, 0.22);
+    }
+    .album-page-right {
+      box-shadow: inset 18px 0 28px -18px rgba(48, 18, 28, 0.22);
+    }
+    .album-page:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBF6EC 100%);
+    }
+    .album-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 16px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(48,18,28,0.16) 0%, rgba(48,18,28,0.34) 48%, rgba(255,250,240,0.45) 52%, rgba(48,18,28,0.14) 100%);
+      pointer-events: none;
+      z-index: 25;
+    }
+    .album-photo-frame {
+      position: relative;
+      flex: 1;
+      border-radius: 0.65rem;
+      overflow: hidden;
+      background: #EFE7D9;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 8px 20px -8px rgba(48, 18, 28, 0.28), 0 0 0 1px rgba(182, 154, 102, 0.45);
+      min-height: 200px;
+    }
+    @media (min-width: 640px) {
+      .album-photo-frame { min-height: 315px; border-width: 6px; }
+    }
+    @media (min-width: 1024px) {
+      .album-photo-frame { min-height: 375px; }
+    }
+    .album-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .album-page:hover .album-photo-frame img {
+      transform: scale(1.025);
+    }
+    .album-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #B69A66;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .album-corner-tl { top: 6px; left: 6px; border-top: 2px solid #B69A66; border-left: 2px solid #B69A66; }
+    .album-corner-tr { top: 6px; right: 6px; border-top: 2px solid #B69A66; border-right: 2px solid #B69A66; }
+    .album-corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid #B69A66; border-left: 2px solid #B69A66; }
+    .album-corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid #B69A66; border-right: 2px solid #B69A66; }
+
+    /* 3D Flipping Leaf Overlay */
+    .album-flipper {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      z-index: 30;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .album-flipper-next {
+      right: 0;
+      transform-origin: left center;
+      animation: albumFlipNext 0.82s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .album-flipper-prev {
+      left: 0;
+      transform-origin: right center;
+      animation: albumFlipPrev 0.82s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    }
+    .album-flipper-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F7F1E6 100%);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .album-flipper-face { padding: 20px 22px; }
+    }
+    .album-flipper-next .album-flipper-front {
+      box-shadow: inset 18px 0 28px -18px rgba(48, 18, 28, 0.25), 8px 0 28px rgba(24, 8, 14, 0.22);
+    }
+    .album-flipper-next .album-flipper-back {
+      transform: rotateY(180deg);
+      box-shadow: inset -18px 0 28px -18px rgba(48, 18, 28, 0.25), -8px 0 28px rgba(24, 8, 14, 0.22);
+    }
+    .album-flipper-prev .album-flipper-front {
+      box-shadow: inset -18px 0 28px -18px rgba(48, 18, 28, 0.25), -8px 0 28px rgba(24, 8, 14, 0.22);
+    }
+    .album-flipper-prev .album-flipper-back {
+      transform: rotateY(-180deg);
+      box-shadow: inset 18px 0 28px -18px rgba(48, 18, 28, 0.25), 8px 0 28px rgba(24, 8, 14, 0.22);
+    }
+    @keyframes albumFlipNext {
+      0% { transform: rotateY(0deg); }
+      50% { filter: drop-shadow(-12px 10px 22px rgba(24, 8, 14, 0.35)); }
+      100% { transform: rotateY(-180deg); }
+    }
+    @keyframes albumFlipPrev {
+      0% { transform: rotateY(0deg); }
+      50% { filter: drop-shadow(12px 10px 22px rgba(24, 8, 14, 0.35)); }
+      100% { transform: rotateY(180deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .album-flipper-next, .album-flipper-prev { animation-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-800">
@@ -297,6 +470,7 @@
         <button type="button" onclick="openMemberLoginModal()" id="navFindMatchesBtn" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></button>
         <a href="#howItWorksSection" id="navHowItWorksBtn" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></a>
         <a href="#successStoriesSection" id="navStoriesBtn" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></a>
+        <a href="#memoriesSection" id="navMemoriesBtn" onclick="enterMemoriesFromNav()" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></a>
         <a href="#eventsSection" id="navEventsBtn" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></a>
         <a href="#faqSafetySection" id="navFaqBtn" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></a>
         <a href="#contactSection" id="navContactBtn" class="text-[13px] font-semibold text-stone-700 hover:text-brand-800 transition-colors"></a>
@@ -336,6 +510,7 @@
       <a href="#aboutUsSection" onclick="closeMobileNav()" id="mNavAboutBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
       <a href="#howItWorksSection" onclick="closeMobileNav()" id="mNavHowItWorksBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
       <a href="#successStoriesSection" onclick="closeMobileNav()" id="mNavStoriesBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
+      <a href="#memoriesSection" onclick="closeMobileNav(); enterMemoriesFromNav();" id="mNavMemoriesBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
       <a href="#eventsSection" onclick="closeMobileNav()" id="mNavEventsBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
       <a href="#faqSafetySection" onclick="closeMobileNav()" id="mNavFaqBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
       <a href="#contactSection" onclick="closeMobileNav()" id="mNavContactBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
@@ -651,6 +826,50 @@
         </div>
       </div>
 
+
+      <!-- 6B. MEMORIES PHOTO ALBUM SECTION (3D Page-Flip Album + Auto-Looping Soundtrack) -->
+      <div id="memoriesSection" class="bg-cream-50 border-b border-cream-300/80 py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+          <div class="text-center max-w-2xl mx-auto space-y-2 reveal-up">
+            <span id="memoriesBadge" class="inline-block px-3.5 py-1 rounded-full bg-cream-100 border border-gold-400/70 text-brand-800 text-xs font-bold tracking-wide"></span>
+            <h3 id="memoriesTitle" class="font-serif text-2xl sm:text-3xl font-bold text-brand-800"></h3>
+            <p id="memoriesSubtitle" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+          </div>
+
+          <!-- Hidden Auto-Looping Soundtrack (plays automatically while viewing Memories) -->
+          <audio id="memoriesAudio" loop preload="auto" playsinline class="hidden"></audio>
+
+          <!-- Heirloom 2-Page Physical Photo Album -->
+          <div class="reveal-up max-w-5xl mx-auto">
+            <div class="album-book-shell">
+              <div id="memoriesAlbumStage" class="album-perspective">
+                <div id="memoriesAlbumSpread" class="album-spread">
+                  <!-- Left Page -->
+                  <div id="albumLeftPage" onclick="turnAlbumPage(-1)" class="album-page album-page-left" role="button" tabindex="0" aria-label="Previous album page"></div>
+                  <!-- Right Page -->
+                  <div id="albumRightPage" onclick="turnAlbumPage(1)" class="album-page album-page-right" role="button" tabindex="0" aria-label="Next album page"></div>
+                  <!-- Center Spine Shadow -->
+                  <div class="album-spine"></div>
+                </div>
+                <!-- Dynamic 3D Page-Flip Layer -->
+                <div id="albumFlipLayer"></div>
+              </div>
+            </div>
+
+            <!-- Subtle Album Controls & Page Spread Indicator -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+              <button type="button" id="albumPrevBtn" onclick="turnAlbumPage(-1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-cream-100 border border-cream-300 text-brand-900 text-xs sm:text-sm font-bold shadow-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed"></button>
+              <div class="text-center">
+                <div id="albumSpreadStatus" class="text-xs sm:text-sm font-extrabold text-brand-900"></div>
+                <div id="albumHintText" class="text-[11px] text-stone-500 mt-0.5"></div>
+              </div>
+              <button type="button" id="albumNextBtn" onclick="turnAlbumPage(1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold shadow-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed"></button>
+            </div>
+            <div id="albumSpreadDots" class="flex items-center justify-center gap-1.5 mt-3"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- 7. EVENTS SECTION (Monthly Parichay Melava; Form Locked Until Logged In) -->
       <div id="eventsSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 reveal-up">
         <div id="landingMelavaContainer"></div>
@@ -701,11 +920,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="enqCity" id="lblEnqCity" class="block text-xs font-bold text-stone-700 mb-1"></label>
-                    <input id="enqCity" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                    <input id="enqCity" type="text" list="indianCitiesList" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
                   </div>
+                  <div>
+                    <label for="enqState" id="lblEnqState" class="block text-xs font-bold text-stone-700 mb-1"></label>
+                    <select id="enqState" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-semibold"></select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="enqMobile" id="lblEnqMobile" class="block text-xs font-bold text-stone-700 mb-1"></label>
                     <input id="enqMobile" type="tel" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                  </div>
+                  <div>
+                    <label for="enqEducation" id="lblEnqEducation" class="block text-xs font-bold text-stone-700 mb-1"></label>
+                    <input id="enqEducation" type="text" list="educationSuggestions" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
                   </div>
                 </div>
 
@@ -889,7 +1119,10 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1 border-t border-cream-200">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-1 border-t border-cream-200">
+            <select id="filterEducation" onchange="renderMemberProfiles()" class="px-3 py-2 rounded-xl border border-brand-200 bg-cream-50/70 text-xs font-bold text-brand-900 outline-none focus:border-brand-600"></select>
+            <select id="filterState" onchange="onFilterStateChange()" class="px-3 py-2 rounded-xl border border-brand-200 bg-cream-50/70 text-xs font-bold text-brand-900 outline-none focus:border-brand-600"></select>
+            <select id="filterCity" onchange="renderMemberProfiles()" class="px-3 py-2 rounded-xl border border-brand-200 bg-cream-50/70 text-xs font-bold text-brand-900 outline-none focus:border-brand-600"></select>
             <select id="filterReligion" onchange="renderMemberProfiles()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 outline-none focus:border-brand-600"></select>
             <select id="filterCaste" onchange="renderMemberProfiles()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 outline-none focus:border-brand-600"></select>
             <select id="filterHeight" onchange="renderMemberProfiles()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 outline-none focus:border-brand-600"></select>
@@ -1197,6 +1430,15 @@
                 <label for="setBusinessPicsFiles" id="lblSetBusinessPicsFiles" class="block text-xs font-bold text-stone-700 mb-1"></label>
                 <input id="setBusinessPicsFiles" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
               </div>
+              <div class="sm:col-span-2">
+                <label for="setMemoriesFiles" id="lblSetMemoriesFiles" class="block text-xs font-bold text-stone-700 mb-1"></label>
+                <textarea id="setMemoriesFiles" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-mono"></textarea>
+                <p id="setMemoriesFilesHint" class="text-[11px] text-stone-500 mt-1"></p>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="setMemoriesMusicFile" id="lblSetMemoriesMusicFile" class="block text-xs font-bold text-stone-700 mb-1"></label>
+                <input id="setMemoriesMusicFile" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" />
+              </div>
             </div>
           </div>
 
@@ -1313,7 +1555,7 @@
 
   <!-- Modal 2: Full Public Profile Detail -->
   <div id="profileDetailModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-300 fade-in">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-cream-300 fade-in">
       <div id="profileDetailContent"></div>
     </div>
   </div>
@@ -1343,7 +1585,11 @@
           </div>
           <div>
             <label for="pfVillage" id="lblPfVillage" class="block text-xs font-bold text-stone-700 mb-1"></label>
-            <input id="pfVillage" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="pfVillage" type="text" list="indianCitiesList" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label for="pfState" id="lblPfState" class="block text-xs font-bold text-stone-700 mb-1"></label>
+            <select id="pfState" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white"></select>
           </div>
           <div>
             <label for="pfMaritalStatus" id="lblPfMaritalStatus" class="block text-xs font-bold text-stone-700 mb-1"></label>
@@ -1351,7 +1597,7 @@
           </div>
           <div>
             <label for="pfEducation" id="lblPfEducation" class="block text-xs font-bold text-stone-700 mb-1"></label>
-            <input id="pfEducation" type="text" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input id="pfEducation" type="text" list="educationSuggestions" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
           </div>
           <div>
             <label for="pfIncome" id="lblPfIncome" class="block text-xs font-bold text-stone-700 mb-1"></label>
@@ -1408,10 +1654,113 @@
           </div>
         </div>
 
+        <!-- Structured About Family Builder (Auto-Generates Dignified Family Bio) -->
+        <div class="bg-cream-50 border border-gold-400/70 rounded-xl p-4 space-y-3.5">
+          <div>
+            <h4 id="pfFamilySectionTitle" class="text-xs font-extrabold uppercase tracking-wide text-brand-800"></h4>
+            <p id="pfFamilySectionHint" class="text-[11px] text-stone-600 mt-0.5"></p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="pfFamFather" id="lblPfFamFather" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <select id="pfFamFather" onchange="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label for="pfFamMother" id="lblPfFamMother" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <select id="pfFamMother" onchange="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label for="pfFamDada" id="lblPfFamDada" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <select id="pfFamDada" onchange="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label for="pfFamDadi" id="lblPfFamDadi" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <select id="pfFamDadi" onchange="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="pfFamBrothers" id="lblPfFamBrothers" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamBrothers" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamBrothersMarried" id="lblPfFamBrothersMarried" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamBrothersMarried" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamSisters" id="lblPfFamSisters" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamSisters" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamSistersMarried" id="lblPfFamSistersMarried" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamSistersMarried" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamChacha" id="lblPfFamChacha" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamChacha" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamChachi" id="lblPfFamChachi" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamChachi" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamMama" id="lblPfFamMama" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamMama" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label for="pfFamMami" id="lblPfFamMami" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+              <input id="pfFamMami" type="number" min="0" max="15" value="0" oninput="updateFamilyAutoPreview()" class="w-full px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label for="pfFamExtraNote" id="lblPfFamExtraNote" class="block text-[11px] font-bold text-stone-700 mb-1"></label>
+            <input id="pfFamExtraNote" type="text" oninput="updateFamilyAutoPreview()" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-xs" />
+          </div>
+
+          <div class="bg-white rounded-xl border border-cream-300 p-3 space-y-1.5">
+            <div id="pfFamPreviewTitle" class="text-[11px] font-extrabold text-brand-800"></div>
+            <p id="pfFamPreviewMr" class="text-xs text-stone-700 leading-relaxed"></p>
+            <p id="pfFamPreviewEn" class="text-xs text-stone-500 leading-relaxed border-t border-cream-200 pt-1.5"></p>
+          </div>
+        </div>
+
         <div>
           <label for="pfAbout" id="lblPfAbout" class="block text-xs font-bold text-stone-700 mb-1"></label>
           <textarea id="pfAbout" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
         </div>
+
+        <!-- Shared Datalists for Cities & Education -->
+        <datalist id="indianCitiesList">
+          <option value="Jalgaon"></option><option value="Bhusawal"></option><option value="Amalner"></option>
+          <option value="Chalisgaon"></option><option value="Pachora"></option><option value="Chopda"></option>
+          <option value="Jamner"></option><option value="Erandol"></option><option value="Raver"></option>
+          <option value="Dhule"></option><option value="Nandurbar"></option><option value="Nashik"></option>
+          <option value="Malegaon"></option><option value="Pune"></option><option value="Pimpri-Chinchwad"></option>
+          <option value="Mumbai"></option><option value="Navi Mumbai"></option><option value="Thane"></option>
+          <option value="Kalyan"></option><option value="Nagpur"></option><option value="Chhatrapati Sambhajinagar"></option>
+          <option value="Aurangabad"></option><option value="Ahmednagar"></option><option value="Satara"></option>
+          <option value="Sangli"></option><option value="Kolhapur"></option><option value="Solapur"></option>
+          <option value="Akola"></option><option value="Amravati"></option><option value="Buldhana"></option>
+          <option value="Jalna"></option><option value="Latur"></option><option value="Nanded"></option>
+          <option value="Indore"></option><option value="Bhopal"></option><option value="Surat"></option>
+          <option value="Vadodara"></option><option value="Ahmedabad"></option><option value="Bengaluru"></option>
+          <option value="Hyderabad"></option><option value="Delhi"></option><option value="Noida"></option>
+          <option value="Gurugram"></option><option value="Jaipur"></option><option value="Chennai"></option>
+          <option value="Goa"></option>
+        </datalist>
+        <datalist id="educationSuggestions">
+          <option value="B.E. / B.Tech"></option><option value="M.E. / M.Tech"></option>
+          <option value="MBBS / MD"></option><option value="BAMS / BHMS / BDS"></option>
+          <option value="B.Pharm / M.Pharm"></option><option value="MBA / PGDM"></option>
+          <option value="CA / CS / ICWA"></option><option value="B.Com / M.Com"></option>
+          <option value="B.Sc / M.Sc"></option><option value="B.A. / M.A."></option>
+          <option value="BCA / MCA"></option><option value="LLB / LLM"></option>
+          <option value="Diploma"></option><option value="Ph.D"></option>
+          <option value="B.Ed / D.Ed"></option><option value="12th / HSC"></option>
+        </datalist>
 
         <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-3">
           <h4 id="pfPrivateSectionTitle" class="text-xs font-extrabold uppercase tracking-wide text-brand-800"></h4>
@@ -1546,6 +1895,53 @@
         navFindMatches: "स्थळे पहा",
         navHowItWorks: "प्रक्रिया",
         navStories: "यशोगाथा",
+        navMemories: "आठवणी",
+        memoriesBadge: "२५+ वर्षांच्या सोनेरी आठवणी",
+        memoriesTitle: "आमचा स्मृती अल्बम (Memories)",
+        memoriesSubtitle: "मेळावे, कौटुंबिक भेटी आणि आनंदी क्षणांची झलक — पान उलटण्यासाठी उजव्या किंवा डाव्या पानावर क्लिक करा किंवा स्वाइप करा.",
+        albumPrevBtn: "← मागील पान",
+        albumNextBtn: "पुढील पान →",
+        albumSpreadStatus: (cur, total, p1, p2, count) => `अल्बम पान ${p1}–${p2} (एकूण ${count} फोटो • विभाग ${cur}/${total})`,
+        albumHintText: "उजव्या पानावर क्लिक करून पुढे जा • डाव्या पानावर क्लिक करून मागे या",
+        albumEmptyPageTitle: "अधिक आठवणी लवकरच...",
+        albumEmptyPageSub: "अ‍ॅडमिन सेटिंग्जमधून memories/ फोल्डरमधील फोटो जोडा.",
+        lblEnqState: "राज्य *",
+        lblEnqEducation: "शिक्षण (पर्यायी)",
+        lblPfState: "राज्य *",
+        filterAllEducation: "सर्व शिक्षण",
+        filterAllState: "सर्व राज्ये",
+        filterAllCity: "सर्व शहरे",
+        sortNearest: "क्रम: सर्वात जवळचे ठिकाण (Nearest)",
+        sortEducation: "क्रम: शिक्षण (A–Z)",
+        sortLocation: "क्रम: शहर / राज्य (A–Z)",
+        sameCityBadge: "त्याच शहरात",
+        kmAwayBadge: (km) => `~${km} किमी अंतरावर`,
+        sameStateBadge: "त्याच राज्यात",
+        cardAboutFamilyBtn: "कुटुंब व माहिती",
+        aboutFamilyHeading: "कुटुंबाचा परिचय (About Family)",
+        aboutFamilyEmptyNote: "कुटुंबाची सविस्तर माहिती केंद्राच्या मध्यस्थीने परिचयादरम्यान शेअर केली जाईल.",
+        pfFamilySectionTitle: "कुटुंबाचा परिचय — स्वयंचलित निर्मिती (About Family Builder)",
+        pfFamilySectionHint: "फक्त योग्य पर्याय व संख्या निवडा — आकर्षक व सन्मानपूर्वक कुटुंब परिचय आपोआप तयार होईल.",
+        lblPfFamFather: "वडील (Father)",
+        lblPfFamMother: "आई (Mother)",
+        lblPfFamDada: "आजोबा (Dada)",
+        lblPfFamDadi: "आजी (Dadi)",
+        lblPfFamBrothers: "एकूण भाऊ",
+        lblPfFamBrothersMarried: "विवाहित भाऊ (वहिनींसह)",
+        lblPfFamSisters: "एकूण बहिणी",
+        lblPfFamSistersMarried: "विवाहित बहिणी (मेहुण्यांसह)",
+        lblPfFamChacha: "काका (Chacha)",
+        lblPfFamChachi: "काकू (Chachi)",
+        lblPfFamMama: "मामा (Mama)",
+        lblPfFamMami: "मामी (Mami)",
+        lblPfFamExtraNote: "अतिरिक्त कौटुंबिक टीप (पर्यायी — उदा. व्यवसाय / मूळ गाव)",
+        pfFamPreviewTitle: "स्वयंचलित तयार झालेला कुटुंब परिचय (थेट झलक):",
+        famStatusLiving: "हयात (Living)",
+        famStatusLate: "स्वर्गवासी / कै. (Late)",
+        famStatusUnspec: "नमूद नाही",
+        lblSetMemoriesFiles: "अल्बम फोटो (memories/ फोल्डरमधील फाइल्स — प्रत्येक ओळीत एक किंवा कॉमाने वेगळे करा)",
+        setMemoriesFilesHint: "उदा. mem1.jpg | वार्षिक मेळावा | Annual Melava — तुम्ही कितीही फोटो जोडू शकता.",
+        lblSetMemoriesMusicFile: "आठवणी संगीत फाइल (music/ फोल्डरमधील फाइल नाव, उदा. memories.mp3)",
         navEvents: "मेळावे",
         navFaq: "प्रश्न व सुरक्षा",
         navContact: "संपर्क",
@@ -1876,7 +2272,9 @@
           education: "शिक्षण",
           occupation: "व्यवसाय / नोकरी",
           income: "वार्षिक उत्पन्न",
-          village: "गाव / शहर",
+          village: "शहर / गाव",
+          state: "राज्य",
+          aboutFamily: "कुटुंबाचा परिचय",
           about: "अपेक्षा / इतर माहिती",
           mobile: "मोबाईल / व्हॉट्सअ‍ॅप नंबर",
           parentPhone: "पालकांचा मोबाईल नंबर",
@@ -2070,6 +2468,53 @@
         navFindMatches: "Find Matches",
         navHowItWorks: "How It Works",
         navStories: "Success Stories",
+        navMemories: "Memories",
+        memoriesBadge: "25+ Years of Cherished Moments",
+        memoriesTitle: "Our Memories Album",
+        memoriesSubtitle: "Moments from our Parichay Melavas, family meetings, and celebrations — click the right or left page (or swipe) to turn the album pages.",
+        albumPrevBtn: "← Previous Page",
+        albumNextBtn: "Next Page →",
+        albumSpreadStatus: (cur, total, p1, p2, count) => `Pages ${p1}–${p2} (${count} Photos • Spread ${cur}/${total})`,
+        albumHintText: "Click the right page to turn forward • Click the left page to turn back",
+        albumEmptyPageTitle: "More memories coming soon...",
+        albumEmptyPageSub: "Add more photos from your memories/ folder in Admin Settings.",
+        lblEnqState: "State *",
+        lblEnqEducation: "Education (Optional)",
+        lblPfState: "State *",
+        filterAllEducation: "All Education",
+        filterAllState: "All States",
+        filterAllCity: "All Cities",
+        sortNearest: "Sort: Nearest Location",
+        sortEducation: "Sort: Education (A–Z)",
+        sortLocation: "Sort: Location (A–Z)",
+        sameCityBadge: "Same City",
+        kmAwayBadge: (km) => `~${km} km away`,
+        sameStateBadge: "Same State",
+        cardAboutFamilyBtn: "About Family",
+        aboutFamilyHeading: "About Family",
+        aboutFamilyEmptyNote: "Detailed family background is shared personally by our center during guided introductions.",
+        pfFamilySectionTitle: "About Family — Auto-Generator",
+        pfFamilySectionHint: "Simply select the status and enter counts — a warm, respectful family introduction is written automatically.",
+        lblPfFamFather: "Father",
+        lblPfFamMother: "Mother",
+        lblPfFamDada: "Dada (Grandfather)",
+        lblPfFamDadi: "Dadi (Grandmother)",
+        lblPfFamBrothers: "Total Brothers",
+        lblPfFamBrothersMarried: "Married Brothers (with Wife)",
+        lblPfFamSisters: "Total Sisters",
+        lblPfFamSistersMarried: "Married Sisters (with Husband)",
+        lblPfFamChacha: "Chacha (Paternal Uncles)",
+        lblPfFamChachi: "Chachi (Paternal Aunts)",
+        lblPfFamMama: "Mama (Maternal Uncles)",
+        lblPfFamMami: "Mami (Maternal Aunts)",
+        lblPfFamExtraNote: "Optional Extra Family Note (e.g., family business / native place)",
+        pfFamPreviewTitle: "Auto-Generated About Family Preview (Live):",
+        famStatusLiving: "Living",
+        famStatusLate: "Late (Passed Away)",
+        famStatusUnspec: "Not Specified",
+        lblSetMemoriesFiles: "Memories Album Photos (files in memories/ folder — one per line or comma-separated)",
+        setMemoriesFilesHint: "Format: mem1.jpg or mem1.jpg | Marathi Caption | English Caption — add as many photos as you like.",
+        lblSetMemoriesMusicFile: "Memories Soundtrack File (inside music/ folder, e.g., memories.mp3)",
         navEvents: "Events",
         navFaq: "FAQ & Safety",
         navContact: "Contact",
@@ -2399,7 +2844,9 @@
           education: "Education",
           occupation: "Occupation / Work",
           income: "Annual Income",
-          village: "Village / City",
+          village: "City / Town",
+          state: "State",
+          aboutFamily: "About Family",
           about: "About / Expectations",
           mobile: "Mobile / WhatsApp No.",
           parentPhone: "Parent / Guardian Phone",
@@ -2589,7 +3036,7 @@
     // =========================================================================
     const VISIBILITY_FIELD_KEYS = [
       "age", "maritalStatus", "height", "religion", "caste", "language", "education",
-      "occupation", "income", "village", "about",
+      "occupation", "income", "village", "state", "aboutFamily", "about",
       "mobile", "parentPhone", "email", "fullAddress"
     ];
 
@@ -2636,8 +3083,10 @@
         settings: {
           sinceYear: "2000",
           adminPassword: "avk2026",
-          slideshowFiles: ["slide1.jpg", "slide2.jpg", "slide3.jpg"],
+          slideshowFiles: ["slide1.png", "slide2.png", "slide3.png", "slide4.png"],
           businessPicsFiles: ["pic1.jpg", "pic2.jpg", "pic3.jpg", "pic4.jpg", "pic5.jpg", "pic6.jpg"],
+          memoriesFiles: ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg", "mem7.jpg", "mem8.jpg"],
+          memoriesMusicFile: "memories.mp3",
           prices: {
             registrationFee: 5000,
             validityMonths: 6,
@@ -2677,6 +3126,8 @@
             occupation: true,
             income: true,
             village: true,
+            state: true,
+            aboutFamily: true,
             about: true,
             mobile: false,
             parentPhone: false,
@@ -2725,6 +3176,12 @@
     let lastRenderedSlidesKey = "";
     let openFaqIndex = 0;
     let scrollRevealObserver = null;
+    let currentAlbumSpread = 0;
+    let albumIsFlipping = false;
+    let memoriesObserver = null;
+    let isInMemoriesSection = false;
+    let memoriesFadeTimer = null;
+    let memoriesPendingGesture = false;
 
     // =========================================================================
     // 4. UTILITIES & SCROLL-FLOW REVEAL ENGINE
@@ -2772,6 +3229,665 @@
         }
       });
     }
+
+
+    // =========================================================================
+    // 4B. INDIAN STATES, CITY GEO-PROXIMITY (NEAREST SORT) & ABOUT FAMILY ENGINE
+    // =========================================================================
+    const INDIAN_STATES = [
+      "Maharashtra", "Madhya Pradesh", "Gujarat", "Karnataka", "Telangana", "Goa",
+      "Rajasthan", "Delhi", "Uttar Pradesh", "Tamil Nadu", "Andhra Pradesh", "Kerala",
+      "West Bengal", "Punjab", "Haryana", "Bihar", "Chhattisgarh", "Odisha", "Jharkhand",
+      "Assam", "Uttarakhand", "Himachal Pradesh", "Jammu & Kashmir", "Chandigarh",
+      "Puducherry", "Other / International"
+    ];
+
+    const CITY_COORDS = {
+      "jalgaon": [21.0077, 75.5626], "bhusawal": [21.0455, 75.7873], "amalner": [21.0405, 75.0598],
+      "chalisgaon": [20.4616, 75.0158], "pachora": [20.6675, 75.3490], "chopda": [21.2498, 75.2974],
+      "jamner": [20.8087, 75.7746], "erandol": [20.9224, 75.3316], "raver": [21.2465, 76.0345],
+      "parola": [20.8808, 75.1180], "yawal": [21.1695, 75.6989], "dharangaon": [21.0155, 75.2683],
+      "muktainagar": [21.0537, 76.0590], "bodwad": [20.8878, 75.9896], "bhadgaon": [20.6660, 75.2286],
+      "dhule": [20.9042, 74.7749], "shirpur": [21.3489, 74.8801], "nandurbar": [21.3700, 74.2409],
+      "shahada": [21.5453, 74.4701], "nashik": [19.9975, 73.7898], "malegaon": [20.5579, 74.5287],
+      "manmad": [20.2550, 74.4384], "sinnar": [19.8453, 73.9987],
+      "pune": [18.5204, 73.8567], "pimpri-chinchwad": [18.6298, 73.7997], "pimpri": [18.6298, 73.7997],
+      "baramati": [18.1517, 74.5768], "mumbai": [19.0760, 72.8777], "navi mumbai": [19.0330, 73.0297],
+      "thane": [19.2183, 72.9781], "kalyan": [19.2403, 73.1305], "dombivli": [19.2183, 73.0867],
+      "vasai": [19.3919, 72.8397], "panvel": [18.9894, 73.1175], "palghar": [19.6967, 72.7699],
+      "chhatrapati sambhajinagar": [19.8762, 75.3433], "aurangabad": [19.8762, 75.3433],
+      "sambhajinagar": [19.8762, 75.3433], "jalna": [19.8347, 75.8816], "beed": [18.9891, 75.7601],
+      "parbhani": [19.2608, 76.7748], "hingoli": [19.7173, 77.1494], "nanded": [19.1383, 77.3210],
+      "latur": [18.4088, 76.5604], "osmanabad": [18.1860, 76.0419], "dharashiv": [18.1860, 76.0419],
+      "ahmednagar": [19.0948, 74.7480], "ahilyanagar": [19.0948, 74.7480], "shirdi": [19.7645, 74.4762],
+      "sangamner": [19.5678, 74.2115], "satara": [17.6805, 74.0183], "karad": [17.2894, 74.1818],
+      "sangli": [16.8524, 74.5815], "miraj": [16.8260, 74.6459], "kolhapur": [16.7050, 74.2433],
+      "ichalkaranji": [16.6912, 74.4605], "solapur": [17.6599, 75.9064], "pandharpur": [17.6789, 75.3249],
+      "ratnagiri": [16.9902, 73.3120], "sindhudurg": [16.3492, 73.5594], "alibag": [18.6414, 72.8722],
+      "buldhana": [20.5292, 76.1842], "khamgaon": [20.7077, 76.5680], "malkapur": [20.8870, 76.2012],
+      "akola": [20.7002, 77.0082], "washim": [20.1119, 77.1319], "amravati": [20.9320, 77.7523],
+      "yavatmal": [20.3899, 78.1307], "wardha": [20.7453, 78.6022], "nagpur": [21.1458, 79.0882],
+      "bhandara": [21.1669, 79.6500], "gondia": [21.4624, 80.1960], "chandrapur": [19.9615, 79.2961],
+      "gadchiroli": [20.1809, 80.0048],
+      "indore": [22.7196, 75.8577], "bhopal": [23.2599, 77.4126], "ujjain": [23.1765, 75.7885],
+      "burhanpur": [21.3090, 76.2292], "khandwa": [21.8257, 76.3526], "jabalpur": [23.1815, 79.9864],
+      "gwalior": [26.2183, 78.1828],
+      "surat": [21.1702, 72.8311], "vadodara": [22.3072, 73.1812], "ahmedabad": [23.0225, 72.5714],
+      "rajkot": [22.3039, 70.8022], "gandhinagar": [23.2156, 72.6369], "vapi": [20.3893, 72.9106],
+      "bengaluru": [12.9716, 77.5946], "bangalore": [12.9716, 77.5946], "belagavi": [15.8497, 74.4977],
+      "belgaum": [15.8497, 74.4977], "hubli": [15.3647, 75.1240], "mysuru": [12.2958, 76.6394],
+      "hyderabad": [17.3850, 78.4867], "secunderabad": [17.4399, 78.4983],
+      "goa": [15.4909, 73.8278], "panaji": [15.4909, 73.8278], "margao": [15.2832, 73.9862],
+      "delhi": [28.6139, 77.2090], "new delhi": [28.6139, 77.2090], "noida": [28.5355, 77.3910],
+      "gurugram": [28.4595, 77.0266], "gurgaon": [28.4595, 77.0266], "faridabad": [28.4089, 77.3178],
+      "jaipur": [26.9124, 75.7873], "udaipur": [24.5854, 73.7125], "jodhpur": [26.2389, 73.0243],
+      "chennai": [13.0827, 80.2707], "coimbatore": [11.0168, 76.9558],
+      "kolkata": [22.5726, 88.3639], "lucknow": [26.8467, 80.9462], "kanpur": [26.4499, 80.3319],
+      "chandigarh": [30.7333, 76.7794], "raipur": [21.2514, 81.6296], "patna": [25.5941, 85.1376],
+      "kochi": [9.9312, 76.2673], "visakhapatnam": [17.6868, 83.2185]
+    };
+
+    const STATE_COORDS = {
+      "maharashtra": [19.7515, 75.7139], "madhya pradesh": [22.9734, 78.6569],
+      "gujarat": [22.2587, 71.1924], "karnataka": [15.3173, 75.7139],
+      "telangana": [18.1124, 79.0193], "goa": [15.2993, 74.1240],
+      "rajasthan": [27.0238, 74.2179], "delhi": [28.6139, 77.2090],
+      "uttar pradesh": [26.8467, 80.9462], "tamil nadu": [11.1271, 78.6569],
+      "andhra pradesh": [15.9129, 79.7400], "kerala": [10.8505, 76.2711],
+      "west bengal": [22.9868, 87.8550], "punjab": [31.1471, 75.3412],
+      "haryana": [29.0588, 76.0856], "bihar": [25.0961, 85.3131],
+      "chhattisgarh": [21.2787, 81.8661], "odisha": [20.9517, 85.0985],
+      "jharkhand": [23.6102, 85.2799], "assam": [26.2006, 92.9376],
+      "uttarakhand": [30.0668, 79.0193], "himachal pradesh": [31.1048, 77.1734],
+      "jammu & kashmir": [33.7782, 76.5762], "chandigarh": [30.7333, 76.7794],
+      "puducherry": [11.9416, 79.8083]
+    };
+
+    function populateStateSelect(selectId, defaultVal = "Maharashtra") {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const prev = sel.value || defaultVal;
+      sel.innerHTML = INDIAN_STATES.map((st) => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join("");
+      sel.value = INDIAN_STATES.includes(prev) ? prev : defaultVal;
+    }
+
+    function normalizeLocKey(str) {
+      return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function inferStateFromCity(cityRaw) {
+      const key = normalizeLocKey(cityRaw);
+      if (!key) return "Maharashtra";
+      const mpCities = ["indore", "bhopal", "ujjain", "burhanpur", "khandwa", "jabalpur", "gwalior"];
+      const gjCities = ["surat", "vadodara", "ahmedabad", "rajkot", "gandhinagar", "vapi"];
+      const kaCities = ["bengaluru", "bangalore", "belagavi", "belgaum", "hubli", "mysuru"];
+      const tsCities = ["hyderabad", "secunderabad"];
+      const dlCities = ["delhi", "new delhi"];
+      const upCities = ["noida", "lucknow", "kanpur"];
+      const hrCities = ["gurugram", "gurgaon", "faridabad"];
+      const rjCities = ["jaipur", "udaipur", "jodhpur"];
+      const tnCities = ["chennai", "coimbatore"];
+      if (mpCities.includes(key)) return "Madhya Pradesh";
+      if (gjCities.includes(key)) return "Gujarat";
+      if (kaCities.includes(key)) return "Karnataka";
+      if (tsCities.includes(key)) return "Telangana";
+      if (dlCities.includes(key)) return "Delhi";
+      if (upCities.includes(key)) return "Uttar Pradesh";
+      if (hrCities.includes(key)) return "Haryana";
+      if (rjCities.includes(key)) return "Rajasthan";
+      if (tnCities.includes(key)) return "Tamil Nadu";
+      if (key === "goa" || key === "panaji" || key === "margao") return "Goa";
+      if (key === "kolkata") return "West Bengal";
+      if (key === "chandigarh") return "Chandigarh";
+      if (key === "raipur") return "Chhattisgarh";
+      if (key === "patna") return "Bihar";
+      if (key === "kochi") return "Kerala";
+      if (key === "visakhapatnam") return "Andhra Pradesh";
+      return "Maharashtra";
+    }
+
+    function getCoordsForLocation(city, stateName) {
+      const cKey = normalizeLocKey(city);
+      if (cKey && CITY_COORDS[cKey]) return { coords: CITY_COORDS[cKey], precision: "city" };
+      if (cKey) {
+        const partial = Object.keys(CITY_COORDS).find((k) => cKey.includes(k) || k.includes(cKey));
+        if (partial) return { coords: CITY_COORDS[partial], precision: "city" };
+      }
+      const sKey = normalizeLocKey(stateName);
+      if (sKey && STATE_COORDS[sKey]) return { coords: STATE_COORDS[sKey], precision: "state" };
+      return null;
+    }
+
+    function haversineKm(c1, c2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(c2[0] - c1[0]);
+      const dLon = toRad(c2[1] - c1[1]);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(c1[0])) * Math.cos(toRad(c2[0])) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function getLocationProximity(targetProfile, refProfile) {
+      const refCity = (refProfile?.village || "Jalgaon").trim();
+      const refState = (refProfile?.state || inferStateFromCity(refCity)).trim();
+      const tCity = (targetProfile?.village || "").trim();
+      const tState = (targetProfile?.state || (tCity ? inferStateFromCity(tCity) : "")).trim();
+
+      if (!tCity && !tState) return { rankKm: 999999, badge: "" };
+      if (tCity && refCity && normalizeLocKey(tCity) === normalizeLocKey(refCity)) {
+        return { rankKm: 0, badge: t("sameCityBadge") };
+      }
+
+      const refGeo = getCoordsForLocation(refCity, refState);
+      const tGeo = getCoordsForLocation(tCity, tState);
+      if (refGeo && tGeo) {
+        const km = haversineKm(refGeo.coords, tGeo.coords);
+        if (tGeo.precision === "city" && refGeo.precision === "city") {
+          return { rankKm: Math.max(5, km), badge: t("kmAwayBadge")(Math.max(5, km)) };
+        }
+        const sameSt = tState && refState && normalizeLocKey(tState) === normalizeLocKey(refState);
+        return { rankKm: sameSt ? Math.min(km, 450) : Math.max(km, 500), badge: sameSt ? t("sameStateBadge") : t("kmAwayBadge")(km) };
+      }
+
+      if (tState && refState && normalizeLocKey(tState) === normalizeLocKey(refState)) {
+        return { rankKm: 480, badge: t("sameStateBadge") };
+      }
+      return { rankKm: 50000, badge: "" };
+    }
+
+    function formatLocationLine(p, vis) {
+      const parts = [];
+      if (vis.village && p.village) parts.push(p.village.trim());
+      if (vis.state && p.state) parts.push(p.state.trim());
+      return parts.join(", ");
+    }
+
+    function getDefaultFamilyDetails() {
+      return {
+        father: "unspecified",
+        mother: "unspecified",
+        dada: "unspecified",
+        dadi: "unspecified",
+        brothers: 0,
+        brothersMarried: 0,
+        sisters: 0,
+        sistersMarried: 0,
+        chacha: 0,
+        chachi: 0,
+        mama: 0,
+        mami: 0,
+        extraNote: ""
+      };
+    }
+
+    function readFamilyDetailsFromForm() {
+      const clampCount = (id) => Math.max(0, Math.min(15, parseInt(document.getElementById(id)?.value || "0", 10) || 0));
+      const brothers = clampCount("pfFamBrothers");
+      const brothersMarried = Math.min(brothers, clampCount("pfFamBrothersMarried"));
+      const sisters = clampCount("pfFamSisters");
+      const sistersMarried = Math.min(sisters, clampCount("pfFamSistersMarried"));
+      return {
+        father: document.getElementById("pfFamFather")?.value || "unspecified",
+        mother: document.getElementById("pfFamMother")?.value || "unspecified",
+        dada: document.getElementById("pfFamDada")?.value || "unspecified",
+        dadi: document.getElementById("pfFamDadi")?.value || "unspecified",
+        brothers,
+        brothersMarried,
+        sisters,
+        sistersMarried,
+        chacha: clampCount("pfFamChacha"),
+        chachi: clampCount("pfFamChachi"),
+        mama: clampCount("pfFamMama"),
+        mami: clampCount("pfFamMami"),
+        extraNote: (document.getElementById("pfFamExtraNote")?.value || "").trim()
+      };
+    }
+
+    function hasAnyFamilyDetails(fd) {
+      if (!fd || typeof fd !== "object") return false;
+      return (
+        fd.father !== "unspecified" || fd.mother !== "unspecified" ||
+        fd.dada !== "unspecified" || fd.dadi !== "unspecified" ||
+        (fd.brothers || 0) > 0 || (fd.sisters || 0) > 0 ||
+        (fd.chacha || 0) > 0 || (fd.chachi || 0) > 0 ||
+        (fd.mama || 0) > 0 || (fd.mami || 0) > 0 ||
+        Boolean((fd.extraNote || "").trim())
+      );
+    }
+
+    function generateAboutFamilyText(fdInput, lang = "en") {
+      const fd = { ...getDefaultFamilyDetails(), ...(fdInput || {}) };
+      if (!hasAnyFamilyDetails(fd)) return "";
+
+      const parts = [];
+      const f = fd.father, m = fd.mother, da = fd.dada, di = fd.dadi;
+
+      if (lang === "mr") {
+        // Parents (Respectful & warm Marathi)
+        if (f === "living" && m === "living") {
+          parts.push("सुसंस्कृत आणि प्रेमळ कुटुंबातून असून आई-वडिलांचे प्रेमळ मार्गदर्शन व आशीर्वाद लाभले आहेत.");
+        } else if (f === "late" && m === "living") {
+          parts.push("सुसंस्कृत आणि मूल्याधिष्ठित कुटुंबातून असून आईच्या मायाळू मार्गदर्शनाखाली तसेच स्वर्गवासी वडिलांच्या आदर्श संस्कारांचा व आशीर्वादांचा वारसा जपत वाटचाल करत आहेत.");
+        } else if (f === "living" && m === "late") {
+          parts.push("सुसंस्कृत आणि प्रेमळ कुटुंबातून असून वडिलांच्या खंबीर मार्गदर्शनाखाली तसेच स्वर्गवासी आईच्या गोड आठवणी व संस्कारांचा वारसा जपत वाटचाल करत आहेत.");
+        } else if (f === "late" && m === "late") {
+          parts.push("स्वर्गवासी आई-वडिलांचे उत्तम संस्कार, मूल्ये आणि आशीर्वाद जपत सन्मानाने वाटचाल करणारे सुसंस्कृत कुटुंब आहे.");
+        } else if (f === "living") {
+          parts.push("वडिलांच्या प्रेमळ मार्गदर्शनाखाली घडलेले सुसंस्कृत कुटुंब आहे.");
+        } else if (m === "living") {
+          parts.push("आईच्या मायाळू मार्गदर्शनाखाली घडलेले सुसंस्कृत कुटुंब आहे.");
+        } else if (f === "late") {
+          parts.push("स्वर्गवासी वडिलांचे आदर्श संस्कार व आशीर्वाद जपणारे सुसंस्कृत कुटुंब आहे.");
+        } else if (m === "late") {
+          parts.push("स्वर्गवासी आईचे गोड संस्कार व आशीर्वाद जपणारे सुसंस्कृत कुटुंब आहे.");
+        }
+
+        // Grandparents (Dada / Dadi)
+        if (da === "living" && di === "living") {
+          parts.push("घरात आजी-आजोबांचे (दादा व दादी) प्रेमळ सान्निध्य व आशीर्वाद लाभले आहेत.");
+        } else if (da === "living" && di === "late") {
+          parts.push("आजोबांचे (दादा) प्रेमळ सान्निध्य लाभले असून स्वर्गवासी आजीच्या (दादी) गोड आठवणी व आशीर्वाद कुटुंबासोबत आहेत.");
+        } else if (da === "late" && di === "living") {
+          parts.push("आजीचे (दादी) प्रेमळ सान्निध्य लाभले असून स्वर्गवासी आजोबांच्या (दादा) संस्कारांचा वारसा कुटुंबासोबत आहे.");
+        } else if (da === "living") {
+          parts.push("आजोबांचे (दादा) प्रेमळ सान्निध्य व आशीर्वाद कुटुंबाला लाभले आहेत.");
+        } else if (di === "living") {
+          parts.push("आजीचे (दादी) प्रेमळ सान्निध्य व आशीर्वाद कुटुंबाला लाभले आहेत.");
+        } else if (da === "late" && di === "late") {
+          parts.push("स्वर्गवासी आजी-आजोबांच्या (दादा-दादी) परंपरा व आशीर्वादांचा आदर जपणारे कुटुंब आहे.");
+        }
+
+        // Siblings (Brothers + Bhabhi, Sisters + Jijaji)
+        const sibList = [];
+        if (fd.brothers > 0) {
+          const bMar = Math.min(fd.brothers, fd.brothersMarried || 0);
+          if (bMar === fd.brothers) {
+            sibList.push(`${fd.brothers} भाऊ (${bMar === 1 ? "विवाहित — वहिनींसह" : `सर्व ${bMar} विवाहित — वहिनींसह`})`);
+          } else if (bMar > 0) {
+            sibList.push(`${fd.brothers} भाऊ (त्यापैकी ${bMar} विवाहित — वहिनींसह)`);
+          } else {
+            sibList.push(`${fd.brothers} भाऊ`);
+          }
+        }
+        if (fd.sisters > 0) {
+          const sMar = Math.min(fd.sisters, fd.sistersMarried || 0);
+          const sisWord = fd.sisters === 1 ? "बहीण" : "बहिणी";
+          if (sMar === fd.sisters) {
+            sibList.push(`${fd.sisters} ${sisWord} (${sMar === 1 ? "विवाहित — मेहुण्यांसह" : `सर्व ${sMar} विवाहित — मेहुण्यांसह`})`);
+          } else if (sMar > 0) {
+            sibList.push(`${fd.sisters} ${sisWord} (त्यापैकी ${sMar} विवाहित — मेहुण्यांसह)`);
+          } else {
+            sibList.push(`${fd.sisters} ${sisWord}`);
+          }
+        }
+        if (sibList.length) {
+          parts.push(`भावंडांमध्ये ${sibList.join(" आणि ")} असा आनंदी व एकोप्याचा परिवार आहे.`);
+        }
+
+        // Extended family (Chacha, Chachi, Mama, Mami)
+        const ext = [];
+        if (fd.chacha > 0) ext.push(`${fd.chacha} काका`);
+        if (fd.chachi > 0) ext.push(`${fd.chachi} काकू`);
+        if (fd.mama > 0) ext.push(`${fd.mama} मामा`);
+        if (fd.mami > 0) ext.push(`${fd.mami} मामी`);
+        if (ext.length) {
+          const joined = ext.length > 1 ? `${ext.slice(0, -1).join(", ")} आणि ${ext[ext.length - 1]}` : ext[0];
+          parts.push(`विस्तारित परिवारात ${joined} यांचा स्नेहपूर्ण व भक्कम आधार आहे.`);
+        }
+
+        if (fd.extraNote) parts.push(fd.extraNote);
+        return parts.join(" ");
+      }
+
+      // English (Warm, dignified matrimonial prose)
+      if (f === "living" && m === "living") {
+        parts.push("Comes from a warm, close-knit family blessed with the loving guidance of both parents.");
+      } else if (f === "late" && m === "living") {
+        parts.push("Raised in a values-driven family under the devoted care and guidance of a loving mother, carrying forward the cherished legacy and blessings of a late father.");
+      } else if (f === "living" && m === "late") {
+        parts.push("Raised in a close-knit, values-oriented family under the steady guidance of a devoted father, honoring the fond memories and blessings of a late mother.");
+      } else if (f === "late" && m === "late") {
+        parts.push("Carries forward the strong values, warmth, and cherished blessings of late parents.");
+      } else if (f === "living") {
+        parts.push("Comes from a respectful family guided by a caring father.");
+      } else if (m === "living") {
+        parts.push("Comes from a respectful family guided by a caring mother.");
+      } else if (f === "late") {
+        parts.push("Carries forward the strong values and blessings of a late father.");
+      } else if (m === "late") {
+        parts.push("Carries forward the fond values and blessings of a late mother.");
+      }
+
+      if (da === "living" && di === "living") {
+        parts.push("The home is further blessed by the warmth and wisdom of paternal grandparents (Dada and Dadi).");
+      } else if (da === "living" && di === "late") {
+        parts.push("Blessed with the warm presence of paternal grandfather (Dada), while cherishing the loving memory of late grandmother (Dadi).");
+      } else if (da === "late" && di === "living") {
+        parts.push("Blessed with the warm presence of paternal grandmother (Dadi), while honoring the cherished legacy of late grandfather (Dada).");
+      } else if (da === "living") {
+        parts.push("Blessed with the warm presence and guidance of paternal grandfather (Dada).");
+      } else if (di === "living") {
+        parts.push("Blessed with the warm presence and guidance of paternal grandmother (Dadi).");
+      } else if (da === "late" && di === "late") {
+        parts.push("Honors the enduring traditions and blessings of late paternal grandparents (Dada and Dadi).");
+      }
+
+      const sibParts = [];
+      if (fd.brothers > 0) {
+        const bMar = Math.min(fd.brothers, fd.brothersMarried || 0);
+        const bWord = fd.brothers === 1 ? "brother" : "brothers";
+        if (bMar === fd.brothers) {
+          sibParts.push(`${fd.brothers} ${bWord} (${bMar === 1 ? "happily married, with sister-in-law" : `all ${bMar} happily married, with sisters-in-law`})`);
+        } else if (bMar > 0) {
+          sibParts.push(`${fd.brothers} ${bWord} (${bMar} happily married, with ${bMar === 1 ? "sister-in-law" : "sisters-in-law"})`);
+        } else {
+          sibParts.push(`${fd.brothers} ${bWord}`);
+        }
+      }
+      if (fd.sisters > 0) {
+        const sMar = Math.min(fd.sisters, fd.sistersMarried || 0);
+        const sWord = fd.sisters === 1 ? "sister" : "sisters";
+        if (sMar === fd.sisters) {
+          sibParts.push(`${fd.sisters} ${sWord} (${sMar === 1 ? "happily married, with brother-in-law" : `all ${sMar} happily married, with brothers-in-law`})`);
+        } else if (sMar > 0) {
+          sibParts.push(`${fd.sisters} ${sWord} (${sMar} happily married, with ${sMar === 1 ? "brother-in-law" : "brothers-in-law"})`);
+        } else {
+          sibParts.push(`${fd.sisters} ${sWord}`);
+        }
+      }
+      if (sibParts.length) {
+        parts.push(`Has ${sibParts.join(" and ")}.`);
+      }
+
+      const extParts = [];
+      if (fd.chacha > 0) extParts.push(`${fd.chacha} paternal ${fd.chacha === 1 ? "uncle" : "uncles"} (Chacha)`);
+      if (fd.chachi > 0) extParts.push(`${fd.chachi} paternal ${fd.chachi === 1 ? "aunt" : "aunts"} (Chachi)`);
+      if (fd.mama > 0) extParts.push(`${fd.mama} maternal ${fd.mama === 1 ? "uncle" : "uncles"} (Mama)`);
+      if (fd.mami > 0) extParts.push(`${fd.mami} maternal ${fd.mami === 1 ? "aunt" : "aunts"} (Mami)`);
+      if (extParts.length) {
+        const joined = extParts.length > 1 ? `${extParts.slice(0, -1).join(", ")}, and ${extParts[extParts.length - 1]}` : extParts[0];
+        parts.push(`Supported by an affectionate extended family including ${joined}.`);
+      }
+
+      if (fd.extraNote) parts.push(fd.extraNote);
+      return parts.join(" ");
+    }
+
+    function updateFamilyAutoPreview() {
+      const fd = readFamilyDetailsFromForm();
+      const mrText = generateAboutFamilyText(fd, "mr");
+      const enText = generateAboutFamilyText(fd, "en");
+      const mrEl = document.getElementById("pfFamPreviewMr");
+      const enEl = document.getElementById("pfFamPreviewEn");
+      if (mrEl) mrEl.textContent = mrText || (currentLang === "mr" ? "वरील पर्याय निवडताच मराठी कुटुंब परिचय येथे दिसेल." : "Marathi preview will appear here once options are selected.");
+      if (enEl) enEl.textContent = enText || "English preview will appear here once options are selected.";
+    }
+
+    function getProfileAboutFamilyDisplay(p, lang) {
+      if (p.familyDetails && hasAnyFamilyDetails(p.familyDetails)) {
+        return generateAboutFamilyText(p.familyDetails, lang);
+      }
+      return (p.aboutFamily || "").trim();
+    }
+
+    // =========================================================================
+    // 4C. MEMORIES 3D PHOTO ALBUM & AUTO-LOOPING SOUNDTRACK ENGINE
+    // =========================================================================
+    function parseMemoriesEntries() {
+      const rawList = Array.isArray(state.settings.memoriesFiles) && state.settings.memoriesFiles.length
+        ? state.settings.memoriesFiles
+        : ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg", "mem7.jpg", "mem8.jpg"];
+      return rawList.map((entry, idx) => {
+        const parts = String(entry || "").split("|").map((s) => s.trim());
+        const file = parts[0] || `mem${idx + 1}.jpg`;
+        const capMr = parts[1] || `सोनेरी आठवण #${idx + 1}`;
+        const capEn = parts[2] || `Cherished Memory #${idx + 1}`;
+        return { file, capMr, capEn, index: idx };
+      }).filter((e) => e.file);
+    }
+
+    function buildAlbumPageInnerHtml(item, pageNum, totalPhotos, side) {
+      if (!item) {
+        return `
+          <div class="album-photo-frame flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-cream-100 to-cream-200">
+            <div class="album-corner album-corner-tl"></div><div class="album-corner album-corner-tr"></div>
+            <div class="album-corner album-corner-bl"></div><div class="album-corner album-corner-br"></div>
+            <div class="text-2xl mb-2 opacity-60">✦</div>
+            <div class="font-serif text-sm sm:text-base font-bold text-brand-800">${escapeHtml(t("albumEmptyPageTitle"))}</div>
+            <p class="text-[11px] text-stone-500 mt-1 max-w-[200px]">${escapeHtml(t("albumEmptyPageSub"))}</p>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-[11px] text-stone-400 font-semibold">
+            <span>${side === "left" ? "‹" : ""}</span>
+            <span>${pageNum}</span>
+            <span>${side === "right" ? "›" : ""}</span>
+          </div>`;
+      }
+      const caption = currentLang === "mr" ? item.capMr : item.capEn;
+      const src = `memories/${encodeURIComponent(item.file)}`;
+      const fallbackSvg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#68283C"/><stop offset="100%" stop-color="#B69A66"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="36" y="36" width="728" height="528" rx="18" fill="none" stroke="#F8F4EC" stroke-opacity="0.45" stroke-width="3"/><text x="400" y="275" text-anchor="middle" fill="#F8F4EC" font-family="Georgia,serif" font-size="30" font-weight="bold">memories/${item.file}</text><text x="400" y="325" text-anchor="middle" fill="#F8F4EC" fill-opacity="0.85" font-family="sans-serif" font-size="18">Akshay Vadhu Var Kendra Album</text></svg>`)}`;
+      return `
+        <div class="album-photo-frame">
+          <div class="album-corner album-corner-tl"></div><div class="album-corner album-corner-tr"></div>
+          <div class="album-corner album-corner-bl"></div><div class="album-corner album-corner-br"></div>
+          <img src="${src}" alt="${escapeHtml(caption)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSvg}';" />
+        </div>
+        <div class="mt-2.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <span class="font-serif font-bold text-brand-900 truncate">${escapeHtml(caption)}</span>
+          <span class="shrink-0 font-mono text-[10px] text-stone-400">${pageNum}/${totalPhotos}</span>
+        </div>`;
+    }
+
+    function renderMemoriesAlbum() {
+      const items = parseMemoriesEntries();
+      const totalSpreads = Math.max(1, Math.ceil(items.length / 2));
+      if (currentAlbumSpread >= totalSpreads) currentAlbumSpread = totalSpreads - 1;
+      if (currentAlbumSpread < 0) currentAlbumSpread = 0;
+
+      const leftIdx = currentAlbumSpread * 2;
+      const rightIdx = leftIdx + 1;
+      const leftItem = items[leftIdx] || null;
+      const rightItem = items[rightIdx] || null;
+
+      const leftEl = document.getElementById("albumLeftPage");
+      const rightEl = document.getElementById("albumRightPage");
+      if (leftEl) leftEl.innerHTML = buildAlbumPageInnerHtml(leftItem, leftIdx + 1, items.length, "left");
+      if (rightEl) rightEl.innerHTML = buildAlbumPageInnerHtml(rightItem, Math.min(rightIdx + 1, items.length), items.length, "right");
+
+      const prevBtn = document.getElementById("albumPrevBtn");
+      const nextBtn = document.getElementById("albumNextBtn");
+      if (prevBtn) { prevBtn.textContent = t("albumPrevBtn"); prevBtn.disabled = currentAlbumSpread === 0; }
+      if (nextBtn) { nextBtn.textContent = t("albumNextBtn"); nextBtn.disabled = currentAlbumSpread >= totalSpreads - 1; }
+
+      const statusEl = document.getElementById("albumSpreadStatus");
+      if (statusEl) {
+        statusEl.textContent = t("albumSpreadStatus")(
+          currentAlbumSpread + 1, totalSpreads, leftIdx + 1, Math.min(rightIdx + 1, items.length), items.length
+        );
+      }
+      const hintEl = document.getElementById("albumHintText");
+      if (hintEl) hintEl.textContent = t("albumHintText");
+
+      const dotsEl = document.getElementById("albumSpreadDots");
+      if (dotsEl) {
+        dotsEl.innerHTML = Array.from({ length: totalSpreads }).map((_, idx) =>
+          `<button type="button" onclick="jumpToAlbumSpread(${idx})" aria-label="Spread ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentAlbumSpread ? "w-7 bg-brand-800" : "w-2 bg-gold-400/60 hover:bg-brand-600"}"></button>`
+        ).join("");
+      }
+    }
+
+    function jumpToAlbumSpread(targetIdx) {
+      if (albumIsFlipping || targetIdx === currentAlbumSpread) return;
+      const dir = targetIdx > currentAlbumSpread ? 1 : -1;
+      turnAlbumPage(dir, targetIdx);
+    }
+
+    function turnAlbumPage(dir, forcedTarget = null) {
+      if (albumIsFlipping) return;
+      const items = parseMemoriesEntries();
+      const totalSpreads = Math.max(1, Math.ceil(items.length / 2));
+      const nextSpread = forcedTarget !== null ? forcedTarget : currentAlbumSpread + dir;
+      if (nextSpread < 0 || nextSpread >= totalSpreads) return;
+
+      // Ensure soundtrack starts if user clicked album directly
+      if (isInMemoriesSection) tryStartMemoriesMusic();
+
+      albumIsFlipping = true;
+      const curLeftIdx = currentAlbumSpread * 2;
+      const curRightIdx = curLeftIdx + 1;
+      const nxtLeftIdx = nextSpread * 2;
+      const nxtRightIdx = nxtLeftIdx + 1;
+
+      const leftEl = document.getElementById("albumLeftPage");
+      const rightEl = document.getElementById("albumRightPage");
+      const flipLayer = document.getElementById("albumFlipLayer");
+
+      const flipper = document.createElement("div");
+      if (dir > 0) {
+        // Turning right page forward to left
+        flipper.className = "album-flipper album-flipper-next";
+        flipper.innerHTML = `
+          <div class="album-flipper-face album-flipper-front">${buildAlbumPageInnerHtml(items[curRightIdx] || null, Math.min(curRightIdx + 1, items.length), items.length, "right")}</div>
+          <div class="album-flipper-face album-flipper-back">${buildAlbumPageInnerHtml(items[nxtLeftIdx] || null, nxtLeftIdx + 1, items.length, "left")}</div>`;
+        // Reveal underlying next right page immediately beneath the flipping leaf
+        if (rightEl) rightEl.innerHTML = buildAlbumPageInnerHtml(items[nxtRightIdx] || null, Math.min(nxtRightIdx + 1, items.length), items.length, "right");
+      } else {
+        // Turning left page back to right
+        flipper.className = "album-flipper album-flipper-prev";
+        flipper.innerHTML = `
+          <div class="album-flipper-face album-flipper-front">${buildAlbumPageInnerHtml(items[curLeftIdx] || null, curLeftIdx + 1, items.length, "left")}</div>
+          <div class="album-flipper-face album-flipper-back">${buildAlbumPageInnerHtml(items[nxtRightIdx] || null, Math.min(nxtRightIdx + 1, items.length), items.length, "right")}</div>`;
+        // Reveal underlying previous left page immediately beneath the flipping leaf
+        if (leftEl) leftEl.innerHTML = buildAlbumPageInnerHtml(items[nxtLeftIdx] || null, nxtLeftIdx + 1, items.length, "left");
+      }
+
+      if (flipLayer) {
+        flipLayer.innerHTML = "";
+        flipLayer.appendChild(flipper);
+      }
+
+      const finishFlip = () => {
+        currentAlbumSpread = nextSpread;
+        if (flipLayer) flipLayer.innerHTML = "";
+        renderMemoriesAlbum();
+        albumIsFlipping = false;
+      };
+      flipper.addEventListener("animationend", finishFlip, { once: true });
+      setTimeout(() => { if (albumIsFlipping) finishFlip(); }, 900);
+    }
+
+    function setupMemoriesAudioSource() {
+      const audio = document.getElementById("memoriesAudio");
+      if (!audio) return;
+      const trackFile = (state.settings.memoriesMusicFile || "memories.mp3").trim();
+      const desiredSrc = `music/${encodeURIComponent(trackFile)}`;
+      if (audio.dataset.trackFile !== desiredSrc) {
+        audio.dataset.trackFile = desiredSrc;
+        audio.src = desiredSrc;
+        audio.loop = true;
+      }
+    }
+
+    function tryStartMemoriesMusic() {
+      const audio = document.getElementById("memoriesAudio");
+      if (!audio || !isInMemoriesSection || isAdminLoggedIn || loggedInMemberId || document.hidden) return;
+      setupMemoriesAudioSource();
+      audio.loop = true;
+      if (memoriesFadeTimer) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
+      if (!audio.paused) {
+        audio.volume = 0.65;
+        return;
+      }
+      audio.volume = 0.05;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          memoriesPendingGesture = false;
+          let v = 0.05;
+          memoriesFadeTimer = setInterval(() => {
+            if (!isInMemoriesSection || audio.paused) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; return; }
+            v = Math.min(0.65, v + 0.06);
+            audio.volume = v;
+            if (v >= 0.65) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
+          }, 60);
+        }).catch(() => {
+          // Browser blocked autoplay before first gesture — unlock silently on first user interaction
+          memoriesPendingGesture = true;
+        });
+      }
+    }
+
+    function stopMemoriesMusic() {
+      const audio = document.getElementById("memoriesAudio");
+      memoriesPendingGesture = false;
+      if (!audio || audio.paused) return;
+      if (memoriesFadeTimer) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
+      let v = audio.volume;
+      memoriesFadeTimer = setInterval(() => {
+        v = Math.max(0, v - 0.08);
+        audio.volume = v;
+        if (v <= 0.01) {
+          clearInterval(memoriesFadeTimer);
+          memoriesFadeTimer = null;
+          audio.pause();
+        }
+      }, 45);
+    }
+
+    function enterMemoriesFromNav() {
+      isInMemoriesSection = true;
+      tryStartMemoriesMusic();
+    }
+
+    function initMemoriesSectionInteractions() {
+      setupMemoriesAudioSource();
+      const sec = document.getElementById("memoriesSection");
+      if (sec && !memoriesObserver && "IntersectionObserver" in window) {
+        memoriesObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !isAdminLoggedIn && !loggedInMemberId) {
+              isInMemoriesSection = true;
+              tryStartMemoriesMusic();
+            } else {
+              isInMemoriesSection = false;
+              stopMemoriesMusic();
+            }
+          });
+        }, { threshold: 0.25 });
+        memoriesObserver.observe(sec);
+      }
+
+      // Swipe / Touch support on album stage
+      const stage = document.getElementById("memoriesAlbumStage");
+      if (stage && !stage.dataset.swipeBound) {
+        stage.dataset.swipeBound = "1";
+        let startX = 0;
+        stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          if (dx < -45) turnAlbumPage(1);
+          else if (dx > 45) turnAlbumPage(-1);
+        }, { passive: true });
+      }
+    }
+
+    // Unlock looping Memories music silently on first gesture if user scrolled there before clicking
+    ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        if (memoriesPendingGesture && isInMemoriesSection) tryStartMemoriesMusic();
+      }, { passive: true });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!isInMemoriesSection || isAdminLoggedIn || loggedInMemberId) return;
+      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+      if (e.key === "ArrowRight") turnAlbumPage(1);
+      if (e.key === "ArrowLeft") turnAlbumPage(-1);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopMemoriesMusic();
+      else if (isInMemoriesSection) tryStartMemoriesMusic();
+    });
 
     function parseHeightToInches(raw) {
       if (!raw) return 0;
@@ -3015,6 +4131,8 @@
           ...def.settings, ...(loaded.settings || {}),
           slideshowFiles: Array.isArray(loaded.settings?.slideshowFiles) && loaded.settings.slideshowFiles.length ? loaded.settings.slideshowFiles : def.settings.slideshowFiles,
           businessPicsFiles: Array.isArray(loaded.settings?.businessPicsFiles) && loaded.settings.businessPicsFiles.length ? loaded.settings.businessPicsFiles : def.settings.businessPicsFiles,
+          memoriesFiles: Array.isArray(loaded.settings?.memoriesFiles) && loaded.settings.memoriesFiles.length ? loaded.settings.memoriesFiles : def.settings.memoriesFiles,
+          memoriesMusicFile: (loaded.settings?.memoriesMusicFile || def.settings.memoriesMusicFile).trim(),
           prices: { ...def.settings.prices, ...(loaded.settings?.prices || {}) },
           baseStats: { ...def.settings.baseStats, ...(loaded.settings?.baseStats || {}) },
           about: {
@@ -3032,7 +4150,7 @@
           visibility: { ...def.settings.visibility, ...(loaded.settings?.visibility || {}) }
         },
         melava: { ...def.melava, ...(loaded.melava || {}), slots: Array.isArray(loaded.melava?.slots) ? loaded.melava.slots : def.melava.slots },
-        profiles: Array.isArray(loaded.profiles) ? loaded.profiles : [],
+        profiles: Array.isArray(loaded.profiles) ? loaded.profiles.map((p) => ({ ...p, state: p.state || (p.village ? inferStateFromCity(p.village) : "Maharashtra") })) : [],
         matchRequests: Array.isArray(loaded.matchRequests) ? loaded.matchRequests : [],
         melavaRegistrations: Array.isArray(loaded.melavaRegistrations) ? loaded.melavaRegistrations : [],
         enquiries: Array.isArray(loaded.enquiries) ? loaded.enquiries : [],
@@ -3103,7 +4221,7 @@
 
     function toggleMobileNav() { document.getElementById("mobileNavDrawer").classList.toggle("hidden"); }
     function closeMobileNav() { document.getElementById("mobileNavDrawer").classList.add("hidden"); }
-    function showOnlyView(viewId) { ["view-landing", "view-member", "view-admin"].forEach((id) => document.getElementById(id).classList.toggle("hidden", id !== viewId)); }
+    function showOnlyView(viewId) { ["view-landing", "view-member", "view-admin"].forEach((id) => document.getElementById(id).classList.toggle("hidden", id !== viewId)); if (viewId !== "view-landing") { isInMemoriesSection = false; stopMemoriesMusic(); } }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     function toggleFaq(idx) {
@@ -3173,6 +4291,7 @@
         ["navAboutBtn", "mNavAboutBtn", "navAbout"],
         ["navHowItWorksBtn", "mNavHowItWorksBtn", "navHowItWorks"],
         ["navStoriesBtn", "mNavStoriesBtn", "navStories"],
+        ["navMemoriesBtn", "mNavMemoriesBtn", "navMemories"],
         ["navEventsBtn", "mNavEventsBtn", "navEvents"],
         ["navFaqBtn", "mNavFaqBtn", "navFaq"],
         ["navContactBtn", "mNavContactBtn", "navContact"]
@@ -3465,6 +4584,13 @@
       document.getElementById("shareStoryConsent").textContent = t("shareStoryConsent");
       document.getElementById("btnOpenShareStory").textContent = t("btnOpenShareStory");
 
+      // Memories Photo Album
+      document.getElementById("memoriesBadge").textContent = t("memoriesBadge");
+      document.getElementById("memoriesTitle").textContent = t("memoriesTitle");
+      document.getElementById("memoriesSubtitle").textContent = t("memoriesSubtitle");
+      renderMemoriesAlbum();
+      initMemoriesSectionInteractions();
+
       // Events Board
       document.getElementById("landingMelavaContainer").innerHTML = buildMelavaBoardHtml(false);
 
@@ -3479,7 +4605,10 @@
       document.getElementById("lblEnqName").textContent = t("lblEnqName");
       document.getElementById("lblEnqDob").textContent = t("lblEnqDob");
       document.getElementById("lblEnqCity").textContent = t("lblEnqCity");
+      document.getElementById("lblEnqState").textContent = t("lblEnqState");
       document.getElementById("lblEnqMobile").textContent = t("lblEnqMobile");
+      document.getElementById("lblEnqEducation").textContent = t("lblEnqEducation");
+      populateStateSelect("enqState", "Maharashtra");
       document.getElementById("lblEnqMaritalStatus").textContent = t("lblEnqMaritalStatus");
       document.getElementById("lblEnqConsent").textContent = t("lblEnqConsent");
       document.getElementById("btnSubmitEnquiry").textContent = t("btnSubmitEnquiry");
@@ -3570,6 +4699,8 @@
         dob,
         age,
         city: document.getElementById("enqCity").value.trim(),
+        state: document.getElementById("enqState").value || "Maharashtra",
+        education: document.getElementById("enqEducation").value.trim(),
         mobile: document.getElementById("enqMobile").value.trim(),
         maritalStatus: document.getElementById("enqMaritalStatus").value,
         consentAt: new Date().toISOString(),
@@ -3667,11 +4798,26 @@
       sel.value = unique.includes(prev) ? prev : "ALL";
     }
 
+    function onFilterStateChange() {
+      const me = state.profiles.find((p) => p.id === loggedInMemberId);
+      if (!me) return;
+      const targetGender = me.gender === "groom" ? "bride" : "groom";
+      const pool = state.profiles.filter((p) => p.gender === targetGender && !isProfileExpired(p) && !p.isHidden);
+      const selectedState = document.getElementById("filterState").value || "ALL";
+      const vis = state.settings.visibility;
+      const cityPool = selectedState === "ALL" ? pool : pool.filter((p) => (p.state || "").trim() === selectedState);
+      populateFilterSelect("filterCity", t("filterAllCity"), vis.village ? cityPool.map((p) => p.village) : []);
+      renderMemberProfiles();
+    }
+
     function resetMemberFilters() {
       document.getElementById("memberSearchInput").value = "";
-      ["filterReligion", "filterCaste", "filterHeight", "filterOccupation", "filterLanguage", "memberStatusFilter"].forEach((id) => { document.getElementById(id).value = "ALL"; });
-      document.getElementById("memberSortBy").value = "DEFAULT";
-      renderMemberProfiles();
+      ["filterEducation", "filterState", "filterCity", "filterReligion", "filterCaste", "filterHeight", "filterOccupation", "filterLanguage", "memberStatusFilter"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "ALL";
+      });
+      document.getElementById("memberSortBy").value = "NEAREST";
+      onFilterStateChange();
     }
 
     function renderMemberPortal() {
@@ -3709,6 +4855,11 @@
       const pool = state.profiles.filter((p) => p.gender === targetGender && !isProfileExpired(p) && !p.isHidden);
       const vis = state.settings.visibility;
 
+      populateFilterSelect("filterEducation", t("filterAllEducation"), vis.education ? pool.map((p) => p.education) : []);
+      populateFilterSelect("filterState", t("filterAllState"), vis.state ? pool.map((p) => p.state) : []);
+      const curStateSel = document.getElementById("filterState").value || "ALL";
+      const cityPool = curStateSel === "ALL" ? pool : pool.filter((p) => (p.state || "").trim() === curStateSel);
+      populateFilterSelect("filterCity", t("filterAllCity"), vis.village ? cityPool.map((p) => p.village) : []);
       populateFilterSelect("filterReligion", t("filterAllReligion"), vis.religion ? pool.map((p) => p.religion) : []);
       populateFilterSelect("filterCaste", t("filterAllCaste"), vis.caste ? pool.map((p) => p.caste) : []);
       populateFilterSelect("filterOccupation", t("filterAllOccupation"), vis.occupation ? pool.map((p) => p.occupation) : []);
@@ -3725,8 +4876,8 @@
       sf.value = prevSf;
 
       const sortSel = document.getElementById("memberSortBy");
-      const prevSort = sortSel.value || "DEFAULT";
-      sortSel.innerHTML = `<option value="DEFAULT">${escapeHtml(t("sortDefault"))}</option><option value="AGE_ASC">${escapeHtml(t("sortAgeAsc"))}</option><option value="AGE_DESC">${escapeHtml(t("sortAgeDesc"))}</option><option value="HEIGHT_DESC">${escapeHtml(t("sortHeightDesc"))}</option><option value="HEIGHT_ASC">${escapeHtml(t("sortHeightAsc"))}</option><option value="CASTE">${escapeHtml(t("sortCaste"))}</option><option value="OCCUPATION">${escapeHtml(t("sortOccupation"))}</option><option value="RELIGION">${escapeHtml(t("sortReligion"))}</option><option value="LANGUAGE">${escapeHtml(t("sortLanguage"))}</option><option value="NAME">${escapeHtml(t("sortName"))}</option>`;
+      const prevSort = sortSel.value || "NEAREST";
+      sortSel.innerHTML = `<option value="NEAREST">${escapeHtml(t("sortNearest"))}</option><option value="DEFAULT">${escapeHtml(t("sortDefault"))}</option><option value="EDUCATION">${escapeHtml(t("sortEducation"))}</option><option value="LOCATION">${escapeHtml(t("sortLocation"))}</option><option value="AGE_ASC">${escapeHtml(t("sortAgeAsc"))}</option><option value="AGE_DESC">${escapeHtml(t("sortAgeDesc"))}</option><option value="HEIGHT_DESC">${escapeHtml(t("sortHeightDesc"))}</option><option value="HEIGHT_ASC">${escapeHtml(t("sortHeightAsc"))}</option><option value="CASTE">${escapeHtml(t("sortCaste"))}</option><option value="OCCUPATION">${escapeHtml(t("sortOccupation"))}</option><option value="RELIGION">${escapeHtml(t("sortReligion"))}</option><option value="LANGUAGE">${escapeHtml(t("sortLanguage"))}</option><option value="NAME">${escapeHtml(t("sortName"))}</option>`;
       sortSel.value = prevSort;
 
       document.getElementById("memberSearchInput").placeholder = t("searchPlaceholder");
@@ -3753,12 +4904,21 @@
       const isSaved = getMySavedIds().includes(p.id);
 
       const publicRows = [];
-      ["age", "height", "religion", "caste", "language", "occupation", "education", "village"].forEach((key) => {
+      ["age", "height", "education", "occupation", "religion", "caste", "language"].forEach((key) => {
         if (vis[key] && p[key]) {
           const val = key === "age" ? `${p[key]} ${t("yearsUnit")}` : p[key];
           publicRows.push(`<div class="flex items-baseline justify-between gap-2 text-xs border-b border-white/10 pb-1"><span class="text-rose-200/80 shrink-0">${escapeHtml(fieldLabels[key])}</span><span class="text-white font-semibold text-right truncate">${escapeHtml(val)}</span></div>`);
         }
       });
+      const locLine = formatLocationLine(p, vis);
+      if (locLine) {
+        publicRows.push(`<div class="flex items-baseline justify-between gap-2 text-xs border-b border-white/10 pb-1"><span class="text-rose-200/80 shrink-0">${escapeHtml(fieldLabels.village)}</span><span class="text-white font-semibold text-right truncate">${escapeHtml(locLine)}</span></div>`);
+      }
+
+      const prox = (vis.village || vis.state) ? getLocationProximity(p, me) : { rankKm: 999999, badge: "" };
+      const proxPill = prox.badge
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-xs text-amber-200 border border-gold-400/50">📍 ${escapeHtml(prox.badge)}</span>`
+        : "";
 
       let reqPill = "";
       if (existingReq) {
@@ -3768,16 +4928,26 @@
         reqPill = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">${escapeHtml(pillText)}</span>`;
       }
 
+      const restingSubParts = [];
+      if (vis.age && p.age) restingSubParts.push(`${p.age} ${t("yearsUnit")}`);
+      if (locLine) restingSubParts.push(locLine);
+
       return `
         <div class="profile-card" onclick="toggleCardReveal(this, event)">
           <img src="${photoSrc}" alt="${escapeHtml(p.name)}" class="profile-card-img" loading="lazy" />
           <div class="profile-card-base-gradient"></div>
-          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
-            ${p.status !== "AVAILABLE" ? getStatusBadgeHtml(p.status) : "<span></span>"}
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5 z-10 pointer-events-none flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">${p.status !== "AVAILABLE" ? getStatusBadgeHtml(p.status) : ""}${proxPill}</div>
             ${reqPill}
           </div>
           <div class="profile-card-resting z-10">
-            <h3 class="text-white text-base sm:text-lg font-extrabold leading-snug drop-shadow-xs truncate">${escapeHtml(p.name)}</h3>
+            <div class="flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-white text-base sm:text-lg font-extrabold leading-snug drop-shadow-xs truncate">${escapeHtml(p.name)}</h3>
+                ${restingSubParts.length ? `<p class="text-[11px] font-semibold text-amber-200/95 truncate mt-0.5">${escapeHtml(restingSubParts.join(" • "))}</p>` : ""}
+              </div>
+              <button type="button" onclick="openProfileDetailModal('${escapeHtml(p.id)}', event)" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-amber-300 text-brand-900 text-[11px] font-extrabold shadow-sm transition-colors">${escapeHtml(t("cardAboutFamilyBtn"))}</button>
+            </div>
           </div>
           <div class="profile-card-drawer z-20">
             <div class="mb-2 flex items-start justify-between gap-2">
@@ -3798,18 +4968,24 @@
       if (!me) return;
       const targetGender = me.gender === "groom" ? "bride" : "groom";
       const q = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
+      const eduFilter = document.getElementById("filterEducation").value || "ALL";
+      const stateFilter = document.getElementById("filterState").value || "ALL";
+      const cityFilter = document.getElementById("filterCity").value || "ALL";
       const relFilter = document.getElementById("filterReligion").value || "ALL";
       const casteFilter = document.getElementById("filterCaste").value || "ALL";
       const heightMinIn = document.getElementById("filterHeight").value || "ALL";
       const occFilter = document.getElementById("filterOccupation").value || "ALL";
       const langFilter = document.getElementById("filterLanguage").value || "ALL";
       const statusFilter = document.getElementById("memberStatusFilter").value || "ALL";
-      const sortBy = document.getElementById("memberSortBy").value || "DEFAULT";
+      const sortBy = document.getElementById("memberSortBy").value || "NEAREST";
       const vis = state.settings.visibility;
 
       let filtered = state.profiles.filter((p) => {
         if (p.gender !== targetGender || isProfileExpired(p) || p.isHidden) return false;
         if (statusFilter !== "ALL" && p.status !== statusFilter) return false;
+        if (eduFilter !== "ALL" && (!vis.education || (p.education || "").trim() !== eduFilter)) return false;
+        if (stateFilter !== "ALL" && (!vis.state || (p.state || "").trim() !== stateFilter)) return false;
+        if (cityFilter !== "ALL" && (!vis.village || (p.village || "").trim() !== cityFilter)) return false;
         if (relFilter !== "ALL" && (!vis.religion || (p.religion || "").trim() !== relFilter)) return false;
         if (casteFilter !== "ALL" && (!vis.caste || (p.caste || "").trim() !== casteFilter)) return false;
         if (occFilter !== "ALL" && (!vis.occupation || (p.occupation || "").trim() !== occFilter)) return false;
@@ -3821,12 +4997,26 @@
         }
         if (!q) return true;
         const searchable = [p.name, p.id];
-        VISIBILITY_FIELD_KEYS.forEach((k) => { if (vis[k] && p[k]) searchable.push(String(p[k])); });
+        VISIBILITY_FIELD_KEYS.forEach((k) => {
+          if (!vis[k]) return;
+          if (k === "aboutFamily") searchable.push(getProfileAboutFamilyDisplay(p, currentLang));
+          else if (p[k]) searchable.push(String(p[k]));
+        });
         return searchable.join(" ").toLowerCase().includes(q);
       });
 
       const strCmp = (a, b) => (a || "zzz").localeCompare(b || "zzz");
-      if (sortBy === "AGE_ASC") filtered.sort((a, b) => (a.age || 99) - (b.age || 99));
+      if (sortBy === "NEAREST") {
+        filtered.sort((a, b) => {
+          const da = getLocationProximity(a, me).rankKm;
+          const db = getLocationProximity(b, me).rankKm;
+          if (da !== db) return da - db;
+          return strCmp(a.name, b.name);
+        });
+      }
+      else if (sortBy === "EDUCATION") filtered.sort((a, b) => strCmp(vis.education ? a.education : "", vis.education ? b.education : ""));
+      else if (sortBy === "LOCATION") filtered.sort((a, b) => strCmp(formatLocationLine(a, vis), formatLocationLine(b, vis)));
+      else if (sortBy === "AGE_ASC") filtered.sort((a, b) => (a.age || 99) - (b.age || 99));
       else if (sortBy === "AGE_DESC") filtered.sort((a, b) => (b.age || 0) - (a.age || 0));
       else if (sortBy === "HEIGHT_DESC") filtered.sort((a, b) => parseHeightToInches(b.height) - parseHeightToInches(a.height));
       else if (sortBy === "HEIGHT_ASC") filtered.sort((a, b) => (parseHeightToInches(a.height) || 999) - (parseHeightToInches(b.height) || 999));
@@ -3877,10 +5067,23 @@
       const isSaved = getMySavedIds().includes(p.id);
       const photoSrc = p.photo || getAvatarFallbackSvg(p.gender);
 
-      const detailItems = VISIBILITY_FIELD_KEYS.filter((k) => vis[k] && p[k]).map((k) => {
+      const detailItems = VISIBILITY_FIELD_KEYS.filter((k) => k !== "aboutFamily" && vis[k] && p[k]).map((k) => {
         const val = k === "age" ? `${p[k]} ${t("yearsUnit")}` : p[k];
         return `<div class="bg-cream-50 rounded-xl p-3 border border-cream-200"><div class="text-[11px] font-bold text-stone-500">${escapeHtml(fieldLabels[k])}</div><div class="text-sm font-bold text-brand-950 mt-0.5 break-words">${escapeHtml(val)}</div></div>`;
       }).join("");
+
+      const locLine = formatLocationLine(p, vis);
+      const prox = (vis.village || vis.state) ? getLocationProximity(p, me) : { badge: "" };
+      const familyText = vis.aboutFamily ? getProfileAboutFamilyDisplay(p, currentLang) : "";
+
+      const aboutFamilyBlock = vis.aboutFamily ? `
+        <div class="rounded-2xl bg-gradient-to-br from-cream-50 to-amber-50/50 border-2 border-gold-400/70 p-4 sm:p-5 space-y-2 shadow-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-brand-800 text-amber-200 flex items-center justify-center text-sm shrink-0">🏡</span>
+            <h4 class="font-serif text-base sm:text-lg font-bold text-brand-900">${escapeHtml(t("aboutFamilyHeading"))}</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${escapeHtml(familyText || t("aboutFamilyEmptyNote"))}</p>
+        </div>` : "";
 
       let actionBlock = "";
       if (existingReq) actionBlock = `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm font-bold text-emerald-800 text-center">${escapeHtml(t("alreadyInterestedNote"))}</div>`;
@@ -3895,31 +5098,40 @@
 
       document.getElementById("profileDetailContent").innerHTML = `
         <div id="biodataPrintSection">
-          <div class="relative">
-            <div class="h-64 sm:h-72 bg-stone-900 overflow-hidden"><img src="${photoSrc}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" /></div>
-            <button type="button" onclick="closeModal('profileDetailModal')" class="no-print absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white font-bold flex items-center justify-center">✕</button>
-            <div class="absolute bottom-3 left-3">${getStatusBadgeHtml(p.status)}</div>
-          </div>
-          <div class="p-5 sm:p-6 space-y-4">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-xl font-extrabold text-brand-900">${escapeHtml(p.name)}</h3>
-                <p class="text-xs font-bold text-brand-600 mt-0.5">${escapeHtml(p.id)} • ${escapeHtml(t("brandName"))}</p>
-              </div>
-              <div class="flex items-center gap-1.5 no-print">
-                <button type="button" onclick="toggleSaveProfile('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${isSaved ? "bg-amber-200 text-amber-950" : "bg-cream-200 text-brand-900 hover:bg-cream-300"}">${escapeHtml(isSaved ? t("savedProfileBtn") : t("saveProfileBtn"))}</button>
-                <button type="button" onclick="printElement('biodataPrintSection')" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">${escapeHtml(t("printBiodataBtn"))}</button>
+          <div class="relative grid grid-cols-1 md:grid-cols-12">
+            <button type="button" onclick="closeModal('profileDetailModal')" class="no-print absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 text-white font-bold flex items-center justify-center shadow-md">✕</button>
+            <div class="md:col-span-5 relative bg-stone-900 min-h-[280px] sm:min-h-[340px] md:min-h-full overflow-hidden">
+              <img src="${photoSrc}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+              <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+                ${getStatusBadgeHtml(p.status)}
+                ${prox.badge ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/70 text-amber-200 border border-gold-400/50">📍 ${escapeHtml(prox.badge)}</span>` : ""}
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${detailItems}</div>
-            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 text-xs text-brand-900 flex items-start gap-2">
-              <svg class="w-4 h-4 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              <span>${escapeHtml(t("privateFieldsProtectedNote"))}</span>
-            </div>
-            <div class="no-print space-y-3">
-              ${actionBlock}
-              <div class="text-center pt-1">
-                <button type="button" onclick="reportProfileConcern('${escapeHtml(p.id)}')" class="text-[11px] font-semibold text-stone-400 hover:text-red-700 hover:underline">${escapeHtml(t("reportProfileBtn"))}</button>
+            <div class="md:col-span-7 p-5 sm:p-6 space-y-4">
+              <div class="flex items-start justify-between gap-2 pr-8 md:pr-9">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-extrabold text-brand-900">${escapeHtml(p.name)}</h3>
+                  <p class="text-xs font-bold text-brand-600 mt-0.5">${escapeHtml(p.id)}${locLine ? " • " + escapeHtml(locLine) : ""}</p>
+                </div>
+                <div class="flex items-center gap-1.5 no-print shrink-0">
+                  <button type="button" onclick="toggleSaveProfile('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${isSaved ? "bg-amber-200 text-amber-950" : "bg-cream-200 text-brand-900 hover:bg-cream-300"}">${escapeHtml(isSaved ? t("savedProfileBtn") : t("saveProfileBtn"))}</button>
+                  <button type="button" onclick="printElement('biodataPrintSection')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">${escapeHtml(t("printBiodataBtn"))}</button>
+                </div>
+              </div>
+
+              ${aboutFamilyBlock}
+
+              <div class="grid grid-cols-2 gap-2.5">${detailItems}</div>
+
+              <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 text-xs text-brand-900 flex items-start gap-2">
+                <svg class="w-4 h-4 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>${escapeHtml(t("privateFieldsProtectedNote"))}</span>
+              </div>
+              <div class="no-print space-y-2.5">
+                ${actionBlock}
+                <div class="text-center pt-1">
+                  <button type="button" onclick="reportProfileConcern('${escapeHtml(p.id)}')" class="text-[11px] font-semibold text-stone-400 hover:text-red-700 hover:underline">${escapeHtml(t("reportProfileBtn"))}</button>
+                </div>
               </div>
             </div>
           </div>
@@ -4099,11 +5311,11 @@
     }
 
     function exportProfilesCsv() {
-      const headers = ["Member ID", "Name", "Category", "Age", "Marital Status", "Height", "Religion", "Caste", "Language", "Education", "Occupation", "Income", "Village/City", "Status", "Hidden", "Registered On", "Valid Until", "Payment Ref", "Mobile", "Parent Phone", "Email", "Full Address"];
+      const headers = ["Member ID", "Name", "Category", "Age", "Marital Status", "Height", "Religion", "Caste", "Language", "Education", "Occupation", "Income", "City", "State", "About Family", "Status", "Hidden", "Registered On", "Valid Until", "Payment Ref", "Mobile", "Parent Phone", "Email", "Full Address"];
       const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const rows = state.profiles.map((p) => [
         p.id, p.name, p.gender, p.age, p.maritalStatus || "", p.height || "", p.religion || "", p.caste || "",
-        p.language || "", p.education || "", p.occupation || "", p.income || "", p.village || "", p.status,
+        p.language || "", p.education || "", p.occupation || "", p.income || "", p.village || "", p.state || "", getProfileAboutFamilyDisplay(p, "en"), p.status,
         p.isHidden ? "Yes" : "No", p.registeredAt || "", getExpiryDateIso(p.registeredAt), p.paymentRef || "",
         p.mobile || "", p.parentPhone || "", p.email || "", p.fullAddress || ""
       ].map(csvCell).join(","));
@@ -4239,7 +5451,7 @@
         <div class="p-3.5 rounded-xl bg-cream-50 border border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div>
             <div class="font-extrabold text-brand-900 text-sm">${escapeHtml(e.name)} <span class="text-xs font-bold text-brand-600">(${escapeHtml(e.profileFor === "bride" ? t("roleBride") : t("roleGroom"))}${e.age ? `, ${e.age} ${t("yearsUnit")}` : ""})</span></div>
-            <div class="text-stone-600 mt-0.5">${escapeHtml(e.city)} • ${escapeHtml(e.mobile)} ${e.maritalStatus ? "• " + escapeHtml(e.maritalStatus) : ""} • ${escapeHtml(formatDisplayDate(e.createdAt))}</div>
+            <div class="text-stone-600 mt-0.5">${escapeHtml(e.city)}${e.state ? ", " + escapeHtml(e.state) : ""} ${e.education ? "• " + escapeHtml(e.education) : ""} • ${escapeHtml(e.mobile)} ${e.maritalStatus ? "• " + escapeHtml(e.maritalStatus) : ""} • ${escapeHtml(formatDisplayDate(e.createdAt))}</div>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="convertEnquiryToProfile('${escapeHtml(e.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">${escapeHtml(t("convertToProfileBtn"))}</button>
@@ -4327,12 +5539,19 @@
       document.getElementById("pfEditId").value = isEdit ? p.id : "";
 
       [
-        "lblPfName", "lblPfGender", "lblPfAge", "lblPfVillage", "lblPfMaritalStatus", "lblPfEducation",
+        "lblPfName", "lblPfGender", "lblPfAge", "lblPfVillage", "lblPfState", "lblPfMaritalStatus", "lblPfEducation",
         "lblPfIncome", "lblPfRegisteredAt", "pfOptionalSectionTitle", "pfOptionalHintLine",
         "lblPfReligion", "lblPfCaste", "lblPfHeight", "lblPfOccupation", "lblPfLanguage",
+        "pfFamilySectionTitle", "pfFamilySectionHint", "lblPfFamFather", "lblPfFamMother", "lblPfFamDada", "lblPfFamDadi",
+        "lblPfFamBrothers", "lblPfFamBrothersMarried", "lblPfFamSisters", "lblPfFamSistersMarried",
+        "lblPfFamChacha", "lblPfFamChachi", "lblPfFamMama", "lblPfFamMami", "lblPfFamExtraNote", "pfFamPreviewTitle",
         "lblPfAbout", "pfPrivateSectionTitle", "lblPfMobile", "lblPfParentPhone",
         "lblPfEmail", "lblPfFullAddress", "lblPfPaymentRef", "lblPfPhoto", "btnPfCancel", "btnPfSave"
       ].forEach((id) => { document.getElementById(id).textContent = t(id); });
+
+      populateStateSelect("pfState", p?.state || prefillEnq?.state || "Maharashtra");
+      const famOptsHtml = `<option value="unspecified">${escapeHtml(t("famStatusUnspec"))}</option><option value="living">${escapeHtml(t("famStatusLiving"))}</option><option value="late">${escapeHtml(t("famStatusLate"))}</option>`;
+      ["pfFamFather", "pfFamMother", "pfFamDada", "pfFamDadi"].forEach((id) => { document.getElementById(id).innerHTML = famOptsHtml; });
 
       const genderSel = document.getElementById("pfGender");
       genderSel.innerHTML = `<option value="groom">${escapeHtml(t("roleGroom"))}</option><option value="bride">${escapeHtml(t("roleBride"))}</option>`;
@@ -4349,9 +5568,26 @@
       genderSel.value = p?.gender || prefillEnq?.profileFor || "groom";
       document.getElementById("pfAge").value = p?.age || prefillEnq?.age || "";
       document.getElementById("pfVillage").value = p?.village || prefillEnq?.city || "";
+      document.getElementById("pfState").value = p?.state || prefillEnq?.state || inferStateFromCity(p?.village || prefillEnq?.city || "") || "Maharashtra";
       if (p?.maritalStatus) msSel.value = p.maritalStatus;
       else if (prefillEnq?.maritalStatus) msSel.value = prefillEnq.maritalStatus;
-      document.getElementById("pfEducation").value = p?.education || "";
+      document.getElementById("pfEducation").value = p?.education || prefillEnq?.education || "";
+
+      const fd = { ...getDefaultFamilyDetails(), ...(p?.familyDetails || {}) };
+      document.getElementById("pfFamFather").value = fd.father || "unspecified";
+      document.getElementById("pfFamMother").value = fd.mother || "unspecified";
+      document.getElementById("pfFamDada").value = fd.dada || "unspecified";
+      document.getElementById("pfFamDadi").value = fd.dadi || "unspecified";
+      document.getElementById("pfFamBrothers").value = fd.brothers || 0;
+      document.getElementById("pfFamBrothersMarried").value = fd.brothersMarried || 0;
+      document.getElementById("pfFamSisters").value = fd.sisters || 0;
+      document.getElementById("pfFamSistersMarried").value = fd.sistersMarried || 0;
+      document.getElementById("pfFamChacha").value = fd.chacha || 0;
+      document.getElementById("pfFamChachi").value = fd.chachi || 0;
+      document.getElementById("pfFamMama").value = fd.mama || 0;
+      document.getElementById("pfFamMami").value = fd.mami || 0;
+      document.getElementById("pfFamExtraNote").value = fd.extraNote || "";
+      updateFamilyAutoPreview();
       document.getElementById("pfIncome").value = p?.income || "";
       document.getElementById("pfRegisteredAt").value = p?.registeredAt || toIsoDate(new Date());
       document.getElementById("pfReligion").value = p?.religion || "";
@@ -4404,8 +5640,11 @@
         name: document.getElementById("pfName").value.trim(), gender,
         age: Number(document.getElementById("pfAge").value),
         village: document.getElementById("pfVillage").value.trim(),
+        state: document.getElementById("pfState").value || "Maharashtra",
         maritalStatus: document.getElementById("pfMaritalStatus").value,
         education: document.getElementById("pfEducation").value.trim(),
+        familyDetails: readFamilyDetailsFromForm(),
+        aboutFamily: generateAboutFamilyText(readFamilyDetailsFromForm(), "en"),
         income: document.getElementById("pfIncome").value.trim(),
         registeredAt: document.getElementById("pfRegisteredAt").value,
         religion: document.getElementById("pfReligion").value.trim(),
@@ -4602,6 +5841,7 @@
         "setStatsTitle", "setStatsSubtitle", "lblSetSinceYear", "lblSetBaseMatches", "lblSetBaseProfiles", "lblSetBaseMeetups",
         "setAboutTitle", "lblSetShowGrandfather", "lblSetShowInstitution", "lblSetGrandfatherBioMr", "lblSetGrandfatherBioEn",
         "lblSetInstDescMr", "lblSetInstDescEn", "lblSetSlideshowFiles", "lblSetBusinessPicsFiles",
+        "lblSetMemoriesFiles", "setMemoriesFilesHint", "lblSetMemoriesMusicFile",
         "setCoordTitle", "lblSetCoordNameMr", "lblSetCoordNameEn", "lblSetCoordPhone", "lblSetCoordEmail",
         "lblSetCoordAddress", "lblSetAdminPassword", "lblSetCoordPhoto", "lblSetQrPhoto", "btnSaveSettings"
       ].forEach((id) => { document.getElementById(id).textContent = t(id); });
@@ -4631,6 +5871,8 @@
       document.getElementById("setInstDescEn").value = a.instDescEn || "";
       document.getElementById("setSlideshowFiles").value = (state.settings.slideshowFiles || []).join(", ");
       document.getElementById("setBusinessPicsFiles").value = (state.settings.businessPicsFiles || []).join(", ");
+      document.getElementById("setMemoriesFiles").value = (state.settings.memoriesFiles || []).join("\n");
+      document.getElementById("setMemoriesMusicFile").value = state.settings.memoriesMusicFile || "memories.mp3";
 
       document.getElementById("setCoordNameMr").value = c.nameMr;
       document.getElementById("setCoordNameEn").value = c.nameEn;
@@ -4675,6 +5917,12 @@
 
       const bizRaw = document.getElementById("setBusinessPicsFiles").value.split(",").map((s) => s.trim()).filter(Boolean);
       if (bizRaw.length) state.settings.businessPicsFiles = bizRaw;
+
+      const memRaw = document.getElementById("setMemoriesFiles").value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+      if (memRaw.length) state.settings.memoriesFiles = memRaw;
+      const musRaw = document.getElementById("setMemoriesMusicFile").value.trim();
+      if (musRaw) state.settings.memoriesMusicFile = musRaw;
+      setupMemoriesAudioSource();
 
       state.settings.coordinator.nameMr = fixDeoleSpelling(document.getElementById("setCoordNameMr").value.trim());
       state.settings.coordinator.nameEn = document.getElementById("setCoordNameEn").value.trim();
