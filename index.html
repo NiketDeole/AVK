@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -251,213 +251,145 @@
       .no-print { display: none !important; }
       .reveal-left, .reveal-right, .reveal-up { opacity: 1 !important; transform: none !important; }
     }
-    /* ==================== MEMORIES 3D PHOTO ALBUM (LUXURY HEIRLOOM) ==================== */
-    .album-book-shell {
+    /* ==================== MEMORIES 3D PHOTO CALENDAR SLIDESHOW ==================== */
+    .cal-stage {
       position: relative;
       width: 100%;
-      max-width: 100%;
-      background: linear-gradient(135deg, #4b1829 0%, #68283C 48%, #3e1221 100%);
-      border: 2px solid rgba(182, 154, 102, 0.8);
-      border-radius: 1rem;
-      padding: 6px;
-      box-shadow:
-        0 24px 55px -18px rgba(42, 14, 24, 0.55),
-        0 6px 0 -2px #EAE0CE,
-        0 10px 0 -4px #D8C9B0,
-        inset 0 1px 0 rgba(255, 238, 204, 0.35);
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 22px 10px 26px;
+      perspective: 2000px;
+      -webkit-perspective: 2000px;
+      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
-      overflow: hidden;
+    }
+    .cal-deck {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 76vh;
+      cursor: grab;
+    }
+    .cal-deck:active {
+      cursor: grabbing;
     }
     @media (min-width: 640px) {
-      .album-book-shell {
-        border-radius: 1.4rem;
-        padding: 14px 16px;
-        box-shadow:
-          0 32px 70px -22px rgba(42, 14, 24, 0.52),
-          0 7px 0 -2px #EFE6D6,
-          0 12px 0 -4px #DFD1BA,
-          inset 0 1px 0 rgba(255, 238, 204, 0.38);
+      .cal-deck {
+        aspect-ratio: 4 / 3;
+        max-height: 70vh;
       }
     }
-    .album-perspective {
-      position: relative;
-      perspective: 2400px;
-      -webkit-perspective: 2400px;
-      width: 100%;
-      max-width: 100%;
-    }
-    .album-spread {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      background: #FBF7EE;
-      border-radius: 0.65rem;
-      box-shadow:
-        inset 0 0 24px rgba(104, 40, 60, 0.08),
-        0 4px 14px rgba(24, 8, 14, 0.28);
-      overflow: hidden;
-      width: 100%;
-    }
-    @media (min-width: 640px) {
-      .album-spread { border-radius: 0.85rem; }
-    }
-    .album-page {
-      position: relative;
-      min-width: 0;
-      padding: 7px 7px 6px 7px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: background-color 0.25s ease;
-      background: linear-gradient(180deg, #FFFDF9 0%, #F6EFE2 100%);
-    }
-    @media (min-width: 640px) {
-      .album-page { padding: 16px 18px 12px 18px; }
-    }
-    @media (min-width: 1024px) {
-      .album-page { padding: 20px 24px 14px 24px; }
-    }
-    .album-page-left {
-      border-right: 1px solid rgba(182, 154, 102, 0.35);
-      box-shadow:
-        inset -22px 0 26px -18px rgba(48, 18, 28, 0.26),
-        inset 4px 0 0 rgba(226, 214, 193, 0.65);
-    }
-    .album-page-right {
-      box-shadow:
-        inset 22px 0 26px -18px rgba(48, 18, 28, 0.26),
-        inset -4px 0 0 rgba(226, 214, 193, 0.65);
-    }
-    .album-page:hover {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAF4E8 100%);
-    }
-    .album-spine {
+    .cal-rings {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      top: -12px;
       left: 50%;
-      width: 14px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, rgba(48,18,28,0.14) 0%, rgba(48,18,28,0.34) 47%, rgba(255,250,240,0.5) 53%, rgba(48,18,28,0.14) 100%);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      z-index: 40;
       pointer-events: none;
-      z-index: 25;
     }
-    .album-photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 0.4rem;
+    @media (min-width: 640px) {
+      .cal-rings { gap: 52px; top: -14px; }
+    }
+    .cal-ring {
+      width: 12px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #E7D2A3 0%, #B69A66 52%, #7D6234 100%);
+      box-shadow: 0 4px 10px rgba(42, 14, 24, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    }
+    .cal-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.15rem;
       overflow: hidden;
       background: #EFE7D9;
-      border: 3px solid #FFFFFF;
+      border: 6px solid #FFFFFF;
       box-shadow:
-        0 6px 16px -6px rgba(48, 18, 28, 0.32),
-        0 0 0 1px rgba(182, 154, 102, 0.45);
+        0 20px 44px -16px rgba(48, 18, 28, 0.36),
+        0 0 0 1px rgba(182, 154, 102, 0.52);
+      transform-origin: top center;
+      will-change: transform, opacity;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
     }
     @media (min-width: 640px) {
-      .album-photo-frame {
-        aspect-ratio: 4 / 3;
-        border-radius: 0.55rem;
-        border-width: 6px;
-        box-shadow:
-          0 10px 24px -10px rgba(48, 18, 28, 0.34),
-          0 0 0 1px rgba(182, 154, 102, 0.45);
+      .cal-card {
+        border-radius: 1.35rem;
+        border-width: 8px;
       }
     }
-    .album-photo-frame img {
+    .cal-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .album-page:hover .album-photo-frame img {
-      transform: scale(1.025);
-    }
-    .album-corner {
-      position: absolute;
-      width: 10px;
-      height: 10px;
       pointer-events: none;
-      z-index: 5;
-      opacity: 0.85;
+      -webkit-user-drag: none;
     }
-    @media (min-width: 640px) {
-      .album-corner { width: 14px; height: 14px; }
-    }
-    .album-corner-tl { top: 4px; left: 4px; border-top: 2px solid #B69A66; border-left: 2px solid #B69A66; }
-    .album-corner-tr { top: 4px; right: 4px; border-top: 2px solid #B69A66; border-right: 2px solid #B69A66; }
-    .album-corner-bl { bottom: 4px; left: 4px; border-bottom: 2px solid #B69A66; border-left: 2px solid #B69A66; }
-    .album-corner-br { bottom: 4px; right: 4px; border-bottom: 2px solid #B69A66; border-right: 2px solid #B69A66; }
-
-    /* 3D Flipping Leaf Overlay */
-    .album-flipper {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
+    .cal-card-front {
       z-index: 30;
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+    .cal-card-front img {
+      animation: calKenBurns 4.2s ease-out forwards;
+    }
+    .cal-card-next-1 {
+      z-index: 20;
+      transform: translate3d(0, 14px, -40px) scale(0.955);
+      opacity: 0.92;
+      filter: brightness(0.93);
+    }
+    .cal-card-next-2 {
+      z-index: 10;
+      transform: translate3d(0, 26px, -80px) scale(0.91);
+      opacity: 0.75;
+      filter: brightness(0.86);
+    }
+    .cal-card-flip-out {
+      z-index: 35;
       pointer-events: none;
-      will-change: transform;
+      animation: calFlipToBack 0.78s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
     }
-    .album-flipper-next {
-      right: 0;
-      transform-origin: left center;
-      animation: albumFlipNext 0.78s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    .cal-card-flip-in {
+      z-index: 35;
+      pointer-events: none;
+      animation: calFlipFromBack 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .album-flipper-prev {
-      left: 0;
-      transform-origin: right center;
-      animation: albumFlipPrev 0.78s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    @keyframes calKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.055); }
     }
-    .album-flipper-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 7px 7px 6px 7px;
-      background: linear-gradient(180deg, #FFFDF9 0%, #F6EFE2 100%);
-      overflow: hidden;
+    @keyframes calFlipToBack {
+      0% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+        opacity: 1;
+      }
+      48% {
+        transform: translate3d(0, -14%, 60px) rotateX(68deg) scale(0.94);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate3d(0, 28px, -110px) rotateX(118deg) scale(0.88);
+        opacity: 0;
+      }
     }
-    @media (min-width: 640px) {
-      .album-flipper-face { padding: 16px 18px 12px 18px; }
-    }
-    @media (min-width: 1024px) {
-      .album-flipper-face { padding: 20px 24px 14px 24px; }
-    }
-    .album-flipper-next .album-flipper-front {
-      box-shadow: inset 20px 0 26px -18px rgba(48, 18, 28, 0.28), 8px 0 26px rgba(24, 8, 14, 0.22);
-    }
-    .album-flipper-next .album-flipper-back {
-      transform: rotateY(180deg);
-      box-shadow: inset -20px 0 26px -18px rgba(48, 18, 28, 0.28), -8px 0 26px rgba(24, 8, 14, 0.22);
-    }
-    .album-flipper-prev .album-flipper-front {
-      box-shadow: inset -20px 0 26px -18px rgba(48, 18, 28, 0.28), -8px 0 26px rgba(24, 8, 14, 0.22);
-    }
-    .album-flipper-prev .album-flipper-back {
-      transform: rotateY(-180deg);
-      box-shadow: inset 20px 0 26px -18px rgba(48, 18, 28, 0.28), 8px 0 26px rgba(24, 8, 14, 0.22);
-    }
-    @keyframes albumFlipNext {
-      0% { transform: rotateY(0deg); }
-      50% { filter: drop-shadow(-14px 10px 22px rgba(24, 8, 14, 0.36)); }
-      100% { transform: rotateY(-180deg); }
-    }
-    @keyframes albumFlipPrev {
-      0% { transform: rotateY(0deg); }
-      50% { filter: drop-shadow(14px 10px 22px rgba(24, 8, 14, 0.36)); }
-      100% { transform: rotateY(180deg); }
+    @keyframes calFlipFromBack {
+      0% {
+        transform: translate3d(0, 26px, -90px) rotateX(92deg) scale(0.9);
+        opacity: 0;
+      }
+      100% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+        opacity: 1;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .album-flipper-next, .album-flipper-prev { animation-duration: 0.01ms !important; }
+      .cal-card-front img { animation: none !important; }
+      .cal-card-flip-out, .cal-card-flip-in { animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -863,45 +795,18 @@
       </div>
 
 
-      <!-- 6B. MEMORIES PHOTO ALBUM SECTION (3D Page-Flip Album + Auto-Looping Soundtrack) -->
-      <div id="memoriesSection" class="bg-cream-50 border-b border-cream-300/80 py-12 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-          <div class="text-center max-w-2xl mx-auto space-y-2 reveal-up">
-            <span id="memoriesBadge" class="inline-block px-3.5 py-1 rounded-full bg-cream-100 border border-gold-400/70 text-brand-800 text-xs font-bold tracking-wide"></span>
-            <h3 id="memoriesTitle" class="font-serif text-2xl sm:text-3xl font-bold text-brand-800"></h3>
-            <p id="memoriesSubtitle" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
-          </div>
-
-          <!-- Hidden Auto-Looping Soundtrack (plays automatically while viewing Memories) -->
+      <!-- 6B. MEMORIES INTERACTIVE PHOTO CALENDAR SLIDESHOW (Pure Visual, Zero Text/Buttons, Auto-Looping Music) -->
+      <div id="memoriesSection" class="bg-cream-50 border-b border-cream-300/80 py-10 sm:py-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
           <audio id="memoriesAudio" loop preload="auto" playsinline class="hidden"></audio>
-
-          <!-- Heirloom 2-Page Physical Photo Album -->
-          <div class="reveal-up max-w-5xl mx-auto">
-            <div class="album-book-shell">
-              <div id="memoriesAlbumStage" class="album-perspective">
-                <div id="memoriesAlbumSpread" class="album-spread">
-                  <!-- Left Page -->
-                  <div id="albumLeftPage" onclick="turnAlbumPage(-1)" class="album-page album-page-left" role="button" tabindex="0" aria-label="Previous album page"></div>
-                  <!-- Right Page -->
-                  <div id="albumRightPage" onclick="turnAlbumPage(1)" class="album-page album-page-right" role="button" tabindex="0" aria-label="Next album page"></div>
-                  <!-- Center Spine Shadow -->
-                  <div class="album-spine"></div>
-                </div>
-                <!-- Dynamic 3D Page-Flip Layer -->
-                <div id="albumFlipLayer"></div>
-              </div>
+          <div id="memoriesCalendarStage" class="cal-stage">
+            <div class="cal-rings" aria-hidden="true">
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
+              <span class="cal-ring"></span>
             </div>
-
-            <!-- Subtle Album Controls & Page Spread Indicator -->
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-              <button type="button" id="albumPrevBtn" onclick="turnAlbumPage(-1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-cream-100 border border-cream-300 text-brand-900 text-xs sm:text-sm font-bold shadow-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed"></button>
-              <div class="text-center">
-                <div id="albumSpreadStatus" class="text-xs sm:text-sm font-extrabold text-brand-900"></div>
-                <div id="albumHintText" class="text-[11px] text-stone-500 mt-0.5"></div>
-              </div>
-              <button type="button" id="albumNextBtn" onclick="turnAlbumPage(1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-bold shadow-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed"></button>
-            </div>
-            <div id="albumSpreadDots" class="flex items-center justify-center gap-1.5 mt-3"></div>
+            <div id="memoriesCalendarDeck" class="cal-deck" role="region" aria-label="Memories photo slideshow"></div>
           </div>
         </div>
       </div>
@@ -3212,8 +3117,9 @@
     let lastRenderedSlidesKey = "";
     let openFaqIndex = 0;
     let scrollRevealObserver = null;
-    let currentAlbumSpread = 0;
-    let albumIsFlipping = false;
+    let currentCalendarIdx = 0;
+    let calendarIsAnimating = false;
+    let calendarAutoTimer = null;
     let memoriesObserver = null;
     let isInMemoriesSection = false;
     let memoriesFadeTimer = null;
@@ -3222,7 +3128,8 @@
     let memoriesDiscoveryDone = false;
     let memoriesDiscoveryRunning = false;
     let memoriesAudioUnlocked = false;
-    let memoriesAudioCandidateIdx = 0;
+    let resolvedMemoriesAudioUrl = "";
+    let memoriesAudioResolving = false;
 
     // =========================================================================
     // 4. UTILITIES & SCROLL-FLOW REVEAL ENGINE
@@ -3672,7 +3579,7 @@
     }
 
     // =========================================================================
-    // 4C. MEMORIES 3D PHOTO ALBUM (AUTO-DISCOVERY) & AUTO-LOOPING SOUNDTRACK
+    // 4C. MEMORIES 3D PHOTO CALENDAR SLIDESHOW & PRE-RESOLVED LOOPING MUSIC
     // =========================================================================
     function probeImageExists(url) {
       return new Promise((resolve) => {
@@ -3706,9 +3613,8 @@
       memoriesDiscoveryRunning = true;
 
       const allPrefixes = ["mem", "", "memory", "photo", "img", "pic"];
-      const allExts = ["jpg", "jpeg", "png", "webp", "JPG", "PNG"];
+      const allExts = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
 
-      // Step 1: Detect which prefix(es) exist at index 1 (or 01)
       let activePrefixes = [];
       for (const prefix of allPrefixes) {
         for (const ext of allExts) {
@@ -3721,7 +3627,6 @@
         if (activePrefixes.length) break;
       }
 
-      // If nothing found at #1, try 01 padding
       let zeroPad = false;
       if (!activePrefixes.length) {
         for (const prefix of allPrefixes) {
@@ -3769,283 +3674,274 @@
       }
       memoriesDiscoveryDone = true;
       memoriesDiscoveryRunning = false;
-      renderMemoriesAlbum();
+      renderMemoriesCalendar();
     }
 
     function parseMemoriesEntries() {
-      const manualMap = new Map();
       const manualList = Array.isArray(state.settings.memoriesFiles) ? state.settings.memoriesFiles : [];
-      manualList.forEach((entry) => {
-        const parts = String(entry || "").split("|").map((s) => s.trim());
-        const file = parts[0];
-        if (!file) return;
-        manualMap.set(file.toLowerCase(), {
-          file,
-          capMr: parts[1] || "",
-          capEn: parts[2] || ""
-        });
-      });
-
-      const merged = [];
-      const seen = new Set();
+      const manualFiles = manualList.map((e) => String(e || "").split("|")[0].trim()).filter(Boolean);
 
       if (discoveredMemories.length) {
-        // Auto-discovered all files from memories/ folder (21, 50, 100+ automatically!)
-        discoveredMemories.forEach((file) => {
+        const merged = [...discoveredMemories];
+        const seen = new Set(merged.map((f) => f.toLowerCase()));
+        manualFiles.forEach((file) => {
           const key = file.toLowerCase();
-          if (seen.has(key)) return;
-          seen.add(key);
-          const custom = manualMap.get(key);
-          merged.push({
-            file,
-            capMr: custom?.capMr || "",
-            capEn: custom?.capEn || ""
-          });
-        });
-        // Also include any custom-named files explicitly added in Admin Settings that don't match default mem1..mem8
-        manualMap.forEach((val, key) => {
-          if (!seen.has(key) && !/^mem[1-8]\.jpg$/i.test(val.file)) {
+          if (!seen.has(key) && !/^mem[1-8]\.jpg$/i.test(file)) {
             seen.add(key);
-            merged.push(val);
+            merged.push(file);
           }
         });
-      } else {
-        // Fallback before discovery completes or in offline preview without memories/ folder
-        const base = manualList.length
-          ? manualList
-          : ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg"];
-        base.forEach((entry) => {
-          const parts = String(entry || "").split("|").map((s) => s.trim());
-          if (!parts[0]) return;
-          merged.push({ file: parts[0], capMr: parts[1] || "", capEn: parts[2] || "" });
-        });
+        return merged;
       }
-      return merged;
+      return manualFiles.length ? manualFiles : ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg"];
     }
 
-    function buildAlbumPageInnerHtml(item, pageNum, totalPhotos, side) {
-      if (!item) {
-        return `
-          <div class="album-photo-frame flex flex-col items-center justify-center p-3 sm:p-5 text-center bg-gradient-to-br from-cream-100 to-cream-200">
-            <div class="album-corner album-corner-tl"></div><div class="album-corner album-corner-tr"></div>
-            <div class="album-corner album-corner-bl"></div><div class="album-corner album-corner-br"></div>
-            <div class="text-xl sm:text-2xl mb-1.5 text-gold-500">✦</div>
-            <div class="font-serif text-xs sm:text-base font-bold text-brand-800">${escapeHtml(t("albumEmptyPageTitle"))}</div>
-            <p class="text-[10px] sm:text-xs text-stone-500 mt-1 max-w-[180px] hidden sm:block">${escapeHtml(t("albumEmptyPageSub"))}</p>
-          </div>
-          <div class="mt-1.5 sm:mt-2 flex items-center justify-center text-[10px] sm:text-[11px] text-stone-400 font-serif italic">
-            <span>${pageNum}</span>
-          </div>`;
-      }
-      const caption = (currentLang === "mr" ? item.capMr : item.capEn) || "";
-      const src = `memories/${encodeURIComponent(item.file)}`;
-      const fallbackSvg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#68283C"/><stop offset="100%" stop-color="#B69A66"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="34" y="34" width="732" height="532" rx="18" fill="none" stroke="#F8F4EC" stroke-opacity="0.4" stroke-width="3"/><text x="400" y="290" text-anchor="middle" fill="#F8F4EC" font-family="Georgia,serif" font-size="28" font-weight="bold">memories/${item.file}</text><text x="400" y="336" text-anchor="middle" fill="#F8F4EC" fill-opacity="0.82" font-family="sans-serif" font-size="16">Akshay Vadhu Var Kendra</text></svg>`)}`;
-      return `
-        <div class="album-photo-frame">
-          <div class="album-corner album-corner-tl"></div><div class="album-corner album-corner-tr"></div>
-          <div class="album-corner album-corner-bl"></div><div class="album-corner album-corner-br"></div>
-          <img src="${src}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSvg}';" />
-        </div>
-        <div class="mt-1.5 sm:mt-2 flex items-center ${caption ? "justify-between" : (side === "left" ? "justify-start" : "justify-end")} gap-1.5 min-h-[16px]">
-          ${caption ? `<span class="font-serif text-[10px] sm:text-xs font-bold text-brand-900 truncate">${escapeHtml(caption)}</span>` : ""}
-          <span class="shrink-0 font-serif italic text-[10px] sm:text-[11px] text-stone-400">${pageNum}</span>
-        </div>`;
+    function getMemoryPhotoSrc(file) {
+      return `memories/${encodeURIComponent(file)}`;
     }
 
-    function renderMemoriesAlbum() {
-      const items = parseMemoriesEntries();
-      const totalSpreads = Math.max(1, Math.ceil(items.length / 2));
-      if (currentAlbumSpread >= totalSpreads) currentAlbumSpread = totalSpreads - 1;
-      if (currentAlbumSpread < 0) currentAlbumSpread = 0;
-
-      const leftIdx = currentAlbumSpread * 2;
-      const rightIdx = leftIdx + 1;
-      const leftItem = items[leftIdx] || null;
-      const rightItem = items[rightIdx] || null;
-
-      const leftEl = document.getElementById("albumLeftPage");
-      const rightEl = document.getElementById("albumRightPage");
-      if (leftEl) leftEl.innerHTML = buildAlbumPageInnerHtml(leftItem, leftIdx + 1, items.length, "left");
-      if (rightEl) rightEl.innerHTML = buildAlbumPageInnerHtml(rightItem, Math.min(rightIdx + 1, items.length), items.length, "right");
-
-      const prevBtn = document.getElementById("albumPrevBtn");
-      const nextBtn = document.getElementById("albumNextBtn");
-      if (prevBtn) { prevBtn.textContent = t("albumPrevBtn"); prevBtn.disabled = currentAlbumSpread === 0; }
-      if (nextBtn) { nextBtn.textContent = t("albumNextBtn"); nextBtn.disabled = currentAlbumSpread >= totalSpreads - 1; }
-
-      const statusEl = document.getElementById("albumSpreadStatus");
-      if (statusEl) {
-        statusEl.textContent = t("albumSpreadStatus")(
-          currentAlbumSpread + 1, totalSpreads, leftIdx + 1, Math.min(rightIdx + 1, items.length), items.length
-        );
-      }
-      const hintEl = document.getElementById("albumHintText");
-      if (hintEl) hintEl.textContent = t("albumHintText");
-
-      const dotsEl = document.getElementById("albumSpreadDots");
-      if (dotsEl) {
-        // Show clean compact dots even when there are 20+ spreads
-        const maxDots = 15;
-        if (totalSpreads <= maxDots) {
-          dotsEl.innerHTML = Array.from({ length: totalSpreads }).map((_, idx) =>
-            `<button type="button" onclick="jumpToAlbumSpread(${idx})" aria-label="Spread ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentAlbumSpread ? "w-7 bg-brand-800" : "w-2 bg-gold-400/60 hover:bg-brand-600"}"></button>`
-          ).join("");
-        } else {
-          dotsEl.innerHTML = `<div class="w-full max-w-xs h-1.5 bg-cream-300 rounded-full overflow-hidden"><div class="h-full bg-brand-800 rounded-full transition-all duration-300" style="width:${Math.round(((currentAlbumSpread + 1) / totalSpreads) * 100)}%"></div></div>`;
-        }
-      }
+    function getMemoryFallbackSvg(idx) {
+      const palettes = [
+        ["#68283C", "#B69A66"],
+        ["#521E2F", "#9E7E4C"],
+        ["#7A3248", "#C4A876"]
+      ];
+      const [c1, c2] = palettes[idx % palettes.length];
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="38" y="38" width="724" height="524" rx="22" fill="none" stroke="#F8F4EC" stroke-opacity="0.35" stroke-width="3"/></svg>`)}`;
     }
 
-    function jumpToAlbumSpread(targetIdx) {
-      if (albumIsFlipping || targetIdx === currentAlbumSpread) return;
-      const dir = targetIdx > currentAlbumSpread ? 1 : -1;
-      turnAlbumPage(dir, targetIdx);
-    }
-
-    function turnAlbumPage(dir, forcedTarget = null) {
-      if (albumIsFlipping) return;
-      const items = parseMemoriesEntries();
-      const totalSpreads = Math.max(1, Math.ceil(items.length / 2));
-      const nextSpread = forcedTarget !== null ? forcedTarget : currentAlbumSpread + dir;
-      if (nextSpread < 0 || nextSpread >= totalSpreads) return;
-
-      // Ensure soundtrack starts immediately on album interaction
-      isInMemoriesSection = true;
-      tryStartMemoriesMusic();
-
-      albumIsFlipping = true;
-      const curLeftIdx = currentAlbumSpread * 2;
-      const curRightIdx = curLeftIdx + 1;
-      const nxtLeftIdx = nextSpread * 2;
-      const nxtRightIdx = nxtLeftIdx + 1;
-
-      const leftEl = document.getElementById("albumLeftPage");
-      const rightEl = document.getElementById("albumRightPage");
-      const flipLayer = document.getElementById("albumFlipLayer");
-
-      const flipper = document.createElement("div");
-      if (dir > 0) {
-        flipper.className = "album-flipper album-flipper-next";
-        flipper.innerHTML = `
-          <div class="album-flipper-face album-flipper-front">${buildAlbumPageInnerHtml(items[curRightIdx] || null, Math.min(curRightIdx + 1, items.length), items.length, "right")}</div>
-          <div class="album-flipper-face album-flipper-back">${buildAlbumPageInnerHtml(items[nxtLeftIdx] || null, nxtLeftIdx + 1, items.length, "left")}</div>`;
-        if (rightEl) rightEl.innerHTML = buildAlbumPageInnerHtml(items[nxtRightIdx] || null, Math.min(nxtRightIdx + 1, items.length), items.length, "right");
-      } else {
-        flipper.className = "album-flipper album-flipper-prev";
-        flipper.innerHTML = `
-          <div class="album-flipper-face album-flipper-front">${buildAlbumPageInnerHtml(items[curLeftIdx] || null, curLeftIdx + 1, items.length, "left")}</div>
-          <div class="album-flipper-face album-flipper-back">${buildAlbumPageInnerHtml(items[nxtRightIdx] || null, Math.min(nxtRightIdx + 1, items.length), items.length, "right")}</div>`;
-        if (leftEl) leftEl.innerHTML = buildAlbumPageInnerHtml(items[nxtLeftIdx] || null, nxtLeftIdx + 1, items.length, "left");
-      }
-
-      if (flipLayer) {
-        flipLayer.innerHTML = "";
-        flipLayer.appendChild(flipper);
-      }
-
-      const finishFlip = () => {
-        currentAlbumSpread = nextSpread;
-        if (flipLayer) flipLayer.innerHTML = "";
-        renderMemoriesAlbum();
-        albumIsFlipping = false;
+    function buildCalendarCardEl(file, idx, roleClass) {
+      const card = document.createElement("div");
+      card.className = `cal-card ${roleClass}`;
+      const img = document.createElement("img");
+      img.src = getMemoryPhotoSrc(file);
+      img.alt = "";
+      img.draggable = false;
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = getMemoryFallbackSvg(idx);
       };
-      flipper.addEventListener("animationend", finishFlip, { once: true });
-      setTimeout(() => { if (albumIsFlipping) finishFlip(); }, 860);
+      card.appendChild(img);
+      return card;
     }
 
+    function renderMemoriesCalendar() {
+      const deck = document.getElementById("memoriesCalendarDeck");
+      if (!deck) return;
+      const items = parseMemoriesEntries();
+      if (!items.length) return;
+      currentCalendarIdx = ((currentCalendarIdx % items.length) + items.length) % items.length;
+
+      deck.innerHTML = "";
+      const next2Idx = (currentCalendarIdx + 2) % items.length;
+      const next1Idx = (currentCalendarIdx + 1) % items.length;
+
+      if (items.length >= 3) {
+        deck.appendChild(buildCalendarCardEl(items[next2Idx], next2Idx, "cal-card-next-2"));
+      }
+      if (items.length >= 2) {
+        deck.appendChild(buildCalendarCardEl(items[next1Idx], next1Idx, "cal-card-next-1"));
+      }
+      deck.appendChild(buildCalendarCardEl(items[currentCalendarIdx], currentCalendarIdx, "cal-card-front"));
+    }
+
+    function advanceCalendarPhoto(dir = 1, fromUser = false) {
+      if (calendarIsAnimating) return;
+      const deck = document.getElementById("memoriesCalendarDeck");
+      const items = parseMemoriesEntries();
+      if (!deck || items.length < 2) return;
+
+      if (fromUser) {
+        isInMemoriesSection = true;
+        tryStartMemoriesMusic(true);
+        resetCalendarAutoplayTimer();
+      }
+
+      calendarIsAnimating = true;
+      const oldIdx = currentCalendarIdx;
+      const newIdx = ((currentCalendarIdx + dir) % items.length + items.length) % items.length;
+
+      if (dir > 0) {
+        // Flip current front photo up & to the back, bringing next photo smoothly forward
+        const next1Idx = (newIdx + 1) % items.length;
+        const next2Idx = (newIdx + 2) % items.length;
+        deck.innerHTML = "";
+        if (items.length >= 3) deck.appendChild(buildCalendarCardEl(items[next2Idx], next2Idx, "cal-card-next-2"));
+        if (items.length >= 2) deck.appendChild(buildCalendarCardEl(items[next1Idx], next1Idx, "cal-card-next-1"));
+        deck.appendChild(buildCalendarCardEl(items[newIdx], newIdx, "cal-card-front"));
+        const flipOut = buildCalendarCardEl(items[oldIdx], oldIdx, "cal-card-flip-out");
+        deck.appendChild(flipOut);
+
+        const done = () => {
+          currentCalendarIdx = newIdx;
+          flipOut.remove();
+          calendarIsAnimating = false;
+        };
+        flipOut.addEventListener("animationend", done, { once: true });
+        setTimeout(() => { if (calendarIsAnimating) done(); }, 850);
+      } else {
+        // Pull previous photo back from behind the calendar to the front
+        const flipIn = buildCalendarCardEl(items[newIdx], newIdx, "cal-card-flip-in");
+        deck.appendChild(flipIn);
+        const done = () => {
+          currentCalendarIdx = newIdx;
+          renderMemoriesCalendar();
+          calendarIsAnimating = false;
+        };
+        flipIn.addEventListener("animationend", done, { once: true });
+        setTimeout(() => { if (calendarIsAnimating) done(); }, 800);
+      }
+    }
+
+    function startMemoriesCalendarAutoplay() {
+      if (calendarAutoTimer) return;
+      calendarAutoTimer = setInterval(() => {
+        if (isInMemoriesSection && !isAdminLoggedIn && !loggedInMemberId && !document.hidden) {
+          advanceCalendarPhoto(1, false);
+        }
+      }, 3600);
+    }
+
+    function stopMemoriesCalendarAutoplay() {
+      if (calendarAutoTimer) {
+        clearInterval(calendarAutoTimer);
+        calendarAutoTimer = null;
+      }
+    }
+
+    function resetCalendarAutoplayTimer() {
+      stopMemoriesCalendarAutoplay();
+      if (isInMemoriesSection) startMemoriesCalendarAutoplay();
+    }
+
+    // ---- Rock-Solid Pre-Resolved Music Engine (No Mute/Music UI) ----
     function getMemoriesMusicCandidates() {
       const configured = (state.settings.memoriesMusicFile || "memories.mp3").trim();
-      const defaults = [
-        configured, "memories.mp3", "memories.m4a", "memories.ogg", "memories.wav",
-        "memory.mp3", "music.mp3", "track.mp3", "song.mp3", "bgm.mp3"
+      const list = [
+        configured,
+        "memories.mp3", "Memories.mp3", "memories.MP3",
+        "memories.m4a", "memories.wav", "memories.ogg",
+        "memory.mp3", "Memory.mp3",
+        "memories track.mp3", "memories_track.mp3", "memories-track.mp3",
+        "music.mp3", "Music.mp3", "track.mp3", "Track.mp3",
+        "song.mp3", "Song.mp3", "audio.mp3", "bgm.mp3", "1.mp3"
       ];
-      return [...new Set(defaults.filter(Boolean))];
+      return [...new Set(list.filter(Boolean))];
+    }
+
+    async function resolveMemoriesMusicUrl(forceReset = false) {
+      if (memoriesAudioResolving && !forceReset) return resolvedMemoriesAudioUrl;
+      if (resolvedMemoriesAudioUrl && !forceReset) return resolvedMemoriesAudioUrl;
+      memoriesAudioResolving = true;
+
+      const audio = document.getElementById("memoriesAudio");
+      const candidates = getMemoriesMusicCandidates();
+      let foundUrl = "";
+
+      for (const file of candidates) {
+        const url = `music/${encodeURIComponent(file)}`;
+        try {
+          const resp = await fetch(url, { method: "HEAD" });
+          const ct = (resp.headers.get("content-type") || "").toLowerCase();
+          // Ensure Netlify SPA fallback HTML isn't mistaken for an audio file
+          if (resp.ok && !ct.includes("text/html")) {
+            foundUrl = url;
+            break;
+          }
+        } catch (e) {
+          // Local file:// protocol fallback — try setting default directly below
+          break;
+        }
+      }
+
+      if (!foundUrl) {
+        foundUrl = `music/${encodeURIComponent(candidates[0] || "memories.mp3")}`;
+      }
+
+      resolvedMemoriesAudioUrl = foundUrl;
+      memoriesAudioResolving = false;
+
+      if (audio && audio.dataset.trackFile !== foundUrl) {
+        audio.dataset.trackFile = foundUrl;
+        audio.src = foundUrl;
+        audio.loop = true;
+        audio.load();
+      }
+      if (isInMemoriesSection && !isAdminLoggedIn && !loggedInMemberId) {
+        tryStartMemoriesMusic(false);
+      }
+      return foundUrl;
     }
 
     function setupMemoriesAudioSource(forceReset = false) {
       const audio = document.getElementById("memoriesAudio");
       if (!audio) return;
-      const candidates = getMemoriesMusicCandidates();
-      if (forceReset) memoriesAudioCandidateIdx = 0;
-
-      if (!audio.dataset.errorBound) {
-        audio.dataset.errorBound = "1";
-        audio.addEventListener("error", () => {
-          const list = getMemoriesMusicCandidates();
-          if (memoriesAudioCandidateIdx + 1 < list.length) {
-            memoriesAudioCandidateIdx++;
-            const nextFile = list[memoriesAudioCandidateIdx];
-            const nextSrc = `music/${encodeURIComponent(nextFile)}`;
-            audio.dataset.trackFile = nextSrc;
-            audio.src = nextSrc;
-            audio.load();
-            if (isInMemoriesSection && !isAdminLoggedIn && !loggedInMemberId) {
-              tryStartMemoriesMusic();
-            }
-          }
-        });
-      }
-
-      const chosen = candidates[memoriesAudioCandidateIdx] || "memories.mp3";
-      const desiredSrc = `music/${encodeURIComponent(chosen)}`;
-      if (audio.dataset.trackFile !== desiredSrc) {
-        audio.dataset.trackFile = desiredSrc;
-        audio.src = desiredSrc;
+      if (forceReset) resolvedMemoriesAudioUrl = "";
+      if (!audio.src) {
+        const first = (state.settings.memoriesMusicFile || "memories.mp3").trim();
+        const url = `music/${encodeURIComponent(first)}`;
+        audio.dataset.trackFile = url;
+        audio.src = url;
         audio.loop = true;
       }
+      resolveMemoriesMusicUrl(forceReset);
     }
 
     function unlockMemoriesAudioOnFirstGesture() {
-      if (memoriesAudioUnlocked) return;
       const audio = document.getElementById("memoriesAudio");
       if (!audio) return;
-      setupMemoriesAudioSource();
+      if (!audio.src) setupMemoriesAudioSource();
+
       if (isInMemoriesSection && !isAdminLoggedIn && !loggedInMemberId) {
-        memoriesAudioUnlocked = true;
-        tryStartMemoriesMusic();
+        tryStartMemoriesMusic(true);
         return;
       }
-      // Silent unlock so later scrolling into Memories plays immediately without browser blocking
+      if (memoriesAudioUnlocked) return;
+
       const prevMuted = audio.muted;
       audio.muted = true;
+      audio.volume = 0;
       const p = audio.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
           audio.pause();
           audio.currentTime = 0;
           audio.muted = prevMuted;
+          audio.volume = 0.7;
           memoriesAudioUnlocked = true;
-          if (isInMemoriesSection) tryStartMemoriesMusic();
+          if (isInMemoriesSection) tryStartMemoriesMusic(false);
         }).catch(() => {
           audio.muted = prevMuted;
         });
       }
     }
 
-    function tryStartMemoriesMusic() {
+    function tryStartMemoriesMusic(directGesture = false) {
       const audio = document.getElementById("memoriesAudio");
       if (!audio || !isInMemoriesSection || isAdminLoggedIn || loggedInMemberId || document.hidden) return;
-      setupMemoriesAudioSource();
+      if (!audio.src) setupMemoriesAudioSource();
       audio.loop = true;
       audio.muted = false;
       if (memoriesFadeTimer) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
       if (!audio.paused) {
-        audio.volume = 0.65;
+        audio.volume = 0.7;
         return;
       }
-      audio.volume = 0.1;
+      audio.volume = directGesture ? 0.7 : 0.15;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise.then(() => {
           memoriesPendingGesture = false;
           memoriesAudioUnlocked = true;
-          let v = 0.1;
-          memoriesFadeTimer = setInterval(() => {
-            if (!isInMemoriesSection || audio.paused) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; return; }
-            v = Math.min(0.65, v + 0.07);
-            audio.volume = v;
-            if (v >= 0.65) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
-          }, 55);
+          if (!directGesture) {
+            let v = 0.15;
+            memoriesFadeTimer = setInterval(() => {
+              if (!isInMemoriesSection || audio.paused) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; return; }
+              v = Math.min(0.7, v + 0.08);
+              audio.volume = v;
+              if (v >= 0.7) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
+            }, 55);
+          }
         }).catch(() => {
           memoriesPendingGesture = true;
         });
@@ -4059,38 +3955,44 @@
       if (memoriesFadeTimer) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
       let v = audio.volume;
       memoriesFadeTimer = setInterval(() => {
-        v = Math.max(0, v - 0.09);
+        v = Math.max(0, v - 0.1);
         audio.volume = v;
         if (v <= 0.01) {
           clearInterval(memoriesFadeTimer);
           memoriesFadeTimer = null;
           audio.pause();
         }
-      }, 40);
+      }, 35);
     }
 
     function checkMemoriesInViewport() {
       const sec = document.getElementById("memoriesSection");
       if (!sec || isAdminLoggedIn || loggedInMemberId || document.hidden) {
-        if (isInMemoriesSection) { isInMemoriesSection = false; stopMemoriesMusic(); }
+        if (isInMemoriesSection) {
+          isInMemoriesSection = false;
+          stopMemoriesMusic();
+          stopMemoriesCalendarAutoplay();
+        }
         return;
       }
       const rect = sec.getBoundingClientRect();
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      const visible = rect.top < vh * 0.82 && rect.bottom > vh * 0.18;
+      const visible = rect.top < vh * 0.85 && rect.bottom > vh * 0.15;
       if (visible && !isInMemoriesSection) {
         isInMemoriesSection = true;
-        tryStartMemoriesMusic();
+        startMemoriesCalendarAutoplay();
+        tryStartMemoriesMusic(false);
       } else if (!visible && isInMemoriesSection) {
         isInMemoriesSection = false;
+        stopMemoriesCalendarAutoplay();
         stopMemoriesMusic();
       }
     }
 
     function enterMemoriesFromNav() {
       isInMemoriesSection = true;
-      memoriesAudioUnlocked = true;
-      tryStartMemoriesMusic();
+      startMemoriesCalendarAutoplay();
+      tryStartMemoriesMusic(true);
     }
 
     function initMemoriesSectionInteractions() {
@@ -4103,12 +4005,13 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting && !isAdminLoggedIn && !loggedInMemberId) {
               isInMemoriesSection = true;
-              tryStartMemoriesMusic();
+              startMemoriesCalendarAutoplay();
+              tryStartMemoriesMusic(false);
             } else {
               checkMemoriesInViewport();
             }
           });
-        }, { threshold: [0.08, 0.2] });
+        }, { threshold: [0.05, 0.2] });
         memoriesObserver.observe(sec);
       }
 
@@ -4125,16 +4028,37 @@
         }, { passive: true });
       }
 
-      const stage = document.getElementById("memoriesAlbumStage");
-      if (stage && !stage.dataset.swipeBound) {
-        stage.dataset.swipeBound = "1";
-        let startX = 0;
-        stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
-        stage.addEventListener("touchend", (e) => {
-          const dx = e.changedTouches[0].clientX - startX;
-          if (dx < -40) turnAlbumPage(1);
-          else if (dx > 40) turnAlbumPage(-1);
-        }, { passive: true });
+      // Interactive tap / click / swipe / drag on the photo calendar (zero buttons)
+      const deck = document.getElementById("memoriesCalendarDeck");
+      if (deck && !deck.dataset.calBound) {
+        deck.dataset.calBound = "1";
+        let startX = 0, startY = 0, isDragging = false, moved = false;
+
+        deck.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          moved = false;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+        deck.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          if (Math.abs(e.clientX - startX) > 14 || Math.abs(e.clientY - startY) > 14) {
+            moved = true;
+          }
+        });
+        deck.addEventListener("pointerup", (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 40 || Math.abs(dy) > 40) {
+            if (dx < -40 || dy < -40) advanceCalendarPhoto(1, true);
+            else if (dx > 40 || dy > 40) advanceCalendarPhoto(-1, true);
+          } else if (!moved) {
+            advanceCalendarPhoto(1, true);
+          }
+        });
+        deck.addEventListener("pointercancel", () => { isDragging = false; });
       }
     }
 
@@ -4142,20 +4066,25 @@
     ["click", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
       document.addEventListener(evt, () => {
         unlockMemoriesAudioOnFirstGesture();
-        if (memoriesPendingGesture && isInMemoriesSection) tryStartMemoriesMusic();
+        if (memoriesPendingGesture && isInMemoriesSection) tryStartMemoriesMusic(true);
       }, { passive: true });
     });
 
     document.addEventListener("keydown", (e) => {
       if (!isInMemoriesSection || isAdminLoggedIn || loggedInMemberId) return;
       if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
-      if (e.key === "ArrowRight") turnAlbumPage(1);
-      if (e.key === "ArrowLeft") turnAlbumPage(-1);
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") advanceCalendarPhoto(1, true);
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") advanceCalendarPhoto(-1, true);
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopMemoriesMusic();
-      else if (isInMemoriesSection) tryStartMemoriesMusic();
+      if (document.hidden) {
+        stopMemoriesMusic();
+        stopMemoriesCalendarAutoplay();
+      } else if (isInMemoriesSection) {
+        startMemoriesCalendarAutoplay();
+        tryStartMemoriesMusic(false);
+      }
     });
 
     function parseHeightToInches(raw) {
@@ -4490,7 +4419,7 @@
 
     function toggleMobileNav() { document.getElementById("mobileNavDrawer").classList.toggle("hidden"); }
     function closeMobileNav() { document.getElementById("mobileNavDrawer").classList.add("hidden"); }
-    function showOnlyView(viewId) { ["view-landing", "view-member", "view-admin"].forEach((id) => document.getElementById(id).classList.toggle("hidden", id !== viewId)); if (viewId !== "view-landing") { isInMemoriesSection = false; stopMemoriesMusic(); } }
+    function showOnlyView(viewId) { ["view-landing", "view-member", "view-admin"].forEach((id) => document.getElementById(id).classList.toggle("hidden", id !== viewId)); if (viewId !== "view-landing") { isInMemoriesSection = false; stopMemoriesMusic(); stopMemoriesCalendarAutoplay(); } }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     function toggleFaq(idx) {
@@ -4853,11 +4782,8 @@
       document.getElementById("shareStoryConsent").textContent = t("shareStoryConsent");
       document.getElementById("btnOpenShareStory").textContent = t("btnOpenShareStory");
 
-      // Memories Photo Album
-      document.getElementById("memoriesBadge").textContent = t("memoriesBadge");
-      document.getElementById("memoriesTitle").textContent = t("memoriesTitle");
-      document.getElementById("memoriesSubtitle").textContent = t("memoriesSubtitle");
-      renderMemoriesAlbum();
+      // Memories Photo Calendar Slideshow
+      renderMemoriesCalendar();
       initMemoriesSectionInteractions();
 
       // Events Board
@@ -6266,4 +6192,3 @@
   </script>
 </body>
 </html>
-```
