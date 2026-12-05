@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -250,91 +251,120 @@
       .no-print { display: none !important; }
       .reveal-left, .reveal-right, .reveal-up { opacity: 1 !important; transform: none !important; }
     }
-    /* ==================== MEMORIES 3D PHOTO ALBUM ==================== */
+    /* ==================== MEMORIES 3D PHOTO ALBUM (LUXURY HEIRLOOM) ==================== */
     .album-book-shell {
       position: relative;
-      background: linear-gradient(145deg, #561f31 0%, #68283C 45%, #4a1929 100%);
-      border: 2px solid rgba(182, 154, 102, 0.72);
-      border-radius: 1.5rem;
-      padding: 14px;
-      box-shadow: 0 28px 65px -20px rgba(48, 18, 28, 0.45), inset 0 1px 0 rgba(255, 240, 210, 0.25);
+      width: 100%;
+      max-width: 100%;
+      background: linear-gradient(135deg, #4b1829 0%, #68283C 48%, #3e1221 100%);
+      border: 2px solid rgba(182, 154, 102, 0.8);
+      border-radius: 1rem;
+      padding: 6px;
+      box-shadow:
+        0 24px 55px -18px rgba(42, 14, 24, 0.55),
+        0 6px 0 -2px #EAE0CE,
+        0 10px 0 -4px #D8C9B0,
+        inset 0 1px 0 rgba(255, 238, 204, 0.35);
       user-select: none;
       -webkit-user-select: none;
+      overflow: hidden;
     }
     @media (min-width: 640px) {
-      .album-book-shell { padding: 20px; }
+      .album-book-shell {
+        border-radius: 1.4rem;
+        padding: 14px 16px;
+        box-shadow:
+          0 32px 70px -22px rgba(42, 14, 24, 0.52),
+          0 7px 0 -2px #EFE6D6,
+          0 12px 0 -4px #DFD1BA,
+          inset 0 1px 0 rgba(255, 238, 204, 0.38);
+      }
     }
     .album-perspective {
       position: relative;
-      perspective: 2200px;
-      -webkit-perspective: 2200px;
+      perspective: 2400px;
+      -webkit-perspective: 2400px;
       width: 100%;
+      max-width: 100%;
     }
     .album-spread {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #FBF7F0;
-      border-radius: 0.95rem;
-      box-shadow: inset 0 0 28px rgba(104, 40, 60, 0.08), 0 8px 24px rgba(24, 8, 14, 0.22);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      background: #FBF7EE;
+      border-radius: 0.65rem;
+      box-shadow:
+        inset 0 0 24px rgba(104, 40, 60, 0.08),
+        0 4px 14px rgba(24, 8, 14, 0.28);
       overflow: hidden;
-      min-height: 290px;
+      width: 100%;
     }
     @media (min-width: 640px) {
-      .album-spread { min-height: 410px; }
-    }
-    @media (min-width: 1024px) {
-      .album-spread { min-height: 470px; }
+      .album-spread { border-radius: 0.85rem; }
     }
     .album-page {
       position: relative;
-      padding: 12px;
+      min-width: 0;
+      padding: 7px 7px 6px 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       transition: background-color 0.25s ease;
-      background: linear-gradient(180deg, #FDFBF7 0%, #F7F1E6 100%);
+      background: linear-gradient(180deg, #FFFDF9 0%, #F6EFE2 100%);
     }
     @media (min-width: 640px) {
-      .album-page { padding: 20px 22px; }
+      .album-page { padding: 16px 18px 12px 18px; }
+    }
+    @media (min-width: 1024px) {
+      .album-page { padding: 20px 24px 14px 24px; }
     }
     .album-page-left {
       border-right: 1px solid rgba(182, 154, 102, 0.35);
-      box-shadow: inset -18px 0 28px -18px rgba(48, 18, 28, 0.22);
+      box-shadow:
+        inset -22px 0 26px -18px rgba(48, 18, 28, 0.26),
+        inset 4px 0 0 rgba(226, 214, 193, 0.65);
     }
     .album-page-right {
-      box-shadow: inset 18px 0 28px -18px rgba(48, 18, 28, 0.22);
+      box-shadow:
+        inset 22px 0 26px -18px rgba(48, 18, 28, 0.26),
+        inset -4px 0 0 rgba(226, 214, 193, 0.65);
     }
     .album-page:hover {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FBF6EC 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF4E8 100%);
     }
     .album-spine {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 16px;
+      width: 14px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, rgba(48,18,28,0.16) 0%, rgba(48,18,28,0.34) 48%, rgba(255,250,240,0.45) 52%, rgba(48,18,28,0.14) 100%);
+      background: linear-gradient(90deg, rgba(48,18,28,0.14) 0%, rgba(48,18,28,0.34) 47%, rgba(255,250,240,0.5) 53%, rgba(48,18,28,0.14) 100%);
       pointer-events: none;
       z-index: 25;
     }
     .album-photo-frame {
       position: relative;
-      flex: 1;
-      border-radius: 0.65rem;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 0.4rem;
       overflow: hidden;
       background: #EFE7D9;
-      border: 4px solid #FFFFFF;
-      box-shadow: 0 8px 20px -8px rgba(48, 18, 28, 0.28), 0 0 0 1px rgba(182, 154, 102, 0.45);
-      min-height: 200px;
+      border: 3px solid #FFFFFF;
+      box-shadow:
+        0 6px 16px -6px rgba(48, 18, 28, 0.32),
+        0 0 0 1px rgba(182, 154, 102, 0.45);
     }
     @media (min-width: 640px) {
-      .album-photo-frame { min-height: 315px; border-width: 6px; }
-    }
-    @media (min-width: 1024px) {
-      .album-photo-frame { min-height: 375px; }
+      .album-photo-frame {
+        aspect-ratio: 4 / 3;
+        border-radius: 0.55rem;
+        border-width: 6px;
+        box-shadow:
+          0 10px 24px -10px rgba(48, 18, 28, 0.34),
+          0 0 0 1px rgba(182, 154, 102, 0.45);
+      }
     }
     .album-photo-frame img {
       width: 100%;
@@ -348,16 +378,19 @@
     }
     .album-corner {
       position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: #B69A66;
+      width: 10px;
+      height: 10px;
       pointer-events: none;
       z-index: 5;
+      opacity: 0.85;
     }
-    .album-corner-tl { top: 6px; left: 6px; border-top: 2px solid #B69A66; border-left: 2px solid #B69A66; }
-    .album-corner-tr { top: 6px; right: 6px; border-top: 2px solid #B69A66; border-right: 2px solid #B69A66; }
-    .album-corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid #B69A66; border-left: 2px solid #B69A66; }
-    .album-corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid #B69A66; border-right: 2px solid #B69A66; }
+    @media (min-width: 640px) {
+      .album-corner { width: 14px; height: 14px; }
+    }
+    .album-corner-tl { top: 4px; left: 4px; border-top: 2px solid #B69A66; border-left: 2px solid #B69A66; }
+    .album-corner-tr { top: 4px; right: 4px; border-top: 2px solid #B69A66; border-right: 2px solid #B69A66; }
+    .album-corner-bl { bottom: 4px; left: 4px; border-bottom: 2px solid #B69A66; border-left: 2px solid #B69A66; }
+    .album-corner-br { bottom: 4px; right: 4px; border-bottom: 2px solid #B69A66; border-right: 2px solid #B69A66; }
 
     /* 3D Flipping Leaf Overlay */
     .album-flipper {
@@ -374,12 +407,12 @@
     .album-flipper-next {
       right: 0;
       transform-origin: left center;
-      animation: albumFlipNext 0.82s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+      animation: albumFlipNext 0.78s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
     }
     .album-flipper-prev {
       left: 0;
       transform-origin: right center;
-      animation: albumFlipPrev 0.82s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+      animation: albumFlipPrev 0.78s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
     }
     .album-flipper-face {
       position: absolute;
@@ -389,35 +422,38 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px;
-      background: linear-gradient(180deg, #FDFBF7 0%, #F7F1E6 100%);
+      padding: 7px 7px 6px 7px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F6EFE2 100%);
       overflow: hidden;
     }
     @media (min-width: 640px) {
-      .album-flipper-face { padding: 20px 22px; }
+      .album-flipper-face { padding: 16px 18px 12px 18px; }
+    }
+    @media (min-width: 1024px) {
+      .album-flipper-face { padding: 20px 24px 14px 24px; }
     }
     .album-flipper-next .album-flipper-front {
-      box-shadow: inset 18px 0 28px -18px rgba(48, 18, 28, 0.25), 8px 0 28px rgba(24, 8, 14, 0.22);
+      box-shadow: inset 20px 0 26px -18px rgba(48, 18, 28, 0.28), 8px 0 26px rgba(24, 8, 14, 0.22);
     }
     .album-flipper-next .album-flipper-back {
       transform: rotateY(180deg);
-      box-shadow: inset -18px 0 28px -18px rgba(48, 18, 28, 0.25), -8px 0 28px rgba(24, 8, 14, 0.22);
+      box-shadow: inset -20px 0 26px -18px rgba(48, 18, 28, 0.28), -8px 0 26px rgba(24, 8, 14, 0.22);
     }
     .album-flipper-prev .album-flipper-front {
-      box-shadow: inset -18px 0 28px -18px rgba(48, 18, 28, 0.25), -8px 0 28px rgba(24, 8, 14, 0.22);
+      box-shadow: inset -20px 0 26px -18px rgba(48, 18, 28, 0.28), -8px 0 26px rgba(24, 8, 14, 0.22);
     }
     .album-flipper-prev .album-flipper-back {
       transform: rotateY(-180deg);
-      box-shadow: inset 18px 0 28px -18px rgba(48, 18, 28, 0.25), 8px 0 28px rgba(24, 8, 14, 0.22);
+      box-shadow: inset 20px 0 26px -18px rgba(48, 18, 28, 0.28), 8px 0 26px rgba(24, 8, 14, 0.22);
     }
     @keyframes albumFlipNext {
       0% { transform: rotateY(0deg); }
-      50% { filter: drop-shadow(-12px 10px 22px rgba(24, 8, 14, 0.35)); }
+      50% { filter: drop-shadow(-14px 10px 22px rgba(24, 8, 14, 0.36)); }
       100% { transform: rotateY(-180deg); }
     }
     @keyframes albumFlipPrev {
       0% { transform: rotateY(0deg); }
-      50% { filter: drop-shadow(12px 10px 22px rgba(24, 8, 14, 0.35)); }
+      50% { filter: drop-shadow(14px 10px 22px rgba(24, 8, 14, 0.36)); }
       100% { transform: rotateY(180deg); }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -3182,6 +3218,11 @@
     let isInMemoriesSection = false;
     let memoriesFadeTimer = null;
     let memoriesPendingGesture = false;
+    let discoveredMemories = [];
+    let memoriesDiscoveryDone = false;
+    let memoriesDiscoveryRunning = false;
+    let memoriesAudioUnlocked = false;
+    let memoriesAudioCandidateIdx = 0;
 
     // =========================================================================
     // 4. UTILITIES & SCROLL-FLOW REVEAL ENGINE
@@ -3631,49 +3672,183 @@
     }
 
     // =========================================================================
-    // 4C. MEMORIES 3D PHOTO ALBUM & AUTO-LOOPING SOUNDTRACK ENGINE
+    // 4C. MEMORIES 3D PHOTO ALBUM (AUTO-DISCOVERY) & AUTO-LOOPING SOUNDTRACK
     // =========================================================================
+    function probeImageExists(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        let settled = false;
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
+        img.onload = () => done(img.naturalWidth > 0);
+        img.onerror = () => done(false);
+        img.src = url;
+        setTimeout(() => done(false), 3500);
+      });
+    }
+
+    async function probeMemoryNumber(num, prefixes, exts) {
+      for (const prefix of prefixes) {
+        for (const ext of exts) {
+          const file = `${prefix}${num}.${ext}`;
+          const ok = await probeImageExists(`memories/${encodeURIComponent(file)}`);
+          if (ok) return file;
+        }
+      }
+      return null;
+    }
+
+    async function autoDiscoverMemoriesFolder() {
+      if (memoriesDiscoveryRunning || memoriesDiscoveryDone) return;
+      memoriesDiscoveryRunning = true;
+
+      const allPrefixes = ["mem", "", "memory", "photo", "img", "pic"];
+      const allExts = ["jpg", "jpeg", "png", "webp", "JPG", "PNG"];
+
+      // Step 1: Detect which prefix(es) exist at index 1 (or 01)
+      let activePrefixes = [];
+      for (const prefix of allPrefixes) {
+        for (const ext of allExts) {
+          const f1 = `${prefix}1.${ext}`;
+          if (await probeImageExists(`memories/${encodeURIComponent(f1)}`)) {
+            activePrefixes.push(prefix);
+            break;
+          }
+        }
+        if (activePrefixes.length) break;
+      }
+
+      // If nothing found at #1, try 01 padding
+      let zeroPad = false;
+      if (!activePrefixes.length) {
+        for (const prefix of allPrefixes) {
+          for (const ext of allExts) {
+            const f1 = `${prefix}01.${ext}`;
+            if (await probeImageExists(`memories/${encodeURIComponent(f1)}`)) {
+              activePrefixes.push(prefix);
+              zeroPad = true;
+              break;
+            }
+          }
+          if (activePrefixes.length) break;
+        }
+      }
+
+      const found = [];
+      if (activePrefixes.length) {
+        let num = 1;
+        let consecutiveMisses = 0;
+        const BATCH = 6;
+        while (num <= 250 && consecutiveMisses < 3) {
+          const batchNums = [];
+          for (let k = 0; k < BATCH && num + k <= 250; k++) {
+            const n = num + k;
+            batchNums.push(zeroPad ? String(n).padStart(2, "0") : String(n));
+          }
+          const results = await Promise.all(
+            batchNums.map((nStr) => probeMemoryNumber(nStr, activePrefixes, allExts))
+          );
+          for (const res of results) {
+            if (res) {
+              found.push(res);
+              consecutiveMisses = 0;
+            } else {
+              consecutiveMisses++;
+              if (consecutiveMisses >= 3) break;
+            }
+          }
+          num += BATCH;
+        }
+      }
+
+      if (found.length) {
+        discoveredMemories = found;
+      }
+      memoriesDiscoveryDone = true;
+      memoriesDiscoveryRunning = false;
+      renderMemoriesAlbum();
+    }
+
     function parseMemoriesEntries() {
-      const rawList = Array.isArray(state.settings.memoriesFiles) && state.settings.memoriesFiles.length
-        ? state.settings.memoriesFiles
-        : ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg", "mem7.jpg", "mem8.jpg"];
-      return rawList.map((entry, idx) => {
+      const manualMap = new Map();
+      const manualList = Array.isArray(state.settings.memoriesFiles) ? state.settings.memoriesFiles : [];
+      manualList.forEach((entry) => {
         const parts = String(entry || "").split("|").map((s) => s.trim());
-        const file = parts[0] || `mem${idx + 1}.jpg`;
-        const capMr = parts[1] || `सोनेरी आठवण #${idx + 1}`;
-        const capEn = parts[2] || `Cherished Memory #${idx + 1}`;
-        return { file, capMr, capEn, index: idx };
-      }).filter((e) => e.file);
+        const file = parts[0];
+        if (!file) return;
+        manualMap.set(file.toLowerCase(), {
+          file,
+          capMr: parts[1] || "",
+          capEn: parts[2] || ""
+        });
+      });
+
+      const merged = [];
+      const seen = new Set();
+
+      if (discoveredMemories.length) {
+        // Auto-discovered all files from memories/ folder (21, 50, 100+ automatically!)
+        discoveredMemories.forEach((file) => {
+          const key = file.toLowerCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          const custom = manualMap.get(key);
+          merged.push({
+            file,
+            capMr: custom?.capMr || "",
+            capEn: custom?.capEn || ""
+          });
+        });
+        // Also include any custom-named files explicitly added in Admin Settings that don't match default mem1..mem8
+        manualMap.forEach((val, key) => {
+          if (!seen.has(key) && !/^mem[1-8]\.jpg$/i.test(val.file)) {
+            seen.add(key);
+            merged.push(val);
+          }
+        });
+      } else {
+        // Fallback before discovery completes or in offline preview without memories/ folder
+        const base = manualList.length
+          ? manualList
+          : ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg"];
+        base.forEach((entry) => {
+          const parts = String(entry || "").split("|").map((s) => s.trim());
+          if (!parts[0]) return;
+          merged.push({ file: parts[0], capMr: parts[1] || "", capEn: parts[2] || "" });
+        });
+      }
+      return merged;
     }
 
     function buildAlbumPageInnerHtml(item, pageNum, totalPhotos, side) {
       if (!item) {
         return `
-          <div class="album-photo-frame flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-cream-100 to-cream-200">
+          <div class="album-photo-frame flex flex-col items-center justify-center p-3 sm:p-5 text-center bg-gradient-to-br from-cream-100 to-cream-200">
             <div class="album-corner album-corner-tl"></div><div class="album-corner album-corner-tr"></div>
             <div class="album-corner album-corner-bl"></div><div class="album-corner album-corner-br"></div>
-            <div class="text-2xl mb-2 opacity-60">✦</div>
-            <div class="font-serif text-sm sm:text-base font-bold text-brand-800">${escapeHtml(t("albumEmptyPageTitle"))}</div>
-            <p class="text-[11px] text-stone-500 mt-1 max-w-[200px]">${escapeHtml(t("albumEmptyPageSub"))}</p>
+            <div class="text-xl sm:text-2xl mb-1.5 text-gold-500">✦</div>
+            <div class="font-serif text-xs sm:text-base font-bold text-brand-800">${escapeHtml(t("albumEmptyPageTitle"))}</div>
+            <p class="text-[10px] sm:text-xs text-stone-500 mt-1 max-w-[180px] hidden sm:block">${escapeHtml(t("albumEmptyPageSub"))}</p>
           </div>
-          <div class="mt-2.5 flex items-center justify-between text-[11px] text-stone-400 font-semibold">
-            <span>${side === "left" ? "‹" : ""}</span>
+          <div class="mt-1.5 sm:mt-2 flex items-center justify-center text-[10px] sm:text-[11px] text-stone-400 font-serif italic">
             <span>${pageNum}</span>
-            <span>${side === "right" ? "›" : ""}</span>
           </div>`;
       }
-      const caption = currentLang === "mr" ? item.capMr : item.capEn;
+      const caption = (currentLang === "mr" ? item.capMr : item.capEn) || "";
       const src = `memories/${encodeURIComponent(item.file)}`;
-      const fallbackSvg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#68283C"/><stop offset="100%" stop-color="#B69A66"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="36" y="36" width="728" height="528" rx="18" fill="none" stroke="#F8F4EC" stroke-opacity="0.45" stroke-width="3"/><text x="400" y="275" text-anchor="middle" fill="#F8F4EC" font-family="Georgia,serif" font-size="30" font-weight="bold">memories/${item.file}</text><text x="400" y="325" text-anchor="middle" fill="#F8F4EC" fill-opacity="0.85" font-family="sans-serif" font-size="18">Akshay Vadhu Var Kendra Album</text></svg>`)}`;
+      const fallbackSvg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#68283C"/><stop offset="100%" stop-color="#B69A66"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="34" y="34" width="732" height="532" rx="18" fill="none" stroke="#F8F4EC" stroke-opacity="0.4" stroke-width="3"/><text x="400" y="290" text-anchor="middle" fill="#F8F4EC" font-family="Georgia,serif" font-size="28" font-weight="bold">memories/${item.file}</text><text x="400" y="336" text-anchor="middle" fill="#F8F4EC" fill-opacity="0.82" font-family="sans-serif" font-size="16">Akshay Vadhu Var Kendra</text></svg>`)}`;
       return `
         <div class="album-photo-frame">
           <div class="album-corner album-corner-tl"></div><div class="album-corner album-corner-tr"></div>
           <div class="album-corner album-corner-bl"></div><div class="album-corner album-corner-br"></div>
-          <img src="${src}" alt="${escapeHtml(caption)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSvg}';" />
+          <img src="${src}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSvg}';" />
         </div>
-        <div class="mt-2.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
-          <span class="font-serif font-bold text-brand-900 truncate">${escapeHtml(caption)}</span>
-          <span class="shrink-0 font-mono text-[10px] text-stone-400">${pageNum}/${totalPhotos}</span>
+        <div class="mt-1.5 sm:mt-2 flex items-center ${caption ? "justify-between" : (side === "left" ? "justify-start" : "justify-end")} gap-1.5 min-h-[16px]">
+          ${caption ? `<span class="font-serif text-[10px] sm:text-xs font-bold text-brand-900 truncate">${escapeHtml(caption)}</span>` : ""}
+          <span class="shrink-0 font-serif italic text-[10px] sm:text-[11px] text-stone-400">${pageNum}</span>
         </div>`;
     }
 
@@ -3709,9 +3884,15 @@
 
       const dotsEl = document.getElementById("albumSpreadDots");
       if (dotsEl) {
-        dotsEl.innerHTML = Array.from({ length: totalSpreads }).map((_, idx) =>
-          `<button type="button" onclick="jumpToAlbumSpread(${idx})" aria-label="Spread ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentAlbumSpread ? "w-7 bg-brand-800" : "w-2 bg-gold-400/60 hover:bg-brand-600"}"></button>`
-        ).join("");
+        // Show clean compact dots even when there are 20+ spreads
+        const maxDots = 15;
+        if (totalSpreads <= maxDots) {
+          dotsEl.innerHTML = Array.from({ length: totalSpreads }).map((_, idx) =>
+            `<button type="button" onclick="jumpToAlbumSpread(${idx})" aria-label="Spread ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentAlbumSpread ? "w-7 bg-brand-800" : "w-2 bg-gold-400/60 hover:bg-brand-600"}"></button>`
+          ).join("");
+        } else {
+          dotsEl.innerHTML = `<div class="w-full max-w-xs h-1.5 bg-cream-300 rounded-full overflow-hidden"><div class="h-full bg-brand-800 rounded-full transition-all duration-300" style="width:${Math.round(((currentAlbumSpread + 1) / totalSpreads) * 100)}%"></div></div>`;
+        }
       }
     }
 
@@ -3728,8 +3909,9 @@
       const nextSpread = forcedTarget !== null ? forcedTarget : currentAlbumSpread + dir;
       if (nextSpread < 0 || nextSpread >= totalSpreads) return;
 
-      // Ensure soundtrack starts if user clicked album directly
-      if (isInMemoriesSection) tryStartMemoriesMusic();
+      // Ensure soundtrack starts immediately on album interaction
+      isInMemoriesSection = true;
+      tryStartMemoriesMusic();
 
       albumIsFlipping = true;
       const curLeftIdx = currentAlbumSpread * 2;
@@ -3743,20 +3925,16 @@
 
       const flipper = document.createElement("div");
       if (dir > 0) {
-        // Turning right page forward to left
         flipper.className = "album-flipper album-flipper-next";
         flipper.innerHTML = `
           <div class="album-flipper-face album-flipper-front">${buildAlbumPageInnerHtml(items[curRightIdx] || null, Math.min(curRightIdx + 1, items.length), items.length, "right")}</div>
           <div class="album-flipper-face album-flipper-back">${buildAlbumPageInnerHtml(items[nxtLeftIdx] || null, nxtLeftIdx + 1, items.length, "left")}</div>`;
-        // Reveal underlying next right page immediately beneath the flipping leaf
         if (rightEl) rightEl.innerHTML = buildAlbumPageInnerHtml(items[nxtRightIdx] || null, Math.min(nxtRightIdx + 1, items.length), items.length, "right");
       } else {
-        // Turning left page back to right
         flipper.className = "album-flipper album-flipper-prev";
         flipper.innerHTML = `
           <div class="album-flipper-face album-flipper-front">${buildAlbumPageInnerHtml(items[curLeftIdx] || null, curLeftIdx + 1, items.length, "left")}</div>
           <div class="album-flipper-face album-flipper-back">${buildAlbumPageInnerHtml(items[nxtRightIdx] || null, Math.min(nxtRightIdx + 1, items.length), items.length, "right")}</div>`;
-        // Reveal underlying previous left page immediately beneath the flipping leaf
         if (leftEl) leftEl.innerHTML = buildAlbumPageInnerHtml(items[nxtLeftIdx] || null, nxtLeftIdx + 1, items.length, "left");
       }
 
@@ -3772,18 +3950,75 @@
         albumIsFlipping = false;
       };
       flipper.addEventListener("animationend", finishFlip, { once: true });
-      setTimeout(() => { if (albumIsFlipping) finishFlip(); }, 900);
+      setTimeout(() => { if (albumIsFlipping) finishFlip(); }, 860);
     }
 
-    function setupMemoriesAudioSource() {
+    function getMemoriesMusicCandidates() {
+      const configured = (state.settings.memoriesMusicFile || "memories.mp3").trim();
+      const defaults = [
+        configured, "memories.mp3", "memories.m4a", "memories.ogg", "memories.wav",
+        "memory.mp3", "music.mp3", "track.mp3", "song.mp3", "bgm.mp3"
+      ];
+      return [...new Set(defaults.filter(Boolean))];
+    }
+
+    function setupMemoriesAudioSource(forceReset = false) {
       const audio = document.getElementById("memoriesAudio");
       if (!audio) return;
-      const trackFile = (state.settings.memoriesMusicFile || "memories.mp3").trim();
-      const desiredSrc = `music/${encodeURIComponent(trackFile)}`;
+      const candidates = getMemoriesMusicCandidates();
+      if (forceReset) memoriesAudioCandidateIdx = 0;
+
+      if (!audio.dataset.errorBound) {
+        audio.dataset.errorBound = "1";
+        audio.addEventListener("error", () => {
+          const list = getMemoriesMusicCandidates();
+          if (memoriesAudioCandidateIdx + 1 < list.length) {
+            memoriesAudioCandidateIdx++;
+            const nextFile = list[memoriesAudioCandidateIdx];
+            const nextSrc = `music/${encodeURIComponent(nextFile)}`;
+            audio.dataset.trackFile = nextSrc;
+            audio.src = nextSrc;
+            audio.load();
+            if (isInMemoriesSection && !isAdminLoggedIn && !loggedInMemberId) {
+              tryStartMemoriesMusic();
+            }
+          }
+        });
+      }
+
+      const chosen = candidates[memoriesAudioCandidateIdx] || "memories.mp3";
+      const desiredSrc = `music/${encodeURIComponent(chosen)}`;
       if (audio.dataset.trackFile !== desiredSrc) {
         audio.dataset.trackFile = desiredSrc;
         audio.src = desiredSrc;
         audio.loop = true;
+      }
+    }
+
+    function unlockMemoriesAudioOnFirstGesture() {
+      if (memoriesAudioUnlocked) return;
+      const audio = document.getElementById("memoriesAudio");
+      if (!audio) return;
+      setupMemoriesAudioSource();
+      if (isInMemoriesSection && !isAdminLoggedIn && !loggedInMemberId) {
+        memoriesAudioUnlocked = true;
+        tryStartMemoriesMusic();
+        return;
+      }
+      // Silent unlock so later scrolling into Memories plays immediately without browser blocking
+      const prevMuted = audio.muted;
+      audio.muted = true;
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = prevMuted;
+          memoriesAudioUnlocked = true;
+          if (isInMemoriesSection) tryStartMemoriesMusic();
+        }).catch(() => {
+          audio.muted = prevMuted;
+        });
       }
     }
 
@@ -3792,25 +4027,26 @@
       if (!audio || !isInMemoriesSection || isAdminLoggedIn || loggedInMemberId || document.hidden) return;
       setupMemoriesAudioSource();
       audio.loop = true;
+      audio.muted = false;
       if (memoriesFadeTimer) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
       if (!audio.paused) {
         audio.volume = 0.65;
         return;
       }
-      audio.volume = 0.05;
+      audio.volume = 0.1;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise.then(() => {
           memoriesPendingGesture = false;
-          let v = 0.05;
+          memoriesAudioUnlocked = true;
+          let v = 0.1;
           memoriesFadeTimer = setInterval(() => {
             if (!isInMemoriesSection || audio.paused) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; return; }
-            v = Math.min(0.65, v + 0.06);
+            v = Math.min(0.65, v + 0.07);
             audio.volume = v;
             if (v >= 0.65) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
-          }, 60);
+          }, 55);
         }).catch(() => {
-          // Browser blocked autoplay before first gesture — unlock silently on first user interaction
           memoriesPendingGesture = true;
         });
       }
@@ -3823,23 +4059,44 @@
       if (memoriesFadeTimer) { clearInterval(memoriesFadeTimer); memoriesFadeTimer = null; }
       let v = audio.volume;
       memoriesFadeTimer = setInterval(() => {
-        v = Math.max(0, v - 0.08);
+        v = Math.max(0, v - 0.09);
         audio.volume = v;
         if (v <= 0.01) {
           clearInterval(memoriesFadeTimer);
           memoriesFadeTimer = null;
           audio.pause();
         }
-      }, 45);
+      }, 40);
+    }
+
+    function checkMemoriesInViewport() {
+      const sec = document.getElementById("memoriesSection");
+      if (!sec || isAdminLoggedIn || loggedInMemberId || document.hidden) {
+        if (isInMemoriesSection) { isInMemoriesSection = false; stopMemoriesMusic(); }
+        return;
+      }
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visible = rect.top < vh * 0.82 && rect.bottom > vh * 0.18;
+      if (visible && !isInMemoriesSection) {
+        isInMemoriesSection = true;
+        tryStartMemoriesMusic();
+      } else if (!visible && isInMemoriesSection) {
+        isInMemoriesSection = false;
+        stopMemoriesMusic();
+      }
     }
 
     function enterMemoriesFromNav() {
       isInMemoriesSection = true;
+      memoriesAudioUnlocked = true;
       tryStartMemoriesMusic();
     }
 
     function initMemoriesSectionInteractions() {
       setupMemoriesAudioSource();
+      autoDiscoverMemoriesFolder();
+
       const sec = document.getElementById("memoriesSection");
       if (sec && !memoriesObserver && "IntersectionObserver" in window) {
         memoriesObserver = new IntersectionObserver((entries) => {
@@ -3848,15 +4105,26 @@
               isInMemoriesSection = true;
               tryStartMemoriesMusic();
             } else {
-              isInMemoriesSection = false;
-              stopMemoriesMusic();
+              checkMemoriesInViewport();
             }
           });
-        }, { threshold: 0.25 });
+        }, { threshold: [0.08, 0.2] });
         memoriesObserver.observe(sec);
       }
 
-      // Swipe / Touch support on album stage
+      if (!window.__avkMemoriesScrollBound) {
+        window.__avkMemoriesScrollBound = true;
+        let scrollTick = false;
+        window.addEventListener("scroll", () => {
+          if (scrollTick) return;
+          scrollTick = true;
+          requestAnimationFrame(() => {
+            checkMemoriesInViewport();
+            scrollTick = false;
+          });
+        }, { passive: true });
+      }
+
       const stage = document.getElementById("memoriesAlbumStage");
       if (stage && !stage.dataset.swipeBound) {
         stage.dataset.swipeBound = "1";
@@ -3864,15 +4132,16 @@
         stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
         stage.addEventListener("touchend", (e) => {
           const dx = e.changedTouches[0].clientX - startX;
-          if (dx < -45) turnAlbumPage(1);
-          else if (dx > 45) turnAlbumPage(-1);
+          if (dx < -40) turnAlbumPage(1);
+          else if (dx > 40) turnAlbumPage(-1);
         }, { passive: true });
       }
     }
 
-    // Unlock looping Memories music silently on first gesture if user scrolled there before clicking
-    ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+    // Unlock audio cleanly on very first interaction anywhere on the page
+    ["click", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
       document.addEventListener(evt, () => {
+        unlockMemoriesAudioOnFirstGesture();
         if (memoriesPendingGesture && isInMemoriesSection) tryStartMemoriesMusic();
       }, { passive: true });
     });
@@ -5922,7 +6191,7 @@
       if (memRaw.length) state.settings.memoriesFiles = memRaw;
       const musRaw = document.getElementById("setMemoriesMusicFile").value.trim();
       if (musRaw) state.settings.memoriesMusicFile = musRaw;
-      setupMemoriesAudioSource();
+      setupMemoriesAudioSource(true);
 
       state.settings.coordinator.nameMr = fixDeoleSpelling(document.getElementById("setCoordNameMr").value.trim());
       state.settings.coordinator.nameEn = document.getElementById("setCoordNameEn").value.trim();
@@ -5997,3 +6266,4 @@
   </script>
 </body>
 </html>
+```
