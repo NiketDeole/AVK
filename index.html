@@ -250,15 +250,84 @@
       .no-print { display: none !important; }
       .reveal-left, .reveal-right, .reveal-up { opacity: 1 !important; transform: none !important; }
     }
-    /* ==================== MEMORIES 3D PHOTO CALENDAR SLIDESHOW ==================== */
+    /* ==================== MEMORIES RICH HERITAGE 3D PHOTO CALENDAR ==================== */
+    .memories-cinema-wrap {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(182, 154, 102, 0.24) 0%, rgba(104, 40, 60, 0.92) 48%, #2E0D19 100%);
+    }
+    .memories-ambient-bg {
+      position: absolute;
+      inset: -12%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(44px) saturate(1.25) brightness(0.42);
+      transform: scale(1.12);
+      opacity: 0.72;
+      transition: background-image 0.9s ease;
+      pointer-events: none;
+    }
+    .memories-ornament-tl, .memories-ornament-br {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 2;
+    }
+    .memories-ornament-tl { top: 0; left: 0; }
+    .memories-ornament-br { bottom: 0; right: 0; transform: rotate(180deg); }
+
+    .cal-gallery-row {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+    }
+    .cal-side-peek {
+      display: none;
+      width: 180px;
+      height: 240px;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 4px solid rgba(255, 250, 240, 0.65);
+      box-shadow: 0 22px 45px -15px rgba(14, 4, 8, 0.65);
+      opacity: 0.42;
+      filter: saturate(0.85) brightness(0.82);
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      flex-shrink: 0;
+    }
+    @media (min-width: 1024px) {
+      .cal-side-peek { display: block; }
+    }
+    .cal-side-peek-left { transform: rotate(-6deg) translateY(8px); }
+    .cal-side-peek-right { transform: rotate(6deg) translateY(8px); }
+    .cal-side-peek:hover {
+      opacity: 0.85;
+      filter: saturate(1.05) brightness(1);
+      transform: rotate(0deg) scale(1.04);
+    }
+    .cal-side-peek img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
     .cal-stage {
       position: relative;
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       margin: 0 auto;
-      padding: 22px 10px 26px;
-      perspective: 2000px;
-      -webkit-perspective: 2000px;
+      padding: 24px 8px 34px;
+      perspective: 2200px;
+      -webkit-perspective: 2200px;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
@@ -267,7 +336,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      max-height: 76vh;
+      max-height: 74vh;
       cursor: grab;
     }
     .cal-deck:active {
@@ -276,48 +345,48 @@
     @media (min-width: 640px) {
       .cal-deck {
         aspect-ratio: 4 / 3;
-        max-height: 70vh;
+        max-height: 66vh;
       }
     }
     .cal-rings {
       position: absolute;
-      top: -12px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
       gap: 28px;
-      z-index: 40;
+      z-index: 45;
       pointer-events: none;
     }
     @media (min-width: 640px) {
-      .cal-rings { gap: 52px; top: -14px; }
+      .cal-rings { gap: 54px; top: 6px; }
     }
     .cal-ring {
       width: 12px;
-      height: 26px;
+      height: 28px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #E7D2A3 0%, #B69A66 52%, #7D6234 100%);
-      box-shadow: 0 4px 10px rgba(42, 14, 24, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      background: linear-gradient(180deg, #F6E6BC 0%, #C8A96B 48%, #7B5D2E 100%);
+      box-shadow: 0 5px 12px rgba(18, 4, 9, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.8);
     }
     .cal-card {
       position: absolute;
       inset: 0;
-      border-radius: 1.15rem;
+      border-radius: 1.2rem;
       overflow: hidden;
       background: #EFE7D9;
-      border: 6px solid #FFFFFF;
+      border: 7px solid #FDFBF7;
       box-shadow:
-        0 20px 44px -16px rgba(48, 18, 28, 0.36),
-        0 0 0 1px rgba(182, 154, 102, 0.52);
+        0 28px 60px -18px rgba(14, 3, 8, 0.72),
+        0 0 0 1.5px rgba(182, 154, 102, 0.78);
       transform-origin: top center;
       will-change: transform, opacity;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
     }
     @media (min-width: 640px) {
       .cal-card {
-        border-radius: 1.35rem;
-        border-width: 8px;
+        border-radius: 1.4rem;
+        border-width: 9px;
       }
     }
     .cal-card img {
@@ -327,6 +396,20 @@
       display: block;
       pointer-events: none;
       -webkit-user-drag: none;
+    }
+    .cal-card-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #E8CFA0, #B69A66, #F7E8C3);
+      z-index: 12;
+      animation: calProgressRun 3.6s linear forwards;
+    }
+    @keyframes calProgressRun {
+      from { width: 0%; }
+      to { width: 100%; }
     }
     .cal-card-front {
       z-index: 30;
@@ -338,15 +421,15 @@
     }
     .cal-card-next-1 {
       z-index: 20;
-      transform: translate3d(0, 14px, -40px) scale(0.955);
+      transform: translate3d(0, 15px, -40px) scale(0.95);
       opacity: 0.92;
-      filter: brightness(0.93);
+      filter: brightness(0.88);
     }
     .cal-card-next-2 {
       z-index: 10;
-      transform: translate3d(0, 26px, -80px) scale(0.91);
-      opacity: 0.75;
-      filter: brightness(0.86);
+      transform: translate3d(0, 29px, -80px) scale(0.9);
+      opacity: 0.7;
+      filter: brightness(0.76);
     }
     .cal-card-flip-out {
       z-index: 35;
@@ -360,7 +443,7 @@
     }
     @keyframes calKenBurns {
       0% { transform: scale(1); }
-      100% { transform: scale(1.055); }
+      100% { transform: scale(1.06); }
     }
     @keyframes calFlipToBack {
       0% {
@@ -368,17 +451,17 @@
         opacity: 1;
       }
       48% {
-        transform: translate3d(0, -14%, 60px) rotateX(68deg) scale(0.94);
+        transform: translate3d(0, -14%, 65px) rotateX(68deg) scale(0.94);
         opacity: 0.92;
       }
       100% {
-        transform: translate3d(0, 28px, -110px) rotateX(118deg) scale(0.88);
+        transform: translate3d(0, 30px, -110px) rotateX(118deg) scale(0.88);
         opacity: 0;
       }
     }
     @keyframes calFlipFromBack {
       0% {
-        transform: translate3d(0, 26px, -90px) rotateX(92deg) scale(0.9);
+        transform: translate3d(0, 28px, -90px) rotateX(92deg) scale(0.9);
         opacity: 0;
       }
       100% {
@@ -387,7 +470,7 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cal-card-front img { animation: none !important; }
+      .cal-card-front img, .cal-card-progress { animation: none !important; }
       .cal-card-flip-out, .cal-card-flip-in { animation-duration: 0.01ms !important; }
     }
   </style>
@@ -794,18 +877,33 @@
       </div>
 
 
-      <!-- 6B. MEMORIES INTERACTIVE PHOTO CALENDAR SLIDESHOW (Pure Visual, Zero Text/Buttons, Auto-Looping Music) -->
-      <div id="memoriesSection" class="bg-cream-50 border-b border-cream-300/80 py-10 sm:py-14">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <!-- 6B. MEMORIES INTERACTIVE PHOTO CALENDAR SLIDESHOW (Rich Heritage Visuals, Zero Text/Buttons, Auto-Looping Music) -->
+      <div id="memoriesSection" class="memories-cinema-wrap border-y border-gold-400/50 py-12 sm:py-16">
+        <div id="memoriesAmbientBg" class="memories-ambient-bg" aria-hidden="true"></div>
+        <svg class="memories-ornament-tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M0 0 H180 C120 18 72 62 42 122 C28 150 14 176 0 190 Z" stroke="#E7D2A3" stroke-width="1.5" fill="none"/>
+          <path d="M0 0 H120 C80 18 46 50 24 94" stroke="#E7D2A3" stroke-width="1" fill="none"/>
+          <circle cx="44" cy="44" r="5" fill="#E7D2A3"/>
+        </svg>
+        <svg class="memories-ornament-br" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M0 0 H180 C120 18 72 62 42 122 C28 150 14 176 0 190 Z" stroke="#E7D2A3" stroke-width="1.5" fill="none"/>
+          <path d="M0 0 H120 C80 18 46 50 24 94" stroke="#E7D2A3" stroke-width="1" fill="none"/>
+          <circle cx="44" cy="44" r="5" fill="#E7D2A3"/>
+        </svg>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
           <audio id="memoriesAudio" loop preload="auto" playsinline class="hidden"></audio>
-          <div id="memoriesCalendarStage" class="cal-stage">
-            <div class="cal-rings" aria-hidden="true">
-              <span class="cal-ring"></span>
-              <span class="cal-ring"></span>
-              <span class="cal-ring"></span>
-              <span class="cal-ring"></span>
+          <div class="cal-gallery-row">
+            <div id="calSidePeekPrev" onclick="advanceCalendarPhoto(-1, true)" class="cal-side-peek cal-side-peek-left" aria-hidden="true"></div>
+            <div id="memoriesCalendarStage" class="cal-stage">
+              <div class="cal-rings" aria-hidden="true">
+                <span class="cal-ring"></span>
+                <span class="cal-ring"></span>
+                <span class="cal-ring"></span>
+                <span class="cal-ring"></span>
+              </div>
+              <div id="memoriesCalendarDeck" class="cal-deck" role="region" aria-label="Memories photo slideshow"></div>
             </div>
-            <div id="memoriesCalendarDeck" class="cal-deck" role="region" aria-label="Memories photo slideshow"></div>
+            <div id="calSidePeekNext" onclick="advanceCalendarPhoto(1, true)" class="cal-side-peek cal-side-peek-right" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -818,9 +916,25 @@
       <!-- 8. NEW MEMBER REGISTRATION (Stage 1 Quick Enquiry with Adult DOB Check + Payment QR + WhatsApp Assistance) -->
       <div id="newRegistrationSection" class="bg-cream-100 border-t border-cream-300/80 py-10 sm:py-12">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <div class="text-center max-w-2xl mx-auto mb-7 reveal-up">
+          <div class="text-center max-w-2xl mx-auto mb-6 reveal-up">
             <h3 id="regSectionTitle" class="font-serif text-2xl sm:text-3xl font-bold text-brand-800"></h3>
             <p id="regSectionSubtitle" class="text-xs sm:text-sm text-stone-600 mt-1.5"></p>
+          </div>
+
+          <!-- Easy Registration: Prominent Official WhatsApp & Payment Screenshot Number Card -->
+          <div class="reveal-up mb-6 rounded-2xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-900 border-2 border-gold-400/80 p-4 sm:p-6 text-white shadow-soft">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div class="text-center md:text-left space-y-1">
+                <span id="regEasyBadge" class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[11px] font-bold"></span>
+                <div id="regEasyPhoneDisplay" class="text-2xl sm:text-3xl font-extrabold tracking-wide text-white select-all"></div>
+                <p id="regEasySubtext" class="text-xs sm:text-sm text-rose-100/90"></p>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                <a id="regEasyWaSendBtn" href="https://wa.me/919823149919" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-colors inline-flex items-center gap-1.5"></a>
+                <button type="button" id="regEasyCopyNumBtn" onclick="copyOfficialRegPhone()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-brand-950 font-extrabold text-xs sm:text-sm shadow-sm transition-colors"></button>
+                <a id="regEasyCallBtn" href="tel:+919823149919" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs sm:text-sm transition-colors"></a>
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1418,6 +1532,28 @@
                 <input id="setQrPhotoFile" type="file" accept="image/*" onchange="handleAssetUpload(event, 'qrCodePhoto')" class="w-full text-xs text-stone-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-800 file:font-bold" />
               </div>
             </div>
+            <!-- Twilio SMS & OTP Verification Controls -->
+            <div class="mt-2 pt-4 border-t border-cream-200 space-y-3">
+              <div>
+                <h4 id="setSmsSectionTitle" class="text-sm font-extrabold text-brand-900"></h4>
+                <p id="setSmsSectionSub" class="text-[11px] text-stone-500 mt-0.5"></p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-cream-50 p-3.5 rounded-xl border border-cream-200">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-brand-900 cursor-pointer">
+                  <input id="setSmsRequireOtp" type="checkbox" class="w-4 h-4 accent-brand-800 rounded" />
+                  <span id="lblSetSmsRequireOtp"></span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-brand-900 cursor-pointer">
+                  <input id="setSmsAutoWelcome" type="checkbox" class="w-4 h-4 accent-brand-800 rounded" />
+                  <span id="lblSetSmsAutoWelcome"></span>
+                </label>
+              </div>
+              <div>
+                <label for="setSmsApiBase" id="lblSetSmsApiBase" class="block text-xs font-bold text-stone-700 mb-1"></label>
+                <input id="setSmsApiBase" type="text" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-mono" />
+              </div>
+            </div>
+
             <div class="pt-2">
               <button type="submit" id="btnSaveSettings" class="px-6 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm transition-colors"></button>
             </div>
@@ -1461,6 +1597,7 @@
         <button type="button" onclick="closeModal('memberLoginModal')" class="w-8 h-8 rounded-lg hover:bg-stone-100 text-stone-500 font-bold">✕</button>
       </div>
 
+      <!-- Step 1: Enter Member ID or Registered Mobile Number -->
       <form id="memberLoginForm" onsubmit="handleMemberLogin(event)" class="space-y-3.5 mt-4">
         <div>
           <label for="memberIdInput" id="loginIdLabel" class="block text-xs font-bold text-stone-700 mb-1.5"></label>
@@ -1468,6 +1605,24 @@
         </div>
         <div id="loginErrorMsg" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
         <button type="submit" id="loginSubmitBtn" class="w-full py-3 px-4 rounded-xl bg-brand-800 hover:bg-brand-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition-all"></button>
+      </form>
+
+      <!-- Step 2: Enter 6-Digit SMS OTP Sent to Registered Mobile -->
+      <form id="memberOtpForm" onsubmit="handleVerifyMemberOtp(event)" class="hidden space-y-3.5 mt-4">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+          <div id="otpSentBannerText" class="font-bold"></div>
+          <div id="otpDemoHintBox" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-xs"></div>
+        </div>
+        <div>
+          <label for="memberOtpInput" id="loginOtpLabel" class="block text-xs font-bold text-stone-700 mb-1.5"></label>
+          <input id="memberOtpInput" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none text-center text-xl font-extrabold tracking-[0.45em] text-brand-900" placeholder="••••••" />
+        </div>
+        <div id="loginOtpErrorMsg" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+        <button type="submit" id="loginOtpVerifyBtn" class="w-full py-3 px-4 rounded-xl bg-brand-800 hover:bg-brand-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition-all"></button>
+        <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
+          <button type="button" onclick="resetLoginToStep1()" id="btnOtpChangeId" class="text-stone-500 hover:text-brand-800 font-semibold"></button>
+          <button type="button" onclick="resendMemberOtp()" id="btnOtpResend" class="text-brand-800 hover:underline font-bold disabled:opacity-45 disabled:no-underline"></button>
+        </div>
       </form>
 
       <div class="mt-4 pt-3.5 border-t border-cream-200 text-xs text-stone-600 leading-relaxed flex items-start gap-2">
@@ -1836,6 +1991,34 @@
         navHowItWorks: "प्रक्रिया",
         navStories: "यशोगाथा",
         navMemories: "आठवणी",
+        regEasyBadge: "माहिती व पेमेंट स्क्रीनशॉट पाठवण्यासाठी अधिकृत WhatsApp नंबर",
+        regEasySubtext: "बायोडाटा, फोटो आणि पेमेंटचा स्क्रीनशॉट थेट या नंबरवर WhatsApp करा — आमची टीम तुमची नोंदणी पूर्ण करेल.",
+        regEasyWaSendBtn: "💬 WhatsApp वर स्क्रीनशॉट पाठवा",
+        regEasyCopyNumBtn: "📋 नंबर कॉपी करा",
+        regEasyCallBtn: "📞 थेट कॉल करा",
+        regPhoneCopiedToast: "अधिकृत नंबर कॉपी झाला!",
+        loginIdLabelOtp: "सभासद आयडी (उदा. AVK-G-101) किंवा नोंदणीकृत मोबाईल नंबर",
+        loginIdPlaceholderOtp: "AVK-G-101 किंवा 98XXXXXXXX",
+        loginSendOtpBtn: "नोंदणीकृत नंबरवर OTP पाठवा →",
+        loginSendingOtpBtn: "OTP पाठवत आहे...",
+        loginOtpLabel: "SMS द्वारे आलेला ६ अंकी OTP प्रविष्ट करा",
+        loginOtpVerifyBtn: "OTP पडताळा आणि लॉगिन करा",
+        loginVerifyingOtpBtn: "पडताळणी सुरू आहे...",
+        btnOtpChangeId: "← आयडी बदला",
+        btnOtpResend: "OTP पुन्हा पाठवा",
+        btnOtpResendWait: (sec) => `${sec} से. नंतर पुन्हा पाठवा`,
+        otpSentToMasked: (masked) => `तुमच्या नोंदणीकृत ${masked} या नंबरवर ६ अंकी OTP पाठवला आहे.`,
+        otpDemoNotice: (code) => `डेमो / प्रीव्ह्यू मोड OTP: ${code} (लाइव्ह Twilio सेटअप झाल्यावर थेट SMS येईल)`,
+        otpInvalidErr: "चुकीचा किंवा मुदत संपलेला OTP. कृपया पुन्हा तपासा.",
+        otpNoMobileErr: "या प्रोफाइलला मोबाईल नंबर जोडलेला नाही. कृपया केंद्राशी संपर्क साधा.",
+        smsWelcomeSentToast: (id, mobile) => `सभासद आयडी (${id}) आणि स्वागत SMS ${mobile} वर पाठवला!`,
+        smsWelcomeDemoToast: (id, mobile) => `प्रोफाइल जतन झाले (${id}). Twilio लाइव्ह झाल्यावर ${mobile} वर स्वागत SMS आपोआप जाईल.`,
+        sendIdSmsBtn: "📲 आयडी SMS",
+        setSmsSectionTitle: "Twilio SMS आणि OTP पडताळणी सेटिंग्ज",
+        setSmsSectionSub: "लॉगिनसाठी SMS OTP आणि नवीन सभासद आयडी तयार होताच स्वागत SMS पाठवण्याचे नियंत्रण (Netlify Functions + Twilio).",
+        lblSetSmsRequireOtp: "सभासद लॉगिनसाठी SMS OTP पडताळणी अनिवार्य ठेवा",
+        lblSetSmsAutoWelcome: "नवीन आयडी तयार होताच सभासदाला स्वागत SMS आपोआप पाठवा",
+        lblSetSmsApiBase: "SMS बॅकएंड API पथ (Cloudflare Worker डीफॉल्ट: /api)", 
         memoriesBadge: "२५+ वर्षांच्या सोनेरी आठवणी",
         memoriesTitle: "आमचा स्मृती अल्बम (Memories)",
         memoriesSubtitle: "मेळावे, कौटुंबिक भेटी आणि आनंदी क्षणांची झलक — पान उलटण्यासाठी उजव्या किंवा डाव्या पानावर क्लिक करा किंवा स्वाइप करा.",
@@ -2409,6 +2592,34 @@
         navHowItWorks: "How It Works",
         navStories: "Success Stories",
         navMemories: "Memories",
+        regEasyBadge: "Official WhatsApp Number for Bio-data & Payment Screenshot",
+        regEasySubtext: "Simply send your bio-data, photo, and payment screenshot to this number on WhatsApp — our team will activate your profile.",
+        regEasyWaSendBtn: "💬 Send Screenshot on WhatsApp",
+        regEasyCopyNumBtn: "📋 Copy Number",
+        regEasyCallBtn: "📞 Call Directly",
+        regPhoneCopiedToast: "Official WhatsApp number copied!",
+        loginIdLabelOtp: "Member ID (e.g. AVK-G-101) or Registered Mobile Number",
+        loginIdPlaceholderOtp: "AVK-G-101 or 98XXXXXXXX",
+        loginSendOtpBtn: "Send Login OTP via SMS →",
+        loginSendingOtpBtn: "Sending OTP...",
+        loginOtpLabel: "Enter 6-Digit OTP Received via SMS",
+        loginOtpVerifyBtn: "Verify OTP & Login",
+        loginVerifyingOtpBtn: "Verifying...",
+        btnOtpChangeId: "← Change ID",
+        btnOtpResend: "Resend OTP",
+        btnOtpResendWait: (sec) => `Resend in ${sec}s`,
+        otpSentToMasked: (masked) => `A 6-digit OTP has been sent via SMS to your registered number ${masked}.`,
+        otpDemoNotice: (code) => `Preview / Test Mode OTP: ${code} (Live SMS delivers via Twilio once deployed on Netlify)`,
+        otpInvalidErr: "Invalid or expired OTP. Please check and try again.",
+        otpNoMobileErr: "No registered mobile number found on this profile. Please contact the center.",
+        smsWelcomeSentToast: (id, mobile) => `Member ID (${id}) & Welcome SMS sent to ${mobile}!`,
+        smsWelcomeDemoToast: (id, mobile) => `Profile saved (${id}). Connect Twilio on Netlify to auto-deliver Welcome SMS to ${mobile}.`,
+        sendIdSmsBtn: "📲 Send ID SMS",
+        setSmsSectionTitle: "Twilio SMS & OTP Verification Settings",
+        setSmsSectionSub: "Control SMS OTP login verification and automatic Welcome SMS when a new Member ID is created (Netlify Functions + Twilio).",
+        lblSetSmsRequireOtp: "Require SMS OTP Verification on Member Login",
+        lblSetSmsAutoWelcome: "Auto-send Welcome SMS with Member ID on New Registration",
+        lblSetSmsApiBase: "SMS Backend API Base Path (Cloudflare Worker Default: /api)", 
         memoriesBadge: "25+ Years of Cherished Moments",
         memoriesTitle: "Our Memories Album",
         memoriesSubtitle: "Moments from our Parichay Melavas, family meetings, and celebrations — click the right or left page (or swipe) to turn the album pages.",
@@ -3025,8 +3236,19 @@
           adminPassword: "avk2026",
           slideshowFiles: ["slide1.png", "slide2.png", "slide3.png", "slide4.png"],
           businessPicsFiles: ["pic1.jpg", "pic2.jpg", "pic3.jpg", "pic4.jpg", "pic5.jpg", "pic6.jpg"],
-          memoriesFiles: ["mem1.jpg", "mem2.jpg", "mem3.jpg", "mem4.jpg", "mem5.jpg", "mem6.jpg", "mem7.jpg", "mem8.jpg"],
-          memoriesMusicFile: "memories.mp3",
+          memoriesFiles: [
+            "WhatsApp Image 2026-12-04 at 21.54.31.jpeg",
+            "WhatsApp Image 2026-12-04 at 21.54.32.jpeg",
+            "WhatsApp Image 2026-12-04 at 21.54.35.jpeg",
+            "WhatsApp Image 2026-12-04 at 21.54.36 (1).jpeg",
+            "WhatsApp Image 2026-12-04 at 21.54.38 (2).jpeg"
+          ],
+          memoriesMusicFile: "The_First_Shared_Morning.mp3",
+          sms: {
+            requireOtpOnLogin: true,
+            autoSendWelcome: true,
+            apiBase: "/api"
+          },
           prices: {
             registrationFee: 5000,
             validityMonths: 6,
@@ -3129,6 +3351,8 @@
     let memoriesAudioUnlocked = false;
     let resolvedMemoriesAudioUrl = "";
     let memoriesAudioResolving = false;
+    let pendingOtpSession = null;
+    let otpResendInterval = null;
 
     // =========================================================================
     // 4. UTILITIES & SCROLL-FLOW REVEAL ENGINE
@@ -3709,6 +3933,23 @@
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="38" y="38" width="724" height="524" rx="22" fill="none" stroke="#F8F4EC" stroke-opacity="0.35" stroke-width="3"/></svg>`)}`;
     }
 
+    function updateMemoriesAtmosphere(items, activeIdx) {
+      const bgEl = document.getElementById("memoriesAmbientBg");
+      if (bgEl && items[activeIdx]) {
+        bgEl.style.backgroundImage = `url('${getMemoryPhotoSrc(items[activeIdx])}')`;
+      }
+      const prevPeek = document.getElementById("calSidePeekPrev");
+      const nextPeek = document.getElementById("calSidePeekNext");
+      if (prevPeek && items.length >= 2) {
+        const pIdx = ((activeIdx - 1) % items.length + items.length) % items.length;
+        prevPeek.innerHTML = `<img src="${getMemoryPhotoSrc(items[pIdx])}" alt="" onerror="this.onerror=null;this.src='${getMemoryFallbackSvg(pIdx)}';" />`;
+      }
+      if (nextPeek && items.length >= 2) {
+        const nIdx = (activeIdx + 1) % items.length;
+        nextPeek.innerHTML = `<img src="${getMemoryPhotoSrc(items[nIdx])}" alt="" onerror="this.onerror=null;this.src='${getMemoryFallbackSvg(nIdx)}';" />`;
+      }
+    }
+
     function buildCalendarCardEl(file, idx, roleClass) {
       const card = document.createElement("div");
       card.className = `cal-card ${roleClass}`;
@@ -3721,6 +3962,11 @@
         this.src = getMemoryFallbackSvg(idx);
       };
       card.appendChild(img);
+      if (roleClass === "cal-card-front") {
+        const bar = document.createElement("div");
+        bar.className = "cal-card-progress";
+        card.appendChild(bar);
+      }
       return card;
     }
 
@@ -3742,6 +3988,7 @@
         deck.appendChild(buildCalendarCardEl(items[next1Idx], next1Idx, "cal-card-next-1"));
       }
       deck.appendChild(buildCalendarCardEl(items[currentCalendarIdx], currentCalendarIdx, "cal-card-front"));
+      updateMemoriesAtmosphere(items, currentCalendarIdx);
     }
 
     function advanceCalendarPhoto(dir = 1, fromUser = false) {
@@ -3768,6 +4015,7 @@
         if (items.length >= 3) deck.appendChild(buildCalendarCardEl(items[next2Idx], next2Idx, "cal-card-next-2"));
         if (items.length >= 2) deck.appendChild(buildCalendarCardEl(items[next1Idx], next1Idx, "cal-card-next-1"));
         deck.appendChild(buildCalendarCardEl(items[newIdx], newIdx, "cal-card-front"));
+        updateMemoriesAtmosphere(items, newIdx);
         const flipOut = buildCalendarCardEl(items[oldIdx], oldIdx, "cal-card-flip-out");
         deck.appendChild(flipOut);
 
@@ -3815,9 +4063,10 @@
 
     // ---- Rock-Solid Pre-Resolved Music Engine (No Mute/Music UI) ----
     function getMemoriesMusicCandidates() {
-      const configured = (state.settings.memoriesMusicFile || "memories.mp3").trim();
+      const configured = (state.settings.memoriesMusicFile || "The_First_Shared_Morning.mp3").trim();
       const list = [
         configured,
+        "The_First_Shared_Morning.mp3",
         "memories.mp3", "Memories.mp3", "memories.MP3",
         "memories.m4a", "memories.wav", "memories.ogg",
         "memory.mp3", "Memory.mp3",
@@ -3842,8 +4091,9 @@
         try {
           const resp = await fetch(url, { method: "HEAD" });
           const ct = (resp.headers.get("content-type") || "").toLowerCase();
-          // Ensure Netlify SPA fallback HTML isn't mistaken for an audio file
-          if (resp.ok && !ct.includes("text/html")) {
+          const cl = parseInt(resp.headers.get("content-length") || "0", 10);
+          // Skip HTML fallbacks and empty/corrupt placeholder files (e.g. 2-byte memories.mp3)
+          if (resp.ok && !ct.includes("text/html") && (isNaN(cl) || cl === 0 || cl > 1000)) {
             foundUrl = url;
             break;
           }
@@ -4329,7 +4579,12 @@
           slideshowFiles: Array.isArray(loaded.settings?.slideshowFiles) && loaded.settings.slideshowFiles.length ? loaded.settings.slideshowFiles : def.settings.slideshowFiles,
           businessPicsFiles: Array.isArray(loaded.settings?.businessPicsFiles) && loaded.settings.businessPicsFiles.length ? loaded.settings.businessPicsFiles : def.settings.businessPicsFiles,
           memoriesFiles: Array.isArray(loaded.settings?.memoriesFiles) && loaded.settings.memoriesFiles.length ? loaded.settings.memoriesFiles : def.settings.memoriesFiles,
-          memoriesMusicFile: (loaded.settings?.memoriesMusicFile || def.settings.memoriesMusicFile).trim(),
+          memoriesMusicFile: (!loaded.settings?.memoriesMusicFile || loaded.settings.memoriesMusicFile === "memories.mp3") ? def.settings.memoriesMusicFile : loaded.settings.memoriesMusicFile.trim(),
+          sms: {
+            ...def.settings.sms,
+            ...(loaded.settings?.sms || {}),
+            apiBase: (!loaded.settings?.sms?.apiBase || loaded.settings.sms.apiBase === "/.netlify/functions") ? "/api" : loaded.settings.sms.apiBase
+          },
           prices: { ...def.settings.prices, ...(loaded.settings?.prices || {}) },
           baseStats: { ...def.settings.baseStats, ...(loaded.settings?.baseStats || {}) },
           about: {
@@ -4426,17 +4681,158 @@
       renderFaqSection();
     }
 
+    function copyOfficialRegPhone() {
+      copyTextToClipboard(state.settings.coordinator.phone || "+91 98231 49919", t("regPhoneCopiedToast"));
+    }
+
+    function normalizeIndianMobile(raw) {
+      const digits = String(raw || "").replace(/[^0-9]/g, "");
+      if (digits.length === 10) return "+91" + digits;
+      if (digits.length === 12 && digits.startsWith("91")) return "+" + digits;
+      if (digits.length >= 11) return "+" + digits;
+      return "";
+    }
+
+    function maskPhoneForDisplay(raw) {
+      const e164 = normalizeIndianMobile(raw);
+      if (!e164) return "******";
+      return e164.slice(0, 3) + " ******" + e164.slice(-4);
+    }
+
+    function getSmsApiBase() {
+      return (state.settings.sms?.apiBase || "/api").replace(/\/+$/, "");
+    }
+
+    function resetLoginToStep1() {
+      if (otpResendInterval) { clearInterval(otpResendInterval); otpResendInterval = null; }
+      pendingOtpSession = null;
+      document.getElementById("memberLoginForm").classList.remove("hidden");
+      document.getElementById("memberOtpForm").classList.add("hidden");
+      document.getElementById("loginErrorMsg").classList.add("hidden");
+      document.getElementById("loginOtpErrorMsg").classList.add("hidden");
+      document.getElementById("otpDemoHintBox").classList.add("hidden");
+      document.getElementById("memberOtpInput").value = "";
+      const subBtn = document.getElementById("loginSubmitBtn");
+      subBtn.disabled = false;
+      subBtn.textContent = state.settings.sms?.requireOtpOnLogin ? t("loginSendOtpBtn") : t("loginSubmitBtn");
+    }
+
     function openMemberLoginModal() {
       document.getElementById("loginCardTitle").textContent = t("loginCardTitle");
       document.getElementById("loginCardSubtitle").textContent = t("loginCardSubtitle");
-      document.getElementById("loginIdLabel").textContent = t("loginIdLabel");
+      const requireOtp = Boolean(state.settings.sms?.requireOtpOnLogin);
+      document.getElementById("loginIdLabel").textContent = requireOtp ? t("loginIdLabelOtp") : t("loginIdLabel");
       const inp = document.getElementById("memberIdInput");
-      inp.placeholder = t("loginIdPlaceholder"); inp.value = "";
-      document.getElementById("loginErrorMsg").classList.add("hidden");
-      document.getElementById("loginSubmitBtn").textContent = t("loginSubmitBtn");
+      inp.placeholder = requireOtp ? t("loginIdPlaceholderOtp") : t("loginIdPlaceholder");
+      inp.value = "";
+      document.getElementById("loginOtpLabel").textContent = t("loginOtpLabel");
+      document.getElementById("loginOtpVerifyBtn").textContent = t("loginOtpVerifyBtn");
+      document.getElementById("btnOtpChangeId").textContent = t("btnOtpChangeId");
+      document.getElementById("btnOtpResend").textContent = t("btnOtpResend");
       document.getElementById("loginPrivacyNote").textContent = t("loginPrivacyNote");
+      resetLoginToStep1();
       document.getElementById("memberLoginModal").classList.remove("hidden");
       setTimeout(() => inp.focus(), 60);
+    }
+
+    function startOtpResendTimer() {
+      if (otpResendInterval) clearInterval(otpResendInterval);
+      let secs = 60;
+      const btn = document.getElementById("btnOtpResend");
+      btn.disabled = true;
+      btn.textContent = t("btnOtpResendWait")(secs);
+      otpResendInterval = setInterval(() => {
+        secs--;
+        if (secs <= 0) {
+          clearInterval(otpResendInterval);
+          otpResendInterval = null;
+          btn.disabled = false;
+          btn.textContent = t("btnOtpResend");
+        } else {
+          btn.textContent = t("btnOtpResendWait")(secs);
+        }
+      }, 1000);
+    }
+
+    async function sendOtpForMember(member) {
+      const e164 = normalizeIndianMobile(member.mobile);
+      if (!e164) return { ok: false, error: t("otpNoMobileErr") };
+      const masked = maskPhoneForDisplay(e164);
+
+      try {
+        const resp = await fetch(`${getSmsApiBase()}/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            memberId: member.id,
+            memberName: member.name,
+            phone: e164,
+            lang: currentLang
+          })
+        });
+        const ct = (resp.headers.get("content-type") || "").toLowerCase();
+        if (resp.ok && ct.includes("application/json")) {
+          const data = await resp.json();
+          if (data.ok && data.otpToken) {
+            return { ok: true, mode: "live", otpToken: data.otpToken, masked, phone: e164 };
+          }
+          return { ok: false, error: data.error || t("otpInvalidErr") };
+        }
+      } catch (err) {
+        // Preview / Offline fallback handled below
+      }
+
+      // Preview / Local Test Fallback when Netlify Twilio function is not yet deployed
+      const demoCode = String(Math.floor(100000 + Math.random() * 900000));
+      return {
+        ok: true,
+        mode: "demo",
+        demoCode,
+        expiresAt: Date.now() + 5 * 60 * 1000,
+        masked,
+        phone: e164
+      };
+    }
+
+    async function sendMemberWelcomeSms(profile, showFeedback = true) {
+      const e164 = normalizeIndianMobile(profile.mobile);
+      if (!e164) {
+        if (showFeedback) showToast(t("otpNoMobileErr"), "error");
+        return false;
+      }
+      const validUntil = formatDisplayDate(getExpiryDateIso(profile.registeredAt));
+      try {
+        const resp = await fetch(`${getSmsApiBase()}/send-welcome-sms`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            memberId: profile.id,
+            memberName: profile.name,
+            phone: e164,
+            validUntil,
+            coordPhone: state.settings.coordinator.phone || "+91 98231 49919",
+            lang: currentLang
+          })
+        });
+        const ct = (resp.headers.get("content-type") || "").toLowerCase();
+        if (resp.ok && ct.includes("application/json")) {
+          const data = await resp.json();
+          if (data.ok) {
+            if (showFeedback) showToast(t("smsWelcomeSentToast")(profile.id, profile.mobile), "success");
+            return true;
+          }
+        }
+      } catch (err) {
+        // Fallback notice below
+      }
+      if (showFeedback) showToast(t("smsWelcomeDemoToast")(profile.id, profile.mobile), "info");
+      return false;
+    }
+
+    function adminResendWelcomeSms(profileId) {
+      const p = state.profiles.find((x) => x.id === profileId);
+      if (!p) return;
+      sendMemberWelcomeSms(p, true);
     }
 
     function openShareStoryModal() {
@@ -4836,6 +5232,23 @@
       waHelpBtn.textContent = t("waHelpBtn");
       waHelpBtn.href = `https://wa.me/${waDigits}?text=${waHelpMsg}`;
 
+      // Easy Registration Prominent Number Card
+      const ssMsg = encodeURIComponent(
+        currentLang === "mr"
+          ? `नमस्कार, मी ${t("brandName")} येथे नोंदणीसाठी बायोडाटा व पेमेंट स्क्रीनशॉट पाठवत आहे.`
+          : `Namaste, I am sharing my bio-data and payment screenshot for registration at ${t("brandName")}.`
+      );
+      document.getElementById("regEasyBadge").textContent = t("regEasyBadge");
+      document.getElementById("regEasyPhoneDisplay").textContent = coord.phone;
+      document.getElementById("regEasySubtext").textContent = t("regEasySubtext");
+      const easyWa = document.getElementById("regEasyWaSendBtn");
+      easyWa.textContent = t("regEasyWaSendBtn");
+      easyWa.href = `https://wa.me/${waDigits}?text=${ssMsg}`;
+      document.getElementById("regEasyCopyNumBtn").textContent = t("regEasyCopyNumBtn");
+      const easyCall = document.getElementById("regEasyCallBtn");
+      easyCall.textContent = t("regEasyCallBtn");
+      easyCall.href = `tel:${cleanPhone}`;
+
       const qImg = document.getElementById("paymentQrImg");
       const qFb = document.getElementById("paymentQrFallback");
       if (coord.qrData) { qImg.src = coord.qrData; qImg.classList.remove("hidden"); qFb.classList.add("hidden"); }
@@ -4908,19 +5321,156 @@
     // =========================================================================
     // 10. MEMBER LOGIN, PRIVACY CONTROLS, SAVED PROFILES, REPORT & PORTAL
     // =========================================================================
-    function handleMemberLogin(e) {
+    async function handleMemberLogin(e) {
       e.preventDefault();
       const input = document.getElementById("memberIdInput");
       const errEl = document.getElementById("loginErrorMsg");
-      const entered = input.value.trim().toUpperCase();
+      const subBtn = document.getElementById("loginSubmitBtn");
+      const raw = input.value.trim();
+      const entered = raw.toUpperCase();
+      const enteredDigits = raw.replace(/[^0-9]/g, "");
+
       if (!entered) { errEl.textContent = t("loginErrorEmpty"); errEl.classList.remove("hidden"); return; }
-      const member = state.profiles.find((p) => p.id.toUpperCase() === entered);
+      const member = state.profiles.find((p) => {
+        if ((p.id || "").toUpperCase() === entered) return true;
+        const pDigits = String(p.mobile || "").replace(/[^0-9]/g, "");
+        return enteredDigits.length >= 10 && pDigits.endsWith(enteredDigits.slice(-10));
+      });
       if (!member) { errEl.textContent = t("loginErrorNotFound"); errEl.classList.remove("hidden"); return; }
       if (isProfileExpired(member)) { errEl.textContent = t("loginErrorExpired"); errEl.classList.remove("hidden"); return; }
+
       errEl.classList.add("hidden");
-      loggedInMemberId = member.id;
+
+      // Direct login only if Admin explicitly disabled OTP verification
+      if (!state.settings.sms?.requireOtpOnLogin) {
+        loggedInMemberId = member.id;
+        currentMemberTab = "profiles";
+        input.value = "";
+        closeModal("memberLoginModal");
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      // Step 1 -> Send 6-Digit SMS OTP to Registered Mobile Number
+      subBtn.disabled = true;
+      subBtn.textContent = t("loginSendingOtpBtn");
+      const res = await sendOtpForMember(member);
+      subBtn.disabled = false;
+      subBtn.textContent = t("loginSendOtpBtn");
+
+      if (!res.ok) {
+        errEl.textContent = res.error || t("otpNoMobileErr");
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      pendingOtpSession = {
+        memberId: member.id,
+        mode: res.mode,
+        otpToken: res.otpToken || "",
+        demoCode: res.demoCode || "",
+        expiresAt: res.expiresAt || (Date.now() + 5 * 60 * 1000),
+        masked: res.masked,
+        phone: res.phone
+      };
+
+      document.getElementById("memberLoginForm").classList.add("hidden");
+      document.getElementById("memberOtpForm").classList.remove("hidden");
+      document.getElementById("otpSentBannerText").textContent = t("otpSentToMasked")(res.masked);
+      const demoBox = document.getElementById("otpDemoHintBox");
+      if (res.mode === "demo") {
+        demoBox.textContent = t("otpDemoNotice")(res.demoCode);
+        demoBox.classList.remove("hidden");
+      } else {
+        demoBox.classList.add("hidden");
+      }
+      const otpInput = document.getElementById("memberOtpInput");
+      otpInput.value = "";
+      document.getElementById("loginOtpErrorMsg").classList.add("hidden");
+      startOtpResendTimer();
+      setTimeout(() => otpInput.focus(), 60);
+    }
+
+    async function resendMemberOtp() {
+      if (!pendingOtpSession) return;
+      const member = state.profiles.find((p) => p.id === pendingOtpSession.memberId);
+      if (!member) return;
+      const res = await sendOtpForMember(member);
+      if (!res.ok) {
+        const errEl = document.getElementById("loginOtpErrorMsg");
+        errEl.textContent = res.error || t("otpNoMobileErr");
+        errEl.classList.remove("hidden");
+        return;
+      }
+      pendingOtpSession = {
+        ...pendingOtpSession,
+        mode: res.mode,
+        otpToken: res.otpToken || "",
+        demoCode: res.demoCode || "",
+        expiresAt: res.expiresAt || (Date.now() + 5 * 60 * 1000)
+      };
+      const demoBox = document.getElementById("otpDemoHintBox");
+      if (res.mode === "demo") {
+        demoBox.textContent = t("otpDemoNotice")(res.demoCode);
+        demoBox.classList.remove("hidden");
+      } else {
+        demoBox.classList.add("hidden");
+      }
+      startOtpResendTimer();
+    }
+
+    async function handleVerifyMemberOtp(e) {
+      e.preventDefault();
+      if (!pendingOtpSession) return;
+      const otpCode = (document.getElementById("memberOtpInput").value || "").trim();
+      const errEl = document.getElementById("loginOtpErrorMsg");
+      const verifyBtn = document.getElementById("loginOtpVerifyBtn");
+
+      if (!/^[0-9]{6}$/.test(otpCode)) {
+        errEl.textContent = t("otpInvalidErr");
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = t("loginVerifyingOtpBtn");
+      let verified = false;
+
+      if (pendingOtpSession.mode === "live") {
+        try {
+          const resp = await fetch(`${getSmsApiBase()}/verify-otp`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              memberId: pendingOtpSession.memberId,
+              phone: pendingOtpSession.phone,
+              otp: otpCode,
+              otpToken: pendingOtpSession.otpToken
+            })
+          });
+          const data = await resp.json();
+          verified = Boolean(resp.ok && data.ok);
+        } catch (err) {
+          verified = false;
+        }
+      } else {
+        verified = Date.now() <= pendingOtpSession.expiresAt && otpCode === pendingOtpSession.demoCode;
+      }
+
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = t("loginOtpVerifyBtn");
+
+      if (!verified) {
+        errEl.textContent = t("otpInvalidErr");
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      loggedInMemberId = pendingOtpSession.memberId;
       currentMemberTab = "profiles";
-      input.value = "";
+      resetLoginToStep1();
       closeModal("memberLoginModal");
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5625,6 +6175,7 @@
                 <option value="CONFIRMED" ${p.status === "CONFIRMED" ? "selected" : ""}>${escapeHtml(t("statusConfirmed"))}</option>
               </select>
               <button type="button" onclick="copyMemberId('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">${escapeHtml(t("copyMemberIdBtn"))}</button>
+              <button type="button" onclick="adminResendWelcomeSms('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold">${escapeHtml(t("sendIdSmsBtn"))}</button>
               <button type="button" onclick="copyWhatsappInvite('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold">${escapeHtml(t("copyWhatsappInviteBtn"))}</button>
               <button type="button" onclick="openProfileFormModal('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">${escapeHtml(t("editBtn"))}</button>
               ${expired ? `<button type="button" onclick="renewProfile('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold">${escapeHtml(t("renewBtn"))}</button>` : ""}
@@ -5861,8 +6412,14 @@
         persistState(); closeModal("profileFormModal"); showToast(t("profileUpdatedToast"), "success");
       } else {
         const newId = generateNextMemberId(gender);
-        state.profiles.unshift({ id: newId, status: "AVAILABLE", isHidden: false, ...data });
-        persistState(); closeModal("profileFormModal"); showToast(t("profileSavedToast")(newId), "success");
+        const newProfile = { id: newId, status: "AVAILABLE", isHidden: false, ...data };
+        state.profiles.unshift(newProfile);
+        persistState(); closeModal("profileFormModal");
+        if (state.settings.sms?.autoSendWelcome && newProfile.mobile) {
+          sendMemberWelcomeSms(newProfile, true);
+        } else {
+          showToast(t("profileSavedToast")(newId), "success");
+        }
       }
       renderAll();
     }
@@ -6037,7 +6594,8 @@
         "lblSetInstDescMr", "lblSetInstDescEn", "lblSetSlideshowFiles", "lblSetBusinessPicsFiles",
         "lblSetMemoriesFiles", "setMemoriesFilesHint", "lblSetMemoriesMusicFile",
         "setCoordTitle", "lblSetCoordNameMr", "lblSetCoordNameEn", "lblSetCoordPhone", "lblSetCoordEmail",
-        "lblSetCoordAddress", "lblSetAdminPassword", "lblSetCoordPhoto", "lblSetQrPhoto", "btnSaveSettings"
+        "lblSetCoordAddress", "lblSetAdminPassword", "lblSetCoordPhoto", "lblSetQrPhoto",
+        "setSmsSectionTitle", "setSmsSectionSub", "lblSetSmsRequireOtp", "lblSetSmsAutoWelcome", "lblSetSmsApiBase", "btnSaveSettings"
       ].forEach((id) => { document.getElementById(id).textContent = t(id); });
 
       const p = state.settings.prices, b = state.settings.baseStats, a = state.settings.about, c = state.settings.coordinator;
@@ -6075,6 +6633,9 @@
       document.getElementById("setCoordAddress").value = c.address;
       document.getElementById("setAdminPassword").value = "";
       document.getElementById("setAdminPassword").placeholder = t("adminPassKeepPh");
+      document.getElementById("setSmsRequireOtp").checked = Boolean(state.settings.sms?.requireOtpOnLogin);
+      document.getElementById("setSmsAutoWelcome").checked = Boolean(state.settings.sms?.autoSendWelcome);
+      document.getElementById("setSmsApiBase").value = state.settings.sms?.apiBase || "/api";
     }
 
     function handleAssetUpload(e, kind) {
@@ -6126,6 +6687,11 @@
 
       const newPass = document.getElementById("setAdminPassword").value.trim();
       if (newPass) state.settings.adminPassword = newPass;
+      state.settings.sms = {
+        requireOtpOnLogin: document.getElementById("setSmsRequireOtp").checked,
+        autoSendWelcome: document.getElementById("setSmsAutoWelcome").checked,
+        apiBase: (document.getElementById("setSmsApiBase").value || "/api").trim()
+      };
 
       persistState(); showToast(t("settingsSavedToast"), "success"); renderHeroSlideshow(true); renderAll();
     }
