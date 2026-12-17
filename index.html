@@ -473,12 +473,431 @@
       .cal-card-front img, .cal-card-progress { animation: none !important; }
       .cal-card-flip-out, .cal-card-flip-in { animation-duration: 0.01ms !important; }
     }
+
+    /* =========================================================================
+       ROYAL-VELVET HERITAGE DARK MODE & HIGH-CRAFT MOTION SYSTEM
+       ========================================================================= */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+    .theme-wipe-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      clip-path: circle(0px at var(--wipe-x, 90%) var(--wipe-y, 32px));
+      transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    /* Royal Velvet Mahogany & Champagne Gold Dark Palette */
+    html.dark-theme {
+      color-scheme: dark;
+    }
+    html.dark-theme body {
+      background-color: #160B0F !important;
+      color: #F4EDE2 !important;
+    }
+    html.dark-theme header,
+    html.dark-theme footer {
+      background-color: rgba(28, 13, 19, 0.94) !important;
+      border-color: rgba(212, 181, 122, 0.22) !important;
+    }
+    html.dark-theme .bg-white,
+    html.dark-theme .bg-white\/95,
+    html.dark-theme .bg-white\/90 {
+      background-color: #221118 !important;
+    }
+    html.dark-theme .bg-cream-50,
+    html.dark-theme .bg-cream-100,
+    html.dark-theme .bg-cream-100\/90,
+    html.dark-theme .bg-cream-200 {
+      background-color: #1B0D13 !important;
+    }
+    html.dark-theme .bg-cream-200 {
+      background-color: #2A161E !important;
+    }
+    html.dark-theme .bg-amber-50,
+    html.dark-theme .bg-amber-50\/80,
+    html.dark-theme .bg-rose-50\/70,
+    html.dark-theme .bg-rose-50\/50,
+    html.dark-theme .bg-rose-50 {
+      background-color: rgba(104, 40, 60, 0.28) !important;
+    }
+    html.dark-theme .bg-emerald-50,
+    html.dark-theme .bg-emerald-50\/70 {
+      background-color: rgba(16, 85, 62, 0.28) !important;
+    }
+    html.dark-theme .bg-brand-50 {
+      background-color: rgba(138, 54, 80, 0.25) !important;
+    }
+    html.dark-theme .bg-stone-100 {
+      background-color: #2D1821 !important;
+    }
+    html.dark-theme .border-cream-200,
+    html.dark-theme .border-cream-300,
+    html.dark-theme .border-cream-300\/80,
+    html.dark-theme .border-stone-200,
+    html.dark-theme .border-stone-300 {
+      border-color: rgba(212, 181, 122, 0.24) !important;
+    }
+    html.dark-theme .border-rose-200,
+    html.dark-theme .border-amber-200 {
+      border-color: rgba(212, 181, 122, 0.34) !important;
+    }
+    html.dark-theme .text-brand-800,
+    html.dark-theme .text-brand-900,
+    html.dark-theme .text-brand-950 {
+      color: #F2DEC0 !important;
+    }
+    html.dark-theme .text-brand-600,
+    html.dark-theme .text-brand-700 {
+      color: #E2B887 !important;
+    }
+    html.dark-theme .text-stone-800,
+    html.dark-theme .text-stone-700,
+    html.dark-theme .text-stone-600 {
+      color: #DDD0C0 !important;
+    }
+    html.dark-theme .text-stone-500,
+    html.dark-theme .text-stone-400 {
+      color: #B4A393 !important;
+    }
+    html.dark-theme .text-amber-950,
+    html.dark-theme .text-amber-900,
+    html.dark-theme .text-amber-800 {
+      color: #F5DCA8 !important;
+    }
+    html.dark-theme .text-emerald-900,
+    html.dark-theme .text-emerald-800 {
+      color: #9CE6C4 !important;
+    }
+    html.dark-theme input,
+    html.dark-theme select,
+    html.dark-theme textarea {
+      background-color: #190C11 !important;
+      color: #F5EDE2 !important;
+      border-color: rgba(212, 181, 122, 0.3) !important;
+    }
+    html.dark-theme input::placeholder,
+    html.dark-theme textarea::placeholder {
+      color: #9A8879 !important;
+    }
+    html.dark-theme .hero-wave-path {
+      fill: #1B0D13 !important;
+    }
+    html.dark-theme #mobileNavDrawer {
+      background-color: #201017 !important;
+      border-color: rgba(212, 181, 122, 0.28) !important;
+    }
+
+    /* 1. Toggle Squash (Dark Mode Knob Stretches While Sliding, Lands Round) */
+    .squash-toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      background: #EDE3D3;
+      border: 1.5px solid rgba(182, 154, 102, 0.7);
+      padding: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+      flex-shrink: 0;
+    }
+    html.dark-theme .squash-toggle {
+      background: #361724;
+      border-color: #D9B77B;
+    }
+    .squash-toggle-knob {
+      position: absolute;
+      left: 3px;
+      top: 50%;
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #68283C, #913853);
+      color: #FBF6ED;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      transform: translateY(-50%) translateX(0) scaleX(1);
+      box-shadow: 0 2px 6px rgba(48, 18, 28, 0.35);
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease;
+    }
+    html.dark-theme .squash-toggle-knob {
+      background: linear-gradient(135deg, #E8CA8C, #B69A66);
+      color: #240F17;
+      transform: translateY(-50%) translateX(21px) scaleX(1);
+    }
+    .squash-toggle.is-squashing .squash-toggle-knob {
+      animation: knobSquashSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes knobSquashSlide {
+      0% { width: 19px; }
+      40% { width: 29px; }
+      100% { width: 19px; }
+    }
+
+    /* 2. Magnetic Button (Button Leans Toward Cursor, Label Leans Further) */
+    .magnetic-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .magnetic-btn > .mag-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* 3. Tab Pill Glide (Front Edge Moves First, Back Edge Catches Up) */
+    .glide-tabs-wrap {
+      position: relative;
+    }
+    .glide-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 0;
+      border-radius: 0.65rem;
+      background: #68283C;
+      box-shadow: 0 4px 12px -2px rgba(104, 40, 60, 0.35);
+      pointer-events: none;
+      z-index: 0;
+      transition:
+        left 0.38s cubic-bezier(0.34, 1.35, 0.64, 1),
+        width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark-theme .glide-pill {
+      background: linear-gradient(135deg, #8A3650, #68283C);
+      box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+    }
+    .glide-tabs-wrap > button {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 4. Liquid Heart (Fills Like a Glass, Sloshes, Then Settles) */
+    .liquid-heart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+    }
+    .liquid-heart-btn:active { transform: scale(0.92); }
+    .liquid-heart-svg {
+      width: 15px;
+      height: 15px;
+      overflow: visible;
+    }
+    .liquid-heart-fill {
+      transform-origin: center bottom;
+      transform: translateY(22px);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .liquid-heart-btn.is-saved .liquid-heart-fill {
+      transform: translateY(0px);
+      animation: liquidSlosh 0.72s ease-out;
+    }
+    @keyframes liquidSlosh {
+      0% { transform: translateY(22px) rotate(0deg); }
+      45% { transform: translateY(2px) rotate(-11deg); }
+      72% { transform: translateY(-1px) rotate(7deg); }
+      88% { transform: translateY(0.5px) rotate(-3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* 5. Origin-Aware Mobile Menu */
+    .origin-menu {
+      transform-origin: top right;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .origin-menu.menu-entering {
+      animation: originMenuGrow 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes originMenuGrow {
+      from { opacity: 0; transform: scale(0.84) translateY(-10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* 6. Search Expand (Icon Unrolls Into Field & Slides Aside) */
+    .search-expand-wrap {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .search-expand-wrap input {
+      transition: padding-left 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .search-expand-wrap .search-expand-icon {
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+    }
+    .search-expand-wrap:focus-within .search-expand-icon {
+      transform: translateY(-50%) translateX(-2px) scale(1.18) rotate(-10deg);
+      color: #68283C;
+    }
+    html.dark-theme .search-expand-wrap:focus-within .search-expand-icon {
+      color: #E7CFA0;
+    }
+    .search-expand-wrap:focus-within input {
+      padding-left: 2.55rem;
+      box-shadow: 0 0 0 3px rgba(182, 154, 102, 0.28);
+      border-color: #B69A66;
+    }
+
+    /* 7. Carousel Depth (Memories Side Cards Shrink & Blur, Center Stays Sharp) */
+    .cal-side-peek {
+      filter: blur(2.2px) saturate(0.82) brightness(0.78) !important;
+      transform: scale(0.9) rotate(-6deg) translateY(10px);
+    }
+    .cal-side-peek-right {
+      transform: scale(0.9) rotate(6deg) translateY(10px);
+    }
+    .cal-side-peek:hover {
+      filter: blur(0px) saturate(1.06) brightness(1) !important;
+      transform: scale(1.03) rotate(0deg) translateY(0);
+    }
+
+    /* 8. Hold-to-Confirm (Safer Deletes — Drains Back If Released Early) & Delete Collapse */
+    .hold-confirm-btn {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .hold-confirm-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.85), rgba(153, 27, 27, 0.96));
+      pointer-events: none;
+      z-index: 0;
+      transition: width 0.26s ease-out;
+    }
+    .hold-confirm-btn.is-holding .hold-confirm-fill {
+      width: 100%;
+      transition: width 0.88s linear;
+    }
+    .hold-confirm-btn.is-holding {
+      color: #FFFFFF !important;
+    }
+    .hold-confirm-label {
+      position: relative;
+      z-index: 1;
+    }
+    .row-delete-collapse {
+      overflow: hidden !important;
+      transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, transform 0.35s ease, margin 0.38s ease, padding 0.38s ease !important;
+      opacity: 0 !important;
+      transform: scaleY(0.75) translateX(-14px) !important;
+      max-height: 0px !important;
+      margin-top: 0px !important;
+      margin-bottom: 0px !important;
+      padding-top: 0px !important;
+      padding-bottom: 0px !important;
+      border-width: 0px !important;
+    }
+
+    /* 9. Toast Stack + Checkmark Draw */
+    #toastContainer.toast-stack {
+      gap: 0px;
+    }
+    #toastContainer.toast-stack .toast-item {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin 0.35s ease;
+    }
+    #toastContainer.toast-stack:not(:hover) .toast-item:not(:last-child) {
+      margin-bottom: -34px;
+      transform: scale(0.93);
+      opacity: 0.78;
+    }
+    #toastContainer.toast-stack:hover .toast-item {
+      margin-bottom: 8px;
+      transform: scale(1);
+      opacity: 1;
+    }
+    .check-draw-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .check-draw-circle {
+      stroke-dasharray: 63;
+      stroke-dashoffset: 63;
+      animation: drawCircle 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .check-draw-tick {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: drawTick 0.28s 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawCircle { to { stroke-dashoffset: 0; } }
+    @keyframes drawTick { to { stroke-dashoffset: 0; } }
+
+    /* 10. Button-to-Progress Bar Morph */
+    .btn-progress-morph {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-progress-morph.is-progressing {
+      border-radius: 999px !important;
+      color: transparent !important;
+      pointer-events: none;
+    }
+    .btn-progress-morph.is-progressing::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(232,202,140,0.15) 0%, rgba(232,202,140,0.92) 50%, rgba(232,202,140,0.15) 100%);
+      background-size: 200% 100%;
+      animation: btnProgressFlow 0.9s linear infinite;
+    }
+    @keyframes btnProgressFlow {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    /* 11. Number Odometer Roll */
+    .odo-digit-wrap {
+      display: inline-block;
+      height: 1.15em;
+      overflow: hidden;
+      vertical-align: bottom;
+      line-height: 1.15em;
+    }
+    .odo-digit-strip {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .squash-toggle-knob, .glide-pill, .liquid-heart-fill, .check-draw-circle, .check-draw-tick, .odo-digit-strip {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-800">
 
   <!-- Toast Notification -->
-  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92vw] max-w-md pointer-events-none"></div>
+  <div id="toastContainer" class="toast-stack fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col w-[92vw] max-w-md pointer-events-none"></div>
 
   <!-- Top Navigation Bar (Clean Editorial Style) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-300/70">
@@ -534,6 +953,11 @@
           <button type="button" id="langBtnEn" onclick="setLang('en')" class="px-1.5 py-1 transition-colors">English</button>
         </div>
 
+        <!-- Royal-Velvet Dark Mode Squash Toggle -->
+        <button type="button" id="themeToggleBtn" onclick="toggleThemeWithWipe(event)" class="squash-toggle" aria-label="Toggle dark mode" title="Toggle Royal Dark Mode">
+          <span class="squash-toggle-knob" id="themeToggleKnob" aria-hidden="true">☀</span>
+        </button>
+
         <a id="headerRegisterCta" href="#newRegistrationSection" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold shadow-xs transition-all">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           <span id="navRegisterBtnText"></span>
@@ -555,7 +979,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-cream-200 bg-white px-4 py-3 space-y-1 shadow-md">
+    <div id="mobileNavDrawer" class="origin-menu hidden lg:hidden border-t border-cream-200 bg-white px-4 py-3 space-y-1 shadow-md">
       <a href="#homeHeroSection" onclick="closeMobileNav()" id="mNavHomeBtn" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-brand-800 bg-cream-100"></a>
       <a href="#aboutUsSection" onclick="closeMobileNav()" id="mNavAboutBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
       <a href="#howItWorksSection" onclick="closeMobileNav()" id="mNavHowItWorksBtn" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-cream-100"></a>
@@ -614,7 +1038,7 @@
             <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] lg:min-h-full overflow-hidden bg-brand-900">
               <div id="heroSlideshowTrack" class="absolute inset-0"></div>
               <svg class="hidden lg:block absolute inset-y-0 -left-1 h-full w-24 z-10 pointer-events-none" viewBox="0 0 100 500" preserveAspectRatio="none">
-                <path d="M0,0 L48,0 C16,130 92,235 84,365 C79,430 58,470 46,500 L0,500 Z" fill="#faf3e8"/>
+                <path d="M0,0 L48,0 C16,130 92,235 84,365 C79,430 58,470 46,500 L0,500 Z" class="hero-wave-path" fill="#faf3e8"/>
                 <path d="M48,0 C16,130 92,235 84,365 C79,430 58,470 46,500" fill="none" stroke="#B69A66" stroke-width="3.5"/>
               </svg>
               <div class="absolute bottom-3.5 right-4 z-20 flex items-center gap-2 bg-black/30 backdrop-blur-xs px-2.5 py-1.5 rounded-full">
@@ -1006,7 +1430,7 @@
                 </label>
 
                 <div class="flex flex-wrap gap-2.5 pt-1">
-                  <button type="submit" id="btnSubmitEnquiry" class="flex-1 py-3 px-4 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm shadow-sm transition-colors"></button>
+                  <button type="submit" id="btnSubmitEnquiry" class="btn-progress-morph flex-1 py-3 px-4 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm shadow-sm transition-colors"></button>
                   <a id="waHelpBtn" href="https://wa.me/919823149919" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors"></a>
                 </div>
               </form>
@@ -1141,7 +1565,8 @@
             <p id="memberPortalSubinfo" class="text-xs sm:text-sm text-stone-600"></p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 bg-cream-200 p-1 rounded-xl self-start md:self-auto">
+          <div id="memberTabsWrap" class="glide-tabs-wrap flex flex-wrap items-center gap-1.5 bg-cream-200 p-1 rounded-xl self-start md:self-auto">
+            <span id="memberGlidePill" class="glide-pill" aria-hidden="true"></span>
             <button type="button" id="memberTabProfilesBtn" onclick="switchMemberTab('profiles')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all"></button>
             <button type="button" id="memberTabSavedBtn" onclick="switchMemberTab('saved')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all"></button>
             <button type="button" id="memberTabMelavaBtn" onclick="switchMemberTab('melava')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all"></button>
@@ -1163,9 +1588,9 @@
       <div id="memberSubView-profiles" class="space-y-5">
         <div class="bg-white rounded-2xl border border-cream-300 p-4 sm:p-5 space-y-3.5 shadow-xs">
           <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-            <div class="flex-1 relative">
-              <input id="memberSearchInput" type="text" oninput="renderMemberProfiles()" class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-stone-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 outline-none text-sm" />
-              <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <div class="flex-1 search-expand-wrap">
+              <input id="memberSearchInput" type="text" oninput="renderMemberProfiles()" class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-stone-300 outline-none text-sm" />
+              <svg class="search-expand-icon w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="memberSortBy" onchange="renderMemberProfiles()" class="px-3 py-2.5 rounded-xl border border-stone-300 bg-cream-50 text-xs sm:text-sm font-bold text-brand-900 outline-none focus:border-brand-600"></select>
@@ -1252,7 +1677,8 @@
       </div>
 
       <!-- Admin Navigation Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+      <div id="adminTabsWrap" class="glide-tabs-wrap flex items-center gap-2 overflow-x-auto pb-1">
+        <span id="adminGlidePill" class="glide-pill" aria-hidden="true"></span>
         <button type="button" id="adminTab-profiles" onclick="switchAdminTab('profiles')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"></button>
         <button type="button" id="adminTab-requests" onclick="switchAdminTab('requests')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"></button>
         <button type="button" id="adminTab-enquiries" onclick="switchAdminTab('enquiries')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all"></button>
@@ -4289,25 +4715,47 @@
           startX = e.clientX;
           startY = e.clientY;
         });
+        let lastX = 0, lastT = 0, velX = 0;
         deck.addEventListener("pointermove", (e) => {
           if (!isDragging) return;
-          if (Math.abs(e.clientX - startX) > 14 || Math.abs(e.clientY - startY) > 14) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const now = performance.now();
+          const dt = Math.max(8, now - (lastT || now));
+          velX = (e.clientX - (lastX || e.clientX)) / dt;
+          lastX = e.clientX; lastT = now;
+          if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
             moved = true;
+            const front = deck.querySelector(".cal-card-front");
+            if (front) {
+              const tilt = Math.max(-14, Math.min(14, dx * 0.045 + velX * 7));
+              front.style.transition = "none";
+              front.style.transform = `translate3d(${dx * 0.22}px, ${Math.min(18, dy * 0.1)}px, 0) rotateZ(${tilt}deg)`;
+            }
           }
         });
+        const snapFrontBack = () => {
+          const front = deck.querySelector(".cal-card-front");
+          if (front) {
+            front.style.transition = "";
+            front.style.transform = "";
+          }
+        };
         deck.addEventListener("pointerup", (e) => {
           if (!isDragging) return;
           isDragging = false;
           const dx = e.clientX - startX;
           const dy = e.clientY - startY;
+          snapFrontBack();
           if (Math.abs(dx) > 40 || Math.abs(dy) > 40) {
             if (dx < -40 || dy < -40) advanceCalendarPhoto(1, true);
             else if (dx > 40 || dy > 40) advanceCalendarPhoto(-1, true);
           } else if (!moved) {
             advanceCalendarPhoto(1, true);
           }
+          lastX = 0; lastT = 0; velX = 0;
         });
-        deck.addEventListener("pointercancel", () => { isDragging = false; });
+        deck.addEventListener("pointercancel", () => { isDragging = false; snapFrontBack(); });
       }
     }
 
@@ -4419,17 +4867,20 @@
       const container = document.getElementById("toastContainer");
       const el = document.createElement("div");
       const colors = {
-        success: "bg-emerald-800 text-white border-emerald-600",
-        error: "bg-red-800 text-white border-red-600",
-        info: "bg-brand-900 text-white border-brand-700"
+        success: "bg-emerald-800 text-white border-emerald-500/70",
+        error: "bg-red-800 text-white border-red-500/70",
+        info: "bg-brand-900 text-white border-gold-400/60"
       };
-      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-bold text-center fade-in ${colors[type] || colors.info}`;
-      el.textContent = message;
+      el.className = `toast-item pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 fade-in ${colors[type] || colors.info}`;
+      const iconHtml = type === "success"
+        ? `<svg class="check-draw-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="check-draw-circle" cx="12" cy="12" r="10"/><path class="check-draw-tick" d="M8 12.5l2.6 2.6L16.5 9.2"/></svg>`
+        : "";
+      el.innerHTML = `${iconHtml}<span>${escapeHtml(message)}</span>`;
       container.appendChild(el);
       setTimeout(() => {
-        el.style.opacity = "0"; el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 3200);
+        el.style.opacity = "0"; el.style.transform = "translateY(8px) scale(0.95)";
+        setTimeout(() => el.remove(), 280);
+      }, 3500);
     }
 
     function printElement(elementId) {
@@ -4671,7 +5122,12 @@
       else window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleMobileNav() { document.getElementById("mobileNavDrawer").classList.toggle("hidden"); }
+    function toggleMobileNav() {
+      const d = document.getElementById("mobileNavDrawer");
+      const opening = d.classList.contains("hidden");
+      d.classList.toggle("hidden");
+      if (opening) { d.classList.remove("menu-entering"); void d.offsetWidth; d.classList.add("menu-entering"); }
+    }
     function closeMobileNav() { document.getElementById("mobileNavDrawer").classList.add("hidden"); }
     function showOnlyView(viewId) { ["view-landing", "view-member", "view-admin"].forEach((id) => document.getElementById(id).classList.toggle("hidden", id !== viewId)); if (viewId !== "view-landing") { isInMemoriesSection = false; stopMemoriesMusic(); stopMemoriesCalendarAutoplay(); } }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
@@ -5314,6 +5770,7 @@
         createdAt: toIsoDate(new Date())
       });
       persistState();
+      flashButtonProgress("btnSubmitEnquiry", 550);
       document.getElementById("basicEnquiryForm").reset();
       showToast(t("enqSubmittedToast"), "success");
     }
@@ -5590,8 +6047,8 @@
         const b = document.getElementById(tb.btn);
         b.textContent = tb.label;
         b.className = currentMemberTab === tb.id
-          ? "px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-brand-800 text-white shadow-xs transition-all"
-          : "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-700 hover:text-brand-800 transition-all";
+          ? "px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-white transition-colors"
+          : "px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-700 hover:text-brand-800 transition-colors";
         document.getElementById(`memberSubView-${tb.id}`).classList.toggle("hidden", currentMemberTab !== tb.id);
       });
 
@@ -5632,6 +6089,8 @@
       if (currentMemberTab === "saved") renderSavedProfiles(me);
       if (currentMemberTab === "melava") document.getElementById("memberMelavaContainer").innerHTML = buildMelavaBoardHtml(true, me);
       if (currentMemberTab === "interests") renderMyInterests(me);
+      const activeMemberBtnMap = { profiles: "memberTabProfilesBtn", saved: "memberTabSavedBtn", melava: "memberTabMelavaBtn", interests: "memberTabInterestsBtn" };
+      updateGlidePill("memberTabsWrap", "memberGlidePill", activeMemberBtnMap[currentMemberTab]);
     }
 
     function getStatusBadgeHtml(status) {
@@ -5699,7 +6158,16 @@
                 <h3 class="text-white text-base font-extrabold leading-tight truncate">${escapeHtml(p.name)}</h3>
                 <span class="text-[11px] font-semibold text-amber-300">${escapeHtml(p.id)}</span>
               </div>
-              <button type="button" onclick="toggleSaveProfile('${escapeHtml(p.id)}', event)" class="px-2 py-1 rounded-lg text-[11px] font-bold shrink-0 ${isSaved ? "bg-amber-400 text-brand-950" : "bg-white/15 text-white hover:bg-white/25"}">${escapeHtml(isSaved ? t("savedProfileBtn") : t("saveProfileBtn"))}</button>
+              <button type="button" onclick="toggleSaveProfile('${escapeHtml(p.id)}', event)" class="liquid-heart-btn ${isSaved ? "is-saved bg-amber-400 text-brand-950" : "bg-white/15 text-white hover:bg-white/25"} px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0">
+                <svg class="liquid-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <defs><clipPath id="hc_${escapeHtml(p.id).replace(/[^a-zA-Z0-9]/g, "")}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath></defs>
+                  <g clip-path="url(#hc_${escapeHtml(p.id).replace(/[^a-zA-Z0-9]/g, "")})">
+                    <rect class="liquid-heart-fill" x="0" y="0" width="24" height="24" fill="#A61C3C"/>
+                  </g>
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>${escapeHtml(isSaved ? t("savedProfileBtn") : t("saveProfileBtn"))}</span>
+              </button>
             </div>
             <div class="space-y-1 mb-3 max-h-44 overflow-y-auto pr-0.5">${publicRows.slice(0, 6).join("")}</div>
             <button type="button" onclick="openProfileDetailModal('${escapeHtml(p.id)}', event)" class="w-full py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-500 active:scale-[0.98] text-white text-xs font-extrabold shadow-md transition-all">${escapeHtml(t("viewFullProfileBtn"))}</button>
@@ -6108,7 +6576,7 @@
         const btn = document.getElementById(`adminTab-${tb.key}`);
         btn.textContent = tb.label;
         btn.className = currentAdminTab === tb.key
-          ? "admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-brand-800 text-white shadow-sm whitespace-nowrap transition-all"
+          ? "admin-tab-btn relative z-10 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-transparent text-white whitespace-nowrap transition-all"
           : "admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-cream-300 text-stone-700 hover:border-brand-300 whitespace-nowrap transition-all";
         document.getElementById(`adminPanel-${tb.key}`).classList.toggle("hidden", currentAdminTab !== tb.key);
       });
@@ -6119,6 +6587,10 @@
       if (currentAdminTab === "melava") renderAdminMelava();
       if (currentAdminTab === "visibility") renderAdminVisibility();
       if (currentAdminTab === "settings") renderAdminSettings();
+      updateGlidePill("adminTabsWrap", "adminGlidePill", `adminTab-${currentAdminTab}`);
+      renderOdometerNumber("kpiTotalVal", state.profiles.length);
+      renderOdometerNumber("kpiPendingVal", state.matchRequests.filter((r) => r.status === "PENDING").length);
+      renderOdometerNumber("kpiRenewalsVal", state.profiles.filter((p) => isProfileExpired(p)).length);
     }
 
     function renderAdminProfiles() {
@@ -6179,7 +6651,7 @@
               <button type="button" onclick="copyWhatsappInvite('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold">${escapeHtml(t("copyWhatsappInviteBtn"))}</button>
               <button type="button" onclick="openProfileFormModal('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">${escapeHtml(t("editBtn"))}</button>
               ${expired ? `<button type="button" onclick="renewProfile('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold">${escapeHtml(t("renewBtn"))}</button>` : ""}
-              <button type="button" onclick="requestDeleteProfile('${escapeHtml(p.id)}')" class="px-2.5 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">${escapeHtml(t("deleteBtn"))}</button>
+              <button type="button" data-hold-delete="${escapeHtml(p.id)}" onpointerdown="startHoldDelete(this, '${escapeHtml(p.id)}')" onpointerup="cancelHoldDelete(this)" onpointerleave="cancelHoldDelete(this)" onpointercancel="cancelHoldDelete(this)" class="hold-confirm-btn px-2.5 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold" title="Hold to delete"><span class="hold-confirm-fill"></span><span class="hold-confirm-label">${escapeHtml(t("deleteBtn"))}</span></button>
             </div>
           </div>`;
       }).join("");
@@ -6752,8 +7224,171 @@
       if (e.key === "Escape") ["memberLoginModal", "adminPasswordModal", "profileDetailModal", "profileFormModal", "shareStoryModal", "rulesModal", "confirmDialogModal"].forEach(closeModal);
     });
 
+
+    // =========================================================================
+    // 14. ROYAL DARK MODE WIPE, MAGNETIC BUTTONS, TAB GLIDE, ODOMETER & HOLD-DELETE
+    // =========================================================================
+    function applyThemeClass(isDark) {
+      document.documentElement.classList.toggle("dark-theme", isDark);
+      const knob = document.getElementById("themeToggleKnob");
+      if (knob) knob.textContent = isDark ? "☾" : "☀";
+      try { localStorage.setItem("avk_theme_mode", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function initSavedTheme() {
+      let saved = "light";
+      try { saved = localStorage.getItem("avk_theme_mode") || "light"; } catch (e) {}
+      applyThemeClass(saved === "dark");
+    }
+
+    function toggleThemeWithWipe(ev) {
+      const btn = document.getElementById("themeToggleBtn");
+      const nextDark = !document.documentElement.classList.contains("dark-theme");
+      if (btn) {
+        btn.classList.remove("is-squashing");
+        void btn.offsetWidth;
+        btn.classList.add("is-squashing");
+        setTimeout(() => btn.classList.remove("is-squashing"), 450);
+      }
+
+      const rect = btn ? btn.getBoundingClientRect() : { left: window.innerWidth - 40, top: 28, width: 40, height: 24 };
+      const x = ev?.clientX || (rect.left + rect.width / 2);
+      const y = ev?.clientY || (rect.top + rect.height / 2);
+      const maxRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+      if (typeof document.startViewTransition === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const transition = document.startViewTransition(() => { applyThemeClass(nextDark); });
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
+            { duration: 640, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        }).catch(() => {});
+      } else {
+        // Fallback ink-wipe overlay
+        const overlay = document.createElement("div");
+        overlay.className = "theme-wipe-fallback";
+        overlay.style.setProperty("--wipe-x", `${x}px`);
+        overlay.style.setProperty("--wipe-y", `${y}px`);
+        overlay.style.background = nextDark ? "rgba(22, 11, 15, 0.45)" : "rgba(248, 244, 236, 0.45)";
+        document.body.appendChild(overlay);
+        requestAnimationFrame(() => {
+          overlay.style.clipPath = `circle(${maxRadius}px at ${x}px ${y}px)`;
+        });
+        setTimeout(() => { applyThemeClass(nextDark); overlay.style.opacity = "0"; }, 280);
+        setTimeout(() => overlay.remove(), 680);
+      }
+    }
+
+    function initMagneticButtons() {
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+      const ids = ["heroRegBtn", "heroMatchesBtn", "headerRegisterCta", "freshDbRegisterBtn", "btnOpenShareStory"];
+      ids.forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn || btn.dataset.magBound) return;
+        btn.dataset.magBound = "1";
+        btn.classList.add("magnetic-btn");
+        btn.addEventListener("pointermove", (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+          const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+          btn.style.transform = `translate3d(${dx * 6}px, ${dy * 4}px, 0)`;
+        });
+        btn.addEventListener("pointerleave", () => {
+          btn.style.transform = "";
+        });
+      });
+    }
+
+    function updateGlidePill(wrapId, pillId, activeBtnId) {
+      const wrap = document.getElementById(wrapId);
+      const pill = document.getElementById(pillId);
+      const btn = document.getElementById(activeBtnId);
+      if (!wrap || !pill || !btn) return;
+      requestAnimationFrame(() => {
+        const wRect = wrap.getBoundingClientRect();
+        const bRect = btn.getBoundingClientRect();
+        if (!bRect.width) return;
+        const targetLeft = bRect.left - wRect.left + wrap.scrollLeft;
+        const targetWidth = bRect.width;
+        const curLeft = parseFloat(pill.style.left || targetLeft);
+        // Elastic front-edge stretch before back-edge catches up
+        if (Math.abs(targetLeft - curLeft) > 8) {
+          const stretchLeft = Math.min(curLeft, targetLeft);
+          const stretchWidth = Math.max(curLeft + parseFloat(pill.style.width || targetWidth), targetLeft + targetWidth) - stretchLeft;
+          pill.style.left = `${stretchLeft}px`;
+          pill.style.width = `${stretchWidth}px`;
+          setTimeout(() => {
+            pill.style.left = `${targetLeft}px`;
+            pill.style.width = `${targetWidth}px`;
+          }, 95);
+        } else {
+          pill.style.left = `${targetLeft}px`;
+          pill.style.width = `${targetWidth}px`;
+        }
+      });
+    }
+
+    function renderOdometerNumber(elId, numValue) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const str = String(numValue ?? 0);
+      if (el.dataset.odoVal === str) return;
+      el.dataset.odoVal = str;
+      el.innerHTML = str.split("").map((ch) => {
+        if (!/[0-9]/.test(ch)) return `<span>${escapeHtml(ch)}</span>`;
+        const d = parseInt(ch, 10);
+        return `<span class="odo-digit-wrap"><span class="odo-digit-strip" data-target="${d}" style="transform:translateY(0%)">${"0123456789".split("").map((n) => `<span>${n}</span>`).join("")}</span></span>`;
+      }).join("");
+      requestAnimationFrame(() => {
+        el.querySelectorAll(".odo-digit-strip").forEach((strip) => {
+          const target = parseInt(strip.dataset.target || "0", 10);
+          strip.style.transform = `translateY(-${target * 10}%)`;
+        });
+      });
+    }
+
+    let holdDeleteTimer = null;
+    function startHoldDelete(btn, profileId) {
+      cancelHoldDelete(btn);
+      btn.classList.add("is-holding");
+      holdDeleteTimer = setTimeout(() => {
+        btn.classList.remove("is-holding");
+        const row = btn.closest(".bg-white, .rounded-2xl");
+        if (row) {
+          row.style.maxHeight = `${row.offsetHeight}px`;
+          requestAnimationFrame(() => row.classList.add("row-delete-collapse"));
+          setTimeout(() => {
+            state.profiles = state.profiles.filter((x) => x.id !== profileId);
+            persistState();
+            showToast(t("profileDeletedToast"), "info");
+            renderAll();
+          }, 390);
+        } else {
+          state.profiles = state.profiles.filter((x) => x.id !== profileId);
+          persistState();
+          showToast(t("profileDeletedToast"), "info");
+          renderAll();
+        }
+      }, 880);
+    }
+
+    function cancelHoldDelete(btn) {
+      if (holdDeleteTimer) { clearTimeout(holdDeleteTimer); holdDeleteTimer = null; }
+      if (btn) btn.classList.remove("is-holding");
+    }
+
+    function flashButtonProgress(btnId, durationMs = 520) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.add("is-progressing");
+      setTimeout(() => btn.classList.remove("is-progressing"), durationMs);
+    }
+
     // Boot
+    initSavedTheme();
     loadInitialState();
+    initMagneticButtons();
   </script>
 </body>
 </html>
