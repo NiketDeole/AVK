@@ -234,21 +234,28 @@
     ::-webkit-scrollbar-thumb { background: #dfc4cb; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #68283C; }
 
-    /* Print styling for Rules PDF & Printable Member Biodata */
+    /* Bulletproof Print Styling for Rules PDF & Official A4 Member Biodata */
+    #avkPrintStage { display: none; }
     @media print {
-      body * { visibility: hidden !important; }
-      .print-target, .print-target * { visibility: visible !important; }
-      .print-target {
-        position: fixed !important;
-        left: 0; top: 0; width: 100%;
-        background: #fff !important;
-        color: #111 !important;
-        padding: 24px !important;
-        box-shadow: none !important;
-        border: none !important;
+      html, body, html.dark-theme, html.dark-theme body {
+        background: #ffffff !important;
+        color: #1c1417 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
+      body > *:not(#avkPrintStage) { display: none !important; }
+      #avkPrintStage {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #1c1417 !important;
+        padding: 16px 22px !important;
+      }
+      #avkPrintStage * { color-scheme: light !important; }
       .no-print { display: none !important; }
-      .reveal-left, .reveal-right, .reveal-up { opacity: 1 !important; transform: none !important; }
     }
     /* ==================== MEMORIES RICH HERITAGE 3D PHOTO CALENDAR ==================== */
     .memories-cinema-wrap {
@@ -892,6 +899,249 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* =========================================================================
+       15. ZERO-BLINDNESS DARK MODE CONTRAST + LUXURY CRAFT POLISH
+       ========================================================================= */
+    /* Dark Mode: Cover EVERY light/tinted surface & gradient so zero text goes blind */
+    html.dark-theme .bg-cream-50\/70,
+    html.dark-theme .bg-cream-200\/75,
+    html.dark-theme .bg-cream-200\/85 {
+      background-color: #24121A !important;
+    }
+    html.dark-theme .from-cream-100,
+    html.dark-theme .from-cream-50 {
+      --tw-gradient-from: #25131B !important;
+      --tw-gradient-to: #1B0D13 !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #2B151F, var(--tw-gradient-to) !important;
+    }
+    html.dark-theme .bg-gradient-to-br.from-cream-50 {
+      background-image: linear-gradient(135deg, #2A141E 0%, #331B16 100%) !important;
+    }
+    html.dark-theme .bg-gradient-to-b.from-cream-100 {
+      background-image: linear-gradient(180deg, #26131C 0%, #1F0F16 55%, #1A0C12 100%) !important;
+    }
+    html.dark-theme .bg-brand-100 {
+      background-color: rgba(138, 54, 80, 0.38) !important;
+    }
+    html.dark-theme .bg-stone-200,
+    html.dark-theme .bg-stone-300 {
+      background-color: #361C27 !important;
+    }
+    html.dark-theme .bg-amber-50\/70,
+    html.dark-theme .bg-amber-100,
+    html.dark-theme .bg-amber-200 {
+      background-color: #382514 !important;
+    }
+    html.dark-theme .bg-amber-100:hover,
+    html.dark-theme .bg-amber-200:hover {
+      background-color: #483019 !important;
+    }
+    html.dark-theme .bg-emerald-50\/80,
+    html.dark-theme .bg-emerald-100,
+    html.dark-theme .bg-emerald-200 {
+      background-color: #122B22 !important;
+    }
+    html.dark-theme .bg-blue-100,
+    html.dark-theme .bg-blue-200 {
+      background-color: #142238 !important;
+    }
+    html.dark-theme .bg-indigo-100,
+    html.dark-theme .bg-indigo-200 {
+      background-color: #1F1B3B !important;
+    }
+    html.dark-theme .bg-red-50,
+    html.dark-theme .bg-red-50\/70,
+    html.dark-theme .bg-red-100 {
+      background-color: #38141D !important;
+    }
+    html.dark-theme .bg-rose-50\/60,
+    html.dark-theme .bg-rose-100 {
+      background-color: #321521 !important;
+    }
+
+    /* Dark Mode: Crisp high-contrast jewel text colors */
+    html.dark-theme .text-amber-950,
+    html.dark-theme .text-amber-900,
+    html.dark-theme .text-amber-800,
+    html.dark-theme .text-amber-700 {
+      color: #FDE6A8 !important;
+    }
+    html.dark-theme .text-emerald-900,
+    html.dark-theme .text-emerald-800,
+    html.dark-theme .text-emerald-700 {
+      color: #86EFAC !important;
+    }
+    html.dark-theme .text-blue-900,
+    html.dark-theme .text-blue-800 {
+      color: #93C5FD !important;
+    }
+    html.dark-theme .text-indigo-900 {
+      color: #C7D2FE !important;
+    }
+    html.dark-theme .text-red-800,
+    html.dark-theme .text-red-700 {
+      color: #FCA5A5 !important;
+    }
+    html.dark-theme .text-gold-600,
+    html.dark-theme .text-gold-500 {
+      color: #E7C888 !important;
+    }
+    html.dark-theme .text-brand-950,
+    html.dark-theme .text-brand-900,
+    html.dark-theme .text-brand-800 {
+      color: #F7E8D0 !important;
+    }
+    html.dark-theme .text-stone-800,
+    html.dark-theme .text-stone-700,
+    html.dark-theme .text-stone-600 {
+      color: #E6DBD0 !important;
+    }
+    html.dark-theme .text-stone-500,
+    html.dark-theme .text-stone-400 {
+      color: #C3B2A3 !important;
+    }
+
+    /* CRITICAL CONTRAST GUARD: Bright gold/amber buttons MUST always keep dark ink! */
+    html.dark-theme .bg-amber-400,
+    html.dark-theme .bg-amber-300,
+    html.dark-theme .bg-gold-500,
+    html.dark-theme .bg-amber-400 *,
+    html.dark-theme .bg-amber-300 * {
+      color: #1D0B12 !important;
+    }
+    html.dark-theme .bg-brand-800,
+    html.dark-theme .bg-brand-900,
+    html.dark-theme .bg-brand-600,
+    html.dark-theme .bg-emerald-600,
+    html.dark-theme .bg-emerald-800,
+    html.dark-theme .bg-red-600,
+    html.dark-theme .bg-blue-600 {
+      color: #FFFFFF !important;
+    }
+    html.dark-theme .hero-wave-path {
+      fill: #160B0F !important;
+    }
+    html.dark-theme #mobileNavDrawer {
+      background-color: #1D0E15 !important;
+      border-color: rgba(212, 181, 122, 0.28) !important;
+    }
+    html.dark-theme input,
+    html.dark-theme select,
+    html.dark-theme textarea {
+      background-color: #170A10 !important;
+      color: #F7EFE4 !important;
+      border-color: rgba(218, 188, 134, 0.34) !important;
+    }
+    html.dark-theme input::placeholder,
+    html.dark-theme textarea::placeholder {
+      color: #A79385 !important;
+    }
+    html.dark-theme option {
+      background-color: #1B0D13 !important;
+      color: #F7EFE4 !important;
+    }
+    html.dark-theme .hover\:bg-stone-100:hover,
+    html.dark-theme .hover\:bg-cream-50:hover,
+    html.dark-theme .hover\:bg-cream-300:hover {
+      background-color: #341A26 !important;
+    }
+
+    /* Luxury Toggle Squash (Crisp SVG Sun/Moon + Champagne Halo) */
+    .squash-toggle-btn {
+      box-shadow: inset 0 1px 3px rgba(48, 22, 32, 0.16), 0 1px 2px rgba(255,255,255,0.6);
+      transition: background 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .squash-toggle-btn:hover {
+      box-shadow: 0 0 0 3px rgba(182, 154, 102, 0.24), inset 0 1px 3px rgba(48, 22, 32, 0.16);
+    }
+    .squash-toggle-knob svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html.dark-theme .squash-toggle-knob svg {
+      transform: rotate(-18deg) scale(1.04);
+    }
+
+    /* Dual-Layer Magnetic Button + Champagne Gold Silk Sheen */
+    .magnetic-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .magnetic-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 240, 200, 0.24) 48%, transparent 74%);
+      transform: translateX(-130%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .magnetic-btn:hover::after {
+      transform: translateX(130%);
+    }
+    .magnetic-btn:hover {
+      box-shadow: 0 12px 26px -8px rgba(104, 40, 60, 0.36), 0 0 0 1px rgba(212, 181, 122, 0.45);
+    }
+    .magnetic-btn > span,
+    .magnetic-btn > svg {
+      display: inline-block;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Luxury Tab Glide Pill */
+    .tab-glide-pill {
+      background: linear-gradient(135deg, #68283C 0%, #8E3450 100%) !important;
+      box-shadow: 0 6px 16px -4px rgba(104, 40, 60, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    html.dark-theme .tab-glide-pill {
+      background: linear-gradient(135deg, #8F3350 0%, #68283C 100%) !important;
+      border: 1px solid rgba(232, 202, 140, 0.45);
+      box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 202, 140, 0.16) !important;
+    }
+
+    /* Full Uncropped Profile Portrait Showcase */
+    .profile-portrait-stage {
+      position: relative;
+      background: #1A0D12;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+    .profile-portrait-ambient {
+      position: absolute;
+      inset: -16px;
+      width: calc(100% + 32px);
+      height: calc(100% + 32px);
+      object-fit: cover;
+      filter: blur(22px) brightness(0.42) saturate(1.15);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+    .profile-portrait-full {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      padding: 12px;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.45));
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .profile-portrait-full:hover {
+      transform: scale(1.02);
+    }
+    @media (min-width: 768px) {
+      .profile-portrait-full {
+        max-height: 560px;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-800">
@@ -955,7 +1205,7 @@
 
         <!-- Royal-Velvet Dark Mode Squash Toggle -->
         <button type="button" id="themeToggleBtn" onclick="toggleThemeWithWipe(event)" class="squash-toggle" aria-label="Toggle dark mode" title="Toggle Royal Dark Mode">
-          <span class="squash-toggle-knob" id="themeToggleKnob" aria-hidden="true">☀</span>
+          <span class="squash-toggle-knob" id="themeToggleKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
         </button>
 
         <a id="headerRegisterCta" href="#newRegistrationSection" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold shadow-xs transition-all">
@@ -2419,9 +2669,9 @@
         navMemories: "आठवणी",
         regEasyBadge: "माहिती व पेमेंट स्क्रीनशॉट पाठवण्यासाठी अधिकृत WhatsApp नंबर",
         regEasySubtext: "बायोडाटा, फोटो आणि पेमेंटचा स्क्रीनशॉट थेट या नंबरवर WhatsApp करा — आमची टीम तुमची नोंदणी पूर्ण करेल.",
-        regEasyWaSendBtn: "💬 WhatsApp वर स्क्रीनशॉट पाठवा",
-        regEasyCopyNumBtn: "📋 नंबर कॉपी करा",
-        regEasyCallBtn: "📞 थेट कॉल करा",
+        regEasyWaSendBtn: "WhatsApp वर स्क्रीनशॉट पाठवा",
+        regEasyCopyNumBtn: "नंबर कॉपी करा",
+        regEasyCallBtn: "थेट कॉल करा",
         regPhoneCopiedToast: "अधिकृत नंबर कॉपी झाला!",
         loginIdLabelOtp: "सभासद आयडी (उदा. AVK-G-101) किंवा नोंदणीकृत मोबाईल नंबर",
         loginIdPlaceholderOtp: "AVK-G-101 किंवा 98XXXXXXXX",
@@ -2439,7 +2689,7 @@
         otpNoMobileErr: "या प्रोफाइलला मोबाईल नंबर जोडलेला नाही. कृपया केंद्राशी संपर्क साधा.",
         smsWelcomeSentToast: (id, mobile) => `सभासद आयडी (${id}) आणि स्वागत SMS ${mobile} वर पाठवला!`,
         smsWelcomeDemoToast: (id, mobile) => `प्रोफाइल जतन झाले (${id}). Twilio लाइव्ह झाल्यावर ${mobile} वर स्वागत SMS आपोआप जाईल.`,
-        sendIdSmsBtn: "📲 आयडी SMS",
+        sendIdSmsBtn: "आयडी SMS",
         setSmsSectionTitle: "Twilio SMS आणि OTP पडताळणी सेटिंग्ज",
         setSmsSectionSub: "लॉगिनसाठी SMS OTP आणि नवीन सभासद आयडी तयार होताच स्वागत SMS पाठवण्याचे नियंत्रण (Netlify Functions + Twilio).",
         lblSetSmsRequireOtp: "सभासद लॉगिनसाठी SMS OTP पडताळणी अनिवार्य ठेवा",
@@ -3020,9 +3270,9 @@
         navMemories: "Memories",
         regEasyBadge: "Official WhatsApp Number for Bio-data & Payment Screenshot",
         regEasySubtext: "Simply send your bio-data, photo, and payment screenshot to this number on WhatsApp — our team will activate your profile.",
-        regEasyWaSendBtn: "💬 Send Screenshot on WhatsApp",
-        regEasyCopyNumBtn: "📋 Copy Number",
-        regEasyCallBtn: "📞 Call Directly",
+        regEasyWaSendBtn: "Send Screenshot on WhatsApp",
+        regEasyCopyNumBtn: "Copy Number",
+        regEasyCallBtn: "Call Directly",
         regPhoneCopiedToast: "Official WhatsApp number copied!",
         loginIdLabelOtp: "Member ID (e.g. AVK-G-101) or Registered Mobile Number",
         loginIdPlaceholderOtp: "AVK-G-101 or 98XXXXXXXX",
@@ -3040,7 +3290,7 @@
         otpNoMobileErr: "No registered mobile number found on this profile. Please contact the center.",
         smsWelcomeSentToast: (id, mobile) => `Member ID (${id}) & Welcome SMS sent to ${mobile}!`,
         smsWelcomeDemoToast: (id, mobile) => `Profile saved (${id}). Connect Twilio on Netlify to auto-deliver Welcome SMS to ${mobile}.`,
-        sendIdSmsBtn: "📲 Send ID SMS",
+        sendIdSmsBtn: "Send ID SMS",
         setSmsSectionTitle: "Twilio SMS & OTP Verification Settings",
         setSmsSectionSub: "Control SMS OTP login verification and automatic Welcome SMS when a new Member ID is created (Netlify Functions + Twilio).",
         lblSetSmsRequireOtp: "Require SMS OTP Verification on Member Login",
@@ -4883,14 +5133,115 @@
       }, 3500);
     }
 
-    function printElement(elementId) {
-      document.querySelectorAll(".print-target").forEach((el) => el.classList.remove("print-target"));
-      const target = document.getElementById(elementId);
-      if (target) {
-        target.classList.add("print-target");
-        window.print();
-        setTimeout(() => target.classList.remove("print-target"), 500);
+    function ensurePrintStage() {
+      let stage = document.getElementById("avkPrintStage");
+      if (!stage) {
+        stage = document.createElement("div");
+        stage.id = "avkPrintStage";
+        document.body.appendChild(stage);
       }
+      return stage;
+    }
+
+    function printElement(elementId) {
+      const target = document.getElementById(elementId);
+      if (!target) return;
+      const stage = ensurePrintStage();
+      stage.innerHTML = `<div style="max-width:760px;margin:0 auto;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;color:#1c1417;background:#ffffff;padding:24px;border:2px solid #B69A66;border-radius:14px;">${target.innerHTML}</div>`;
+      window.print();
+    }
+
+    function printProfileBiodata(profileId) {
+      const p = state.profiles.find((x) => x.id === profileId);
+      if (!p) return;
+      const vis = state.settings.visibility;
+      const fieldLabels = I18N[currentLang].fields;
+      const photoSrc = p.photo || getAvatarFallbackSvg(p.gender);
+      const locLine = formatLocationLine(p, vis);
+      const familyText = vis.aboutFamily ? getProfileAboutFamilyDisplay(p, currentLang) : "";
+      const coord = state.settings.coordinator;
+
+      const rowsHtml = VISIBILITY_FIELD_KEYS
+        .filter((k) => k !== "aboutFamily" && vis[k] && p[k])
+        .map((k) => {
+          const val = k === "age" ? `${p[k]} ${t("yearsUnit")}` : p[k];
+          return `
+            <div style="background:#FAF6EF;border:1px solid #E5D7BF;border-radius:10px;padding:10px 12px;break-inside:avoid;">
+              <div style="font-size:11px;font-weight:700;color:#78655A;text-transform:uppercase;letter-spacing:0.04em;">${escapeHtml(fieldLabels[k])}</div>
+              <div style="font-size:14px;font-weight:700;color:#2E111B;margin-top:3px;word-break:break-word;">${escapeHtml(val)}</div>
+            </div>`;
+        }).join("");
+
+      const biodataHtml = `
+        <div style="max-width:780px;margin:0 auto;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;color:#1C1417;background:#FFFFFF;border:2px solid #B69A66;border-radius:16px;padding:26px 28px;">
+          <div style="text-align:center;border-bottom:2px solid #E5D7BF;padding-bottom:14px;margin-bottom:20px;">
+            <div style="font-size:22px;font-weight:800;color:#68283C;letter-spacing:0.01em;">${escapeHtml(t("brandName"))}</div>
+            <div style="font-size:12px;font-weight:600;color:#8D7141;margin-top:3px;">${escapeHtml(t("slogan"))}</div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-bottom:20px;">
+            <div style="width:210px;flex-shrink:0;border:2px solid #C8AE7D;border-radius:14px;background:#FAF6EF;padding:6px;text-align:center;">
+              <img src="${photoSrc}" alt="${escapeHtml(p.name)}" style="width:100%;max-height:270px;object-fit:contain;border-radius:10px;display:block;margin:0 auto;" />
+            </div>
+            <div style="flex:1;min-width:240px;">
+              <div style="font-size:24px;font-weight:800;color:#471425;line-height:1.25;">${escapeHtml(p.name)}</div>
+              <div style="font-size:13px;font-weight:700;color:#8D7141;margin-top:4px;">${escapeHtml(p.id)}${locLine ? " • " + escapeHtml(locLine) : ""}</div>
+              ${vis.aboutFamily ? `
+                <div style="margin-top:14px;background:#FBF7F0;border:1.5px solid #D4B57A;border-radius:12px;padding:12px 14px;">
+                  <div style="font-size:13px;font-weight:800;color:#68283C;margin-bottom:5px;">${escapeHtml(t("aboutFamilyHeading"))}</div>
+                  <div style="font-size:13px;line-height:1.6;color:#3A2C30;">${escapeHtml(familyText || t("aboutFamilyEmptyNote"))}</div>
+                </div>` : ""}
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px;">
+            ${rowsHtml}
+          </div>
+
+          <div style="border-top:1.5px solid #E5D7BF;padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:#5A494D;">
+            <div><strong>${escapeHtml(t("brandName"))}</strong> • ${escapeHtml(coord.address || "")}</div>
+            <div><strong>${escapeHtml(coord.phone || "")}</strong> • ${escapeHtml(coord.email || "info@akshayvadhuvar.in")}</div>
+          </div>
+        </div>`;
+
+      const stage = ensurePrintStage();
+      stage.innerHTML = biodataHtml;
+
+      // Trigger print dialog cleanly after image decode
+      const img = stage.querySelector("img");
+      const runPrint = () => {
+        try {
+          window.print();
+        } catch (err) {
+          showToast(currentLang === "mr" ? "प्रिंट डायलॉग उघडू शकला नाही." : "Unable to open print dialog.", "error");
+        }
+      };
+      if (img && !img.complete) {
+        img.onload = runPrint;
+        img.onerror = runPrint;
+        setTimeout(runPrint, 400);
+      } else {
+        requestAnimationFrame(() => setTimeout(runPrint, 60));
+      }
+    }
+
+    function openPhotoLightbox(profileId) {
+      const p = state.profiles.find((x) => x.id === profileId);
+      if (!p) return;
+      const photoSrc = p.photo || getAvatarFallbackSvg(p.gender);
+      let box = document.getElementById("avkPhotoLightbox");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "avkPhotoLightbox";
+        box.className = "fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4";
+        box.onclick = () => box.classList.add("hidden");
+        document.body.appendChild(box);
+      }
+      box.innerHTML = `
+        <button type="button" onclick="document.getElementById('avkPhotoLightbox').classList.add('hidden')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+        <img src="${photoSrc}" alt="${escapeHtml(p.name)}" class="max-w-[94vw] max-h-[90vh] object-contain rounded-xl shadow-2xl border border-gold-400/50" onclick="event.stopPropagation()" />
+      `;
+      box.classList.remove("hidden");
     }
 
     function openConfirmDialog(message, onConfirm) {
@@ -5697,12 +6048,18 @@
       document.getElementById("regEasyBadge").textContent = t("regEasyBadge");
       document.getElementById("regEasyPhoneDisplay").textContent = coord.phone;
       document.getElementById("regEasySubtext").textContent = t("regEasySubtext");
+      const svgWa = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+      const svgCopy = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      const svgPhone = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
       const easyWa = document.getElementById("regEasyWaSendBtn");
-      easyWa.textContent = t("regEasyWaSendBtn");
+      easyWa.innerHTML = `${svgWa}<span>${escapeHtml(t("regEasyWaSendBtn"))}</span>`;
       easyWa.href = `https://wa.me/${waDigits}?text=${ssMsg}`;
-      document.getElementById("regEasyCopyNumBtn").textContent = t("regEasyCopyNumBtn");
+      const easyCopy = document.getElementById("regEasyCopyNumBtn");
+      easyCopy.classList.add("inline-flex", "items-center", "gap-1.5");
+      easyCopy.innerHTML = `${svgCopy}<span>${escapeHtml(t("regEasyCopyNumBtn"))}</span>`;
       const easyCall = document.getElementById("regEasyCallBtn");
-      easyCall.textContent = t("regEasyCallBtn");
+      easyCall.classList.add("inline-flex", "items-center", "gap-1.5");
+      easyCall.innerHTML = `${svgPhone}<span>${escapeHtml(t("regEasyCallBtn"))}</span>`;
       easyCall.href = `tel:${cleanPhone}`;
 
       const qImg = document.getElementById("paymentQrImg");
@@ -6120,7 +6477,7 @@
 
       const prox = (vis.village || vis.state) ? getLocationProximity(p, me) : { rankKm: 999999, badge: "" };
       const proxPill = prox.badge
-        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-xs text-amber-200 border border-gold-400/50">📍 ${escapeHtml(prox.badge)}</span>`
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/55 backdrop-blur-xs text-amber-200 border border-gold-400/50"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(prox.badge)}</span></span>`
         : "";
 
       let reqPill = "";
@@ -6291,7 +6648,7 @@
       const aboutFamilyBlock = vis.aboutFamily ? `
         <div class="rounded-2xl bg-gradient-to-br from-cream-50 to-amber-50/50 border-2 border-gold-400/70 p-4 sm:p-5 space-y-2 shadow-xs">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-brand-800 text-amber-200 flex items-center justify-center text-sm shrink-0">🏡</span>
+            <span class="w-7 h-7 rounded-lg bg-brand-800 text-amber-200 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
             <h4 class="font-serif text-base sm:text-lg font-bold text-brand-900">${escapeHtml(t("aboutFamilyHeading"))}</h4>
           </div>
           <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${escapeHtml(familyText || t("aboutFamilyEmptyNote"))}</p>
@@ -6312,11 +6669,14 @@
         <div id="biodataPrintSection">
           <div class="relative grid grid-cols-1 md:grid-cols-12">
             <button type="button" onclick="closeModal('profileDetailModal')" class="no-print absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 text-white font-bold flex items-center justify-center shadow-md">✕</button>
-            <div class="md:col-span-5 relative bg-stone-900 min-h-[280px] sm:min-h-[340px] md:min-h-full overflow-hidden">
-              <img src="${photoSrc}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
-              <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                ${getStatusBadgeHtml(p.status)}
-                ${prox.badge ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/70 text-amber-200 border border-gold-400/50">📍 ${escapeHtml(prox.badge)}</span>` : ""}
+            <div class="md:col-span-5 profile-portrait-stage">
+              <img src="${photoSrc}" alt="" aria-hidden="true" class="profile-portrait-ambient" />
+              <img src="${photoSrc}" alt="${escapeHtml(p.name)}" onclick="openPhotoLightbox('${escapeHtml(p.id)}')" title="${currentLang === 'mr' ? 'पूर्ण फोटो पहा' : 'Click to view full photo'}" class="profile-portrait-full" />
+              <div class="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+                <div class="flex flex-wrap gap-1.5">
+                  ${getStatusBadgeHtml(p.status)}
+                  ${prox.badge ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/70 text-amber-200 border border-gold-400/50"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>${escapeHtml(prox.badge)}</span></span>` : ""}
+                </div>
               </div>
             </div>
             <div class="md:col-span-7 p-5 sm:p-6 space-y-4">
@@ -6326,8 +6686,8 @@
                   <p class="text-xs font-bold text-brand-600 mt-0.5">${escapeHtml(p.id)}${locLine ? " • " + escapeHtml(locLine) : ""}</p>
                 </div>
                 <div class="flex items-center gap-1.5 no-print shrink-0">
-                  <button type="button" onclick="toggleSaveProfile('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${isSaved ? "bg-amber-200 text-amber-950" : "bg-cream-200 text-brand-900 hover:bg-cream-300"}">${escapeHtml(isSaved ? t("savedProfileBtn") : t("saveProfileBtn"))}</button>
-                  <button type="button" onclick="printElement('biodataPrintSection')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">${escapeHtml(t("printBiodataBtn"))}</button>
+                  <button type="button" onclick="toggleSaveProfile('${escapeHtml(p.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${isSaved ? "bg-amber-400 text-brand-950" : "bg-cream-200 text-brand-900 hover:bg-cream-300"}">${escapeHtml(isSaved ? t("savedProfileBtn") : t("saveProfileBtn"))}</button>
+                  <button type="button" onclick="printProfileBiodata('${escapeHtml(p.id)}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>${escapeHtml(t("printBiodataBtn"))}</span></button>
                 </div>
               </div>
 
@@ -6517,7 +6877,7 @@
     function copyLaunchAnnouncement(lang) {
       const c = state.settings.coordinator;
       const msg = lang === "mr"
-        ? `🌸 अक्षय वधू-वर केंद्र आता नव्या डिजिटल रूपात!\nगेली २५ वर्षांहून अधिक काळ जपलेला विश्वास आणि वैयक्तिक विवाह जुळवणीची परंपरा आता ऑनलाइन सुविधांसह पुढे येत आहे.\nजळगाव येथील श्री. दत्तात्रय काशिनाथ देवळे यांच्या मार्गदर्शनाखाली सुरू झालेला हा प्रवास नव्या पिढीपर्यंत पोहोचवण्याचा आमचा प्रयत्न. विविध समाज आणि भागांतील विवाहेच्छुक वधू-वरांचे स्वागत आहे.\nसंपर्क: ${c.phone}\nपरिचय माणसांचा, जुळणी मनांची.`
+        ? `अक्षय वधू-वर केंद्र आता नव्या डिजिटल रूपात!\nगेली २५ वर्षांहून अधिक काळ जपलेला विश्वास आणि वैयक्तिक विवाह जुळवणीची परंपरा आता ऑनलाइन सुविधांसह पुढे येत आहे.\nजळगाव येथील श्री. दत्तात्रय काशिनाथ देवळे यांच्या मार्गदर्शनाखाली सुरू झालेला हा प्रवास नव्या पिढीपर्यंत पोहोचवण्याचा आमचा प्रयत्न. विविध समाज आणि भागांतील विवाहेच्छुक वधू-वरांचे स्वागत आहे.\nसंपर्क: ${c.phone}\nपरिचय माणसांचा, जुळणी मनांची.`
         : `A trusted tradition begins a new digital chapter. Akshay Vadhu Var Kendra, founded in Jalgaon by Shri Dattatraya Kashinath Deole more than 25 years ago, is relaunching online. We continue to welcome eligible brides and grooms from all communities and locations, combining convenient registration with personal guidance. Contact: ${c.phone}. Akshay Vadhu Var Kendra — meaningful introductions, built on trust.`;
       copyTextToClipboard(msg, t("launchMsgCopiedToast"));
     }
@@ -6588,9 +6948,10 @@
       if (currentAdminTab === "visibility") renderAdminVisibility();
       if (currentAdminTab === "settings") renderAdminSettings();
       updateGlidePill("adminTabsWrap", "adminGlidePill", `adminTab-${currentAdminTab}`);
-      renderOdometerNumber("kpiTotalVal", state.profiles.length);
-      renderOdometerNumber("kpiPendingVal", state.matchRequests.filter((r) => r.status === "PENDING").length);
-      renderOdometerNumber("kpiRenewalsVal", state.profiles.filter((p) => isProfileExpired(p)).length);
+      renderOdometerNumber("kpiActiveVal", activeCount);
+      renderOdometerNumber("kpiEnquiriesVal", state.enquiries.length);
+      renderOdometerNumber("kpiPendingVal", pendingCount);
+      renderOdometerNumber("kpiRenewalsVal", renewalsCount);
     }
 
     function renderAdminProfiles() {
@@ -7231,7 +7592,7 @@
     function applyThemeClass(isDark) {
       document.documentElement.classList.toggle("dark-theme", isDark);
       const knob = document.getElementById("themeToggleKnob");
-      if (knob) knob.textContent = isDark ? "☾" : "☀";
+      if (knob) knob.innerHTML = isDark ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
       try { localStorage.setItem("avk_theme_mode", isDark ? "dark" : "light"); } catch (e) {}
     }
 
@@ -7292,10 +7653,14 @@
           const r = btn.getBoundingClientRect();
           const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
           const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-          btn.style.transform = `translate3d(${dx * 6}px, ${dy * 4}px, 0)`;
+          btn.style.transform = `translate3d(${dx * 7}px, ${dy * 4.5}px, 0)`;
+          btn.querySelectorAll(":scope > span, :scope > svg").forEach((ch) => {
+            ch.style.transform = `translate3d(${dx * 3.5}px, ${dy * 2.2}px, 0)`;
+          });
         });
         btn.addEventListener("pointerleave", () => {
           btn.style.transform = "";
+          btn.querySelectorAll(":scope > span, :scope > svg").forEach((ch) => { ch.style.transform = ""; });
         });
       });
     }
